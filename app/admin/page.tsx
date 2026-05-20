@@ -1,24 +1,26 @@
-import { redirect } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
 import { createClient as createAdmin } from "@supabase/supabase-js"
 import Stripe from "stripe"
-import { Navbar } from "@/components/navbar"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { differenceInDays, format } from "date-fns"
+import { format, subMonths, startOfMonth } from "date-fns"
+import Link from "next/link"
 
-function getSupabaseAdmin() {
-  return createAdmin(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  )
+function getAdmin() {
+  return createAdmin(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
 }
 
-function getStripe() {
-  return new Stripe(process.env.STRIPE_SECRET_KEY!)
+const PLAN_MRR: Record<string, number> = {
+  weekly: 20 * (52 / 12),
+  monthly: 81,
+  yearly: 936 / 12,
+  trial: 0,
 }
 
-function StatusBadge({ status }: { status: string }) {
+function StatusBadge({ status, periodEnd }: { status: string; periodEnd?: string | null }) {
+  const isUnlimited = periodEnd && new Date(periodEnd).getFullYear() >= 2099
+  if (isUnlimited) {
+    return <Badge className="bg-purple-100 text-purple-800 font-medium">Unlimited</Badge>
+  }
   const map: Record<string, string> = {
     trialing: "bg-teal-100 text-teal-800",
     active: "bg-green-100 text-green-800",
@@ -33,164 +35,172 @@ function StatusBadge({ status }: { status: string }) {
   )
 }
 
-export default async function AdminPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+const asSub = (raw: unknown) => {
+  const arr = Array.isArray(raw) ? raw : raw ? [raw] : []
+  return arr[0] as any | undefined
+}
 
-  if (!user) redirect("/login")
+export default async function AdminOverviewPage() {
+  const admin = getAdmin()
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
-  const supabaseAdmin = getSupabaseAdmin()
-  const { data: currentProfile } = await supabaseAdmin
-    .from("profiles")
-    .select("is_admin")
-    .eq("id", user.id)
-    .single()
-
-  if (!currentProfile?.is_admin) redirect("/")
-
-  const { data: users } = await supabaseAdmin
+  const { data: users } = await admin
     .from("profiles")
     .select(`
-      id, first_name, last_name, email, clinic_name, position, phone_number, created_at,
-      subscriptions (
-        plan, status, trial_start, trial_end, current_period_end, stripe_subscription_id, stripe_customer_id
-      )
+      id, first_name, last_name, email, clinic_name, created_at,
+      subscriptions ( plan, status, trial_end, current_period_end, stripe_customer_id )
     `)
     .order("created_at", { ascending: false })
 
-  // Normalise subscriptions to always be an array regardless of Supabase relationship mode
-  const asSubs = (raw: unknown): any[] =>
-    Array.isArray(raw) ? raw : raw ? [raw] : []
-
-  // Fetch paid invoice totals from Stripe for each customer
-  const stripe = getStripe()
-  const revenueByCustomer: Record<string, number> = {}
-
-  const customerIds = (users ?? [])
-    .flatMap(u => asSubs(u.subscriptions).map((s: any) => s.stripe_customer_id).filter(Boolean))
-
-  await Promise.all(
-    customerIds.map(async (customerId: string) => {
-      try {
-        const invoices = await stripe.invoices.list({ customer: customerId, limit: 100 })
-        revenueByCustomer[customerId] = invoices.data
-          .filter(inv => inv.status === "paid")
-          .reduce((sum, inv) => sum + (inv.amount_paid / 100), 0)
-      } catch {
-        revenueByCustomer[customerId] = 0
-      }
-    })
-  )
-
+  const allUsers = users ?? []
   const now = new Date()
+  const thisMonthStart = startOfMonth(now).toISOString()
+  const lastMonthStart = startOfMonth(subMonths(now, 1)).toISOString()
 
-  const total = users?.length ?? 0
-  const trialing = users?.filter((u) => asSubs(u.subscriptions)[0]?.status === "trialing").length ?? 0
-  const active = users?.filter((u) => asSubs(u.subscriptions)[0]?.status === "active").length ?? 0
-  const canceled = users?.filter((u) =>
-    ["canceled", "expired"].includes(asSubs(u.subscriptions)[0]?.status ?? "")
-  ).length ?? 0
-  const totalRevenue = Object.values(revenueByCustomer).reduce((sum, v) => sum + v, 0)
+  const total = allUsers.length
+  const trialing = allUsers.filter((u) => asSub(u.subscriptions)?.status === "trialing").length
+  const active = allUsers.filter((u) => asSub(u.subscriptions)?.status === "active").length
+  const pastDue = allUsers.filter((u) => asSub(u.subscriptions)?.status === "past_due").length
+  const canceled = allUsers.filter((u) =>
+    ["canceled", "expired"].includes(asSub(u.subscriptions)?.status ?? "")
+  ).length
+  const newThisMonth = allUsers.filter((u) => u.created_at >= thisMonthStart).length
+  const newLastMonth = allUsers.filter(
+    (u) => u.created_at >= lastMonthStart && u.created_at < thisMonthStart
+  ).length
+
+  // MRR from active subscriptions
+  const mrr = allUsers
+    .filter((u) => asSub(u.subscriptions)?.status === "active")
+    .reduce((sum, u) => sum + (PLAN_MRR[asSub(u.subscriptions)?.plan ?? ""] ?? 0), 0)
+
+  // Total revenue from Stripe (last 12 months)
+  let totalRevenue = 0
+  try {
+    const invoices = await stripe.invoices.list({
+      status: "paid",
+      limit: 100,
+      created: { gte: Math.floor(subMonths(now, 12).getTime() / 1000) },
+    })
+    totalRevenue = invoices.data.reduce((sum, inv) => sum + inv.amount_paid / 100, 0)
+  } catch {
+    // non-fatal
+  }
+
+  const signupTrend = newLastMonth > 0
+    ? Math.round(((newThisMonth - newLastMonth) / newLastMonth) * 100)
+    : null
+
+  const stats = [
+    { label: "Total Users", value: total, sub: `+${newThisMonth} this month`, color: "text-slate-900", bg: "bg-white border-slate-200" },
+    { label: "On Trial", value: trialing, sub: `${total > 0 ? Math.round((trialing / total) * 100) : 0}% of users`, color: "text-teal-700", bg: "bg-teal-50 border-teal-200" },
+    { label: "Active Paid", value: active, sub: `${total > 0 ? Math.round((active / total) * 100) : 0}% of users`, color: "text-green-700", bg: "bg-green-50 border-green-200" },
+    { label: "Past Due", value: pastDue, sub: "needs attention", color: "text-yellow-700", bg: "bg-yellow-50 border-yellow-200" },
+    { label: "Churned", value: canceled, sub: "canceled or expired", color: "text-red-700", bg: "bg-red-50 border-red-200" },
+    { label: "MRR", value: `$${mrr.toFixed(0)}`, sub: "monthly recurring", color: "text-purple-700", bg: "bg-purple-50 border-purple-200" },
+    {
+      label: "Revenue (12m)",
+      value: `$${totalRevenue.toFixed(0)}`,
+      sub: "from Stripe invoices",
+      color: "text-indigo-700",
+      bg: "bg-indigo-50 border-indigo-200",
+    },
+    {
+      label: "New This Month",
+      value: newThisMonth,
+      sub: signupTrend !== null
+        ? `${signupTrend >= 0 ? "+" : ""}${signupTrend}% vs last month`
+        : "no prior data",
+      color: "text-slate-700",
+      bg: "bg-white border-slate-200",
+    },
+  ]
+
+  const recentUsers = allUsers.slice(0, 15)
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <Navbar />
-      <main className="flex-1 py-12 px-4">
-        <div className="max-w-7xl mx-auto space-y-8">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center">
-              <svg className="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <h1 className="text-3xl font-bold text-slate-900">Admin Dashboard</h1>
-          </div>
+    <div className="flex-1 py-10 px-6 lg:px-10 space-y-8">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Overview</h1>
+          <p className="text-sm text-slate-400 mt-0.5">{format(now, "EEEE, d MMMM yyyy")}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/admin/reports"
+            className="text-sm font-medium text-teal-600 hover:text-teal-800 underline underline-offset-2"
+          >
+            Full Reports →
+          </Link>
+          <Link
+            href="/admin/users"
+            className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors"
+          >
+            Manage Users
+          </Link>
+        </div>
+      </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-            {[
-              { label: "Total Users", value: total, color: "text-slate-900", bg: "bg-white border-teal-100" },
-              { label: "On Trial", value: trialing, color: "text-teal-700", bg: "bg-teal-50 border-teal-200" },
-              { label: "Active Subscribers", value: active, color: "text-green-700", bg: "bg-green-50 border-green-200" },
-              { label: "Canceled / Expired", value: canceled, color: "text-red-700", bg: "bg-red-50 border-red-200" },
-              { label: "Total Revenue", value: `$${totalRevenue.toFixed(2)}`, color: "text-purple-700", bg: "bg-purple-50 border-purple-200" },
-            ].map((stat) => (
-              <Card key={stat.label} className={`${stat.bg} border rounded-2xl shadow-sm text-center`}>
-                <CardContent className="pt-6 pb-5">
-                  <p className={`text-4xl font-bold ${stat.color}`}>{stat.value}</p>
-                  <p className="text-sm text-slate-500 mt-1">{stat.label}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* Users table */}
-          <Card className="border border-teal-100 rounded-2xl shadow-sm overflow-hidden">
-            <div className="h-1 bg-gradient-to-r from-teal-600 to-teal-400" />
-            <CardHeader className="pt-6">
-              <CardTitle className="text-lg text-slate-900">All Users</CardTitle>
-            </CardHeader>
-            <CardContent className="overflow-x-auto pb-6">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-teal-100 text-left text-slate-400 text-xs uppercase tracking-wide">
-                    <th className="pb-3 pr-4 font-medium">Name</th>
-                    <th className="pb-3 pr-4 font-medium">Email</th>
-                    <th className="pb-3 pr-4 font-medium">Clinic</th>
-                    <th className="pb-3 pr-4 font-medium">Position</th>
-                    <th className="pb-3 pr-4 font-medium">Status</th>
-                    <th className="pb-3 pr-4 font-medium">Plan</th>
-                    <th className="pb-3 pr-4 font-medium">Trial Ends / Renews</th>
-                    <th className="pb-3 pr-4 font-medium">Total Paid</th>
-                    <th className="pb-3 font-medium">Joined</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-50">
-                  {users?.map((u) => {
-                    const sub = asSubs(u.subscriptions)[0]
-                    const trialEnd = sub?.trial_end ? new Date(sub.trial_end) : null
-                    const renewDate = sub?.current_period_end
-                      ? new Date(sub.current_period_end)
-                      : null
-                    const trialDaysLeft = trialEnd ? differenceInDays(trialEnd, now) : null
-                    const amountPaid = sub?.stripe_customer_id
-                      ? (revenueByCustomer[sub.stripe_customer_id] ?? 0)
-                      : 0
-
-                    return (
-                      <tr key={u.id} className="hover:bg-teal-50/30 transition-colors">
-                        <td className="py-3 pr-4 font-medium text-slate-900">
-                          {u.first_name} {u.last_name}
-                        </td>
-                        <td className="py-3 pr-4 text-slate-500">{u.email}</td>
-                        <td className="py-3 pr-4 text-slate-500">{u.clinic_name}</td>
-                        <td className="py-3 pr-4 text-slate-500">{u.position}</td>
-                        <td className="py-3 pr-4">
-                          {sub ? <StatusBadge status={sub.status} /> : <span className="text-slate-300">—</span>}
-                        </td>
-                        <td className="py-3 pr-4 capitalize text-slate-500">{sub?.plan ?? "—"}</td>
-                        <td className="py-3 pr-4 text-slate-500">
-                          {sub?.status === "trialing" && trialEnd
-                            ? `${format(trialEnd, "d MMM yyyy")} (${Math.max(0, trialDaysLeft ?? 0)}d left)`
-                            : renewDate
-                            ? format(renewDate, "d MMM yyyy")
-                            : "—"}
-                        </td>
-                        <td className="py-3 pr-4 text-slate-700 font-medium">
-                          {amountPaid > 0 ? `$${amountPaid.toFixed(2)}` : <span className="text-slate-300">—</span>}
-                        </td>
-                        <td className="py-3 text-slate-400">
-                          {format(new Date(u.created_at), "d MMM yyyy")}
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
+      {/* Stats grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        {stats.map((s) => (
+          <Card key={s.label} className={`${s.bg} border rounded-2xl shadow-sm`}>
+            <CardContent className="pt-5 pb-4 px-5">
+              <p className={`text-3xl font-bold ${s.color}`}>{s.value}</p>
+              <p className="text-sm font-medium text-slate-600 mt-0.5">{s.label}</p>
+              <p className="text-xs text-slate-400 mt-1">{s.sub}</p>
             </CardContent>
           </Card>
-        </div>
-      </main>
+        ))}
+      </div>
+
+      {/* Recent signups */}
+      <Card className="border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div className="h-1 bg-gradient-to-r from-teal-600 to-teal-400" />
+        <CardHeader className="pt-6 pb-3 px-6 flex flex-row items-center justify-between">
+          <CardTitle className="text-base font-semibold text-slate-900">Recent Signups</CardTitle>
+          <Link href="/admin/users" className="text-xs text-teal-600 hover:underline font-medium">
+            View all →
+          </Link>
+        </CardHeader>
+        <CardContent className="overflow-x-auto pb-6 px-0">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-100 text-left text-slate-400 text-xs uppercase tracking-wide">
+                {["Name", "Email", "Clinic", "Status", "Plan", "Joined"].map((h) => (
+                  <th key={h} className="pb-3 px-6 font-medium">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-50">
+              {recentUsers.map((u) => {
+                const sub = asSub(u.subscriptions)
+                return (
+                  <tr key={u.id} className="hover:bg-teal-50/30 transition-colors">
+                    <td className="py-3 px-6 font-medium text-slate-900 whitespace-nowrap">
+                      {u.first_name} {u.last_name}
+                    </td>
+                    <td className="py-3 px-6 text-slate-500 whitespace-nowrap">{u.email}</td>
+                    <td className="py-3 px-6 text-slate-500 whitespace-nowrap">{u.clinic_name}</td>
+                    <td className="py-3 px-6">
+                      {sub ? (
+                        <StatusBadge status={sub.status} periodEnd={sub.current_period_end} />
+                      ) : (
+                        <span className="text-slate-300">—</span>
+                      )}
+                    </td>
+                    <td className="py-3 px-6 capitalize text-slate-500">{sub?.plan ?? "—"}</td>
+                    <td className="py-3 px-6 text-slate-400 whitespace-nowrap">
+                      {format(new Date(u.created_at), "d MMM yyyy")}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
     </div>
   )
 }
