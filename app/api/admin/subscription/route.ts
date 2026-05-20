@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server"
+﻿import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createAdmin } from "@supabase/supabase-js"
 import Stripe from "stripe"
@@ -138,7 +138,7 @@ export async function POST(req: Request) {
 
       if (sub?.stripe_subscription_id) {
         try {
-          const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
+          const stripe = new Stripe(process.env.LIVE_STRIPE_SECRET_KEY!)
           await stripe.subscriptions.cancel(sub.stripe_subscription_id)
         } catch {
           // Don't fail if Stripe cancel errors

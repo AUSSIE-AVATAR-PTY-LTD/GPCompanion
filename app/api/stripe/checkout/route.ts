@@ -1,8 +1,8 @@
-import { createClient } from "@/lib/supabase/server"
+﻿import { createClient } from "@/lib/supabase/server"
 import { NextResponse } from "next/server"
 import Stripe from "stripe"
 
-function getStripe() { return new Stripe(process.env.STRIPE_SECRET_KEY!) }
+function getStripe() { return new Stripe(process.env.LIVE_STRIPE_SECRET_KEY!) }
 
 const PRICE_MAP: Record<string, string> = {
   weekly: process.env.STRIPE_PRICE_WEEKLY!,

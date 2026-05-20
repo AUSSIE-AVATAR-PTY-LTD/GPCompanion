@@ -1,9 +1,9 @@
-import { NextResponse } from "next/server"
+﻿import { NextResponse } from "next/server"
 import Stripe from "stripe"
 import { createClient } from "@supabase/supabase-js"
 import { sendEmail, paymentFailedHtml } from "@/lib/email"
 
-function getStripe() { return new Stripe(process.env.STRIPE_SECRET_KEY!) }
+function getStripe() { return new Stripe(process.env.LIVE_STRIPE_SECRET_KEY!) }
 
 function getSupabaseAdmin() {
   return createClient(
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   let event: Stripe.Event
 
   try {
-    event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!)
+    event = stripe.webhooks.constructEvent(body, signature, process.env.LIVE_STRIPE_WEBHOOK_SECRET!)
   } catch {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 })
   }

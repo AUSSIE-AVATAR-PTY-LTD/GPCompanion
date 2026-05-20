@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation"
+﻿import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createAdmin } from "@supabase/supabase-js"
 import Stripe from "stripe"
@@ -12,7 +12,7 @@ function getSupabaseAdmin() {
   )
 }
 
-function getStripe() { return new Stripe(process.env.STRIPE_SECRET_KEY!) }
+function getStripe() { return new Stripe(process.env.LIVE_STRIPE_SECRET_KEY!) }
 
 export default async function DashboardPage() {
   const supabase = await createClient()

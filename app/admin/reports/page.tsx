@@ -1,4 +1,4 @@
-import { createClient as createAdmin } from "@supabase/supabase-js"
+﻿import { createClient as createAdmin } from "@supabase/supabase-js"
 import Stripe from "stripe"
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns"
 import ReportsClient from "./ReportsClient"
@@ -21,7 +21,7 @@ const PLAN_MRR: Record<string, number> = {
 
 export default async function AdminReportsPage() {
   const admin = getAdmin()
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
+  const stripe = new Stripe(process.env.LIVE_STRIPE_SECRET_KEY!)
   const now = new Date()
 
   // Fetch all users

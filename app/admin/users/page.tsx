@@ -1,4 +1,4 @@
-import { createClient as createAdmin } from "@supabase/supabase-js"
+﻿import { createClient as createAdmin } from "@supabase/supabase-js"
 import Stripe from "stripe"
 import UserManagementClient from "./UserManagementClient"
 
@@ -13,7 +13,7 @@ const asSub = (raw: unknown): any | undefined => {
 
 export default async function AdminUsersPage() {
   const admin = getAdmin()
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
+  const stripe = new Stripe(process.env.LIVE_STRIPE_SECRET_KEY!)
 
   const { data: rawUsers } = await admin
     .from("profiles")
