@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { createClient } from "@/lib/supabase/client"
 
 const schema = z
   .object({
@@ -25,42 +24,54 @@ type FormData = z.infer<typeof schema>
 
 export function ResetPasswordConfirmForm() {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const resetToken = searchParams.get("token") ?? ""
+
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
-  const [sessionReady, setSessionReady] = useState(false)
-
-  useEffect(() => {
-    const supabase = createClient()
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session) {
-        router.replace("/login?error=reset_expired")
-      } else {
-        setSessionReady(true)
-      }
-    })
-  }, [router])
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
   })
 
+  if (!resetToken) {
+    return (
+      <Card className="w-full max-w-md text-center border border-red-100 rounded-2xl shadow-lg overflow-hidden">
+        <div className="h-1.5 bg-gradient-to-r from-red-500 to-red-400" />
+        <CardHeader className="pt-10 pb-8">
+          <CardTitle className="text-xl text-slate-900">Invalid reset link</CardTitle>
+          <CardDescription className="text-slate-500 mt-2">
+            This link is missing a reset token. Please request a new code.
+          </CardDescription>
+          <Link href="/reset-password" className="mt-4 inline-block text-teal-600 hover:underline font-medium text-sm">
+            Request a new code →
+          </Link>
+        </CardHeader>
+      </Card>
+    )
+  }
+
   const onSubmit = async (data: FormData) => {
     setLoading(true)
     setError(null)
-    const supabase = createClient()
-    const { error: updateError } = await supabase.auth.updateUser({ password: data.password })
-    if (updateError) {
-      setError(updateError.message)
+
+    const res = await fetch("/api/auth/reset-password/confirm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ resetToken, password: data.password }),
+    })
+    const json = await res.json()
+
+    if (!res.ok) {
+      setError(json.error ?? "Something went wrong. Please try again.")
       setLoading(false)
       return
     }
-    setDone(true)
-    setLoading(false)
-    setTimeout(() => router.push("/dashboard"), 2000)
-  }
 
-  if (!sessionReady) return null
+    setDone(true)
+    setTimeout(() => router.push("/login"), 2500)
+  }
 
   if (done) {
     return (
@@ -74,7 +85,7 @@ export function ResetPasswordConfirmForm() {
           </div>
           <CardTitle className="text-2xl text-slate-900">Password updated</CardTitle>
           <CardDescription className="text-slate-500 mt-2">
-            Your password has been changed. Redirecting to your dashboard…
+            Your password has been changed. Redirecting to sign in…
           </CardDescription>
         </CardHeader>
       </Card>
@@ -135,7 +146,7 @@ export function ResetPasswordConfirmForm() {
             disabled={loading}
             className="w-full bg-teal-600 hover:bg-teal-700 text-white h-11 rounded-lg font-medium shadow-sm"
           >
-            {loading ? "Updating..." : "Update Password"}
+            {loading ? "Updating…" : "Update Password"}
           </Button>
 
           <p className="text-center text-sm text-slate-500">
