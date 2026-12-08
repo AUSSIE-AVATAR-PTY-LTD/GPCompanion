@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPCCMP Review Generator (Item 967 / 393)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           GPCOMPANION UNIFIED CLINICAL DESIGN SYSTEM (INDIGO REFERENCE THEME)
+           ===================================================================== */
+        :root {
+            --brand-primary: #4338ca;        /* indigo-700 */
+            --brand-primary-hover: #3730a3;  /* indigo-800 */
+            --brand-accent: #4f46e5;         /* indigo-600 */
+            --brand-soft-bg: #eef2ff;        /* indigo-50 */
+            --brand-soft-border: #c7d2fe;    /* indigo-200 */
+            --surface-canvas: #f3f4f6;       /* gray-100 */
+            --surface-card: #ffffff;
+            --surface-subtle: #f9fafb;       /* gray-50 */
+            --border-default: #e5e7eb;       /* gray-200 */
+            --border-input: #d1d5db;         /* gray-300 */
+            --text-primary: #111827;         /* gray-900 */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 4.5rem;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--surface-canvas);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Section Cards & Smooth Grid-Row Accordion --- */
+        .section-card {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-default);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px -2px rgba(17, 24, 39, 0.06), 0 2px 4px -2px rgba(17, 24, 39, 0.04);
+            margin-bottom: 1.75rem;
+            overflow: hidden;
+        }
+
+        .section-header-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            padding: 0.875rem 1.5rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            transition: background-color 0.15s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .section-header-btn:hover { background-color: var(--brand-primary-hover); }
+        .section-header-btn:focus-visible { outline: 3px solid #a5b4fc; outline-offset: -3px; }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.625rem;
+            height: 1.625rem;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .chevron-icon { transition: transform 0.25s ease; flex-shrink: 0; }
+        .section-header-btn[aria-expanded="false"] .chevron-icon { transform: rotate(-90deg); }
+
+        .accordion-body {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows 0.25s ease, opacity 0.2s ease;
+            opacity: 1;
+        }
+        .accordion-body.collapsed { grid-template-rows: 0fr; opacity: 0; }
+        .accordion-inner { overflow: hidden; }
+        .section-content { padding: 1.5rem; }
+
+        /* --- Unified Inputs, Labels & Subsections --- */
+        .field-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.925rem;
+            line-height: 1.4;
+            color: var(--text-primary);
+            background-color: var(--surface-subtle);
+            border: 1px solid var(--border-input);
+            border-radius: 0.5rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: var(--brand-accent);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+        }
+
+        .form-control[readonly],
+        .form-control:disabled {
+            background-color: #e5e7eb;
+            color: #4b5563;
+            cursor: not-allowed;
+        }
+
+        .subsection-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            margin-top: 0.25rem;
+            margin-bottom: 0.875rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border-default);
+        }
+
+        .check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.25rem 0;
+            cursor: pointer;
+            font-size: 0.9375rem;
+            color: #1f2937;
+        }
+
+        .check-row input[type="checkbox"],
+        .check-row input[type="radio"] {
+            margin-top: 0.2rem;
+            width: 1rem;
+            height: 1rem;
+            accent-color: var(--brand-accent);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* --- Editable Plan Item Rows --- */
+        .plan-list-box {
+            background-color: var(--brand-soft-bg);
+            border: 1px solid var(--brand-soft-border);
+            border-radius: 0.625rem;
+            padding: 0.875rem;
+            min-height: 84px;
+        }
+
+        .plan-item-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #ffffff;
+            border: 1px solid #e0e7ff;
+            border-radius: 0.5rem;
+            padding: 0.375rem 0.5rem;
+            box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+        }
+
+        .plan-item-input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 0.375rem;
+            padding: 0.25rem 0.4rem;
+            font-size: 0.875rem;
+            color: #1f2937;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .plan-item-input:hover { border-color: #e5e7eb; background-color: #f9fafb; }
+        .plan-item-input:focus {
+            outline: none;
+            border-color: var(--brand-accent);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+        }
+
+        .item-tag {
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 0.15rem 0.45rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .item-tag-auto { background-color: #eef2ff; color: #4338ca; }
+        .item-tag-custom { background-color: #ecfdf5; color: #047857; }
+
+        /* --- Sticky Utility Bar --- */
+        .utility-bar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-default);
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.05);
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.7rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #374151;
+            background-color: #f3f4f6;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            text-decoration: none;
+        }
+        .nav-pill:hover { background-color: var(--brand-soft-bg); color: var(--brand-primary); }
+
+        /* --- Quick-Insert Chips & Specialist Presets --- */
+        .quick-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.22rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #3730a3;
+            background-color: #eef2ff;
+            border: 1px solid #c7d2fe;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .quick-chip:hover { background-color: #e0e7ff; border-color: #818cf8; }
+
+        /* --- Validation Highlight --- */
+        .field-invalid { border-color: #ef4444 !important; background-color: #fef2f2 !important; }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 1.75rem;
+            border-radius: 0.875rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.18);
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal-content.modal-sm { max-width: 460px; }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.875rem;
+            border-bottom: 1px solid var(--border-default);
+        }
+
+        /* --- Toast Notification --- */
+        #toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            pointer-events: auto;
+            background-color: #1e1b4b;
+            color: #ffffff;
+            padding: 0.7rem 1.1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        /* --- Dedicated Print / Save-to-PDF Output --- */
+        #print-report-view { display: none; }
+
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-family: Arial, Helvetica, sans-serif !important;
+                font-size: 11pt !important;
+                line-height: 1.4 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print, .utility-bar, .modal-overlay, #toast-container, #app-shell { display: none !important; }
+            #print-report-view { display: block !important; width: 100% !important; padding: 0 !important; }
+            .print-header { text-align: center; border-bottom: 1.5pt solid #111827; padding-bottom: 8pt; margin-bottom: 14pt; }
+            .print-header h1 { font-size: 15pt; font-weight: 700; margin: 0 0 4pt 0; }
+            .print-header p { font-size: 11pt; margin: 0; }
+            .print-section { margin-bottom: 11pt; page-break-inside: avoid; }
+            .print-section h2 { font-size: 11pt; font-weight: 700; text-transform: uppercase; text-decoration: underline; margin: 0 0 4pt 0; }
+            .print-section ul { list-style: none; padding-left: 14pt; margin: 0; }
+            /* Preserve multi-line textarea breaks inside list items on Print / PDF */
+            .print-section li { text-indent: -10pt; padding-left: 10pt; margin-bottom: 2.5pt; white-space: pre-wrap; }
+            .print-section .print-paragraph { white-space: pre-wrap; margin: 0; }
+            .print-footer { margin-top: 18pt; padding-top: 6pt; border-top: 0.75pt solid #9ca3af; font-size: 9pt; color: #4b5563; text-align: right; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Utility Bar -->
+    <nav class="utility-bar no-print" aria-label="GPCCMP Review Navigation">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto py-0.5" id="section-nav-links">
+                <a href="#rev-mbs" class="nav-pill">1. MBS</a>
+                <a href="#rev-patient" class="nav-pill">2. Patient</a>
+                <a href="#rev-mymedicare" class="nav-pill">3. MyMedicare</a>
+                <a href="#rev-goals" class="nav-pill">4. Progress</a>
+                <a href="#rev-feedback" class="nav-pill">5. Feedback</a>
+                <a href="#rev-updates" class="nav-pill">6. Updates</a>
+                <a href="#rev-referrals" class="nav-pill">7. Referrals</a>
+                <a href="#rev-consent" class="nav-pill">8. Consent</a>
+                <a href="#rev-next" class="nav-pill">9. Next Review</a>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="hidden md:inline-flex items-center gap-1 text-xs font-medium text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full" title="100% client-side. Patient name, DOB, and Medicare number are never saved to browser storage. Auto-clears after 30 minutes of inactivity (including across sleep).">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    Local Only · 30m Auto-Wipe
+                </span>
+                <button type="button" id="expand-all-btn" class="text-xs font-medium text-gray-700 hover:text-indigo-700 bg-gray-100 hover:bg-indigo-50 px-2.5 py-1.5 rounded-md transition">Expand All</button>
+                <button type="button" id="collapse-all-btn" class="text-xs font-medium text-gray-700 hover:text-indigo-700 bg-gray-100 hover:bg-indigo-50 px-2.5 py-1.5 rounded-md transition">Collapse All</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Interactive Application Shell -->
+    <div id="app-shell" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 no-print">
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold uppercase tracking-wide mb-3">
+                MBS Items 967 · 92030 · 92034 · PMP 393 / 92061 / 92064
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">GP Chronic Condition Management Plan — Review</h1>
+            <p class="text-base text-gray-600 mt-2 max-w-2xl mx-auto">Structured GPCCMP Progress Review &amp; Plan Update Tool aligned with the Australian MBS Chronic Condition Management Framework</p>
+            <p class="text-sm text-gray-700 mt-3 font-semibold">Developed by Dr Bobby Tork MD, FRACGP-RG</p>
+            <p class="text-xs text-gray-500 mt-0.5">&copy; 2026 Dr Bobby Tork</p>
+        </header>
+
+        <main class="max-w-4xl mx-auto">
+            <!-- Dynamic Form Container -->
+            <div id="form-container"></div>
+
+            <!-- Inline Validation Banner -->
+            <div id="validation-banner" class="hidden mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800" role="alert">
+                <div class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <div class="flex-1">
+                        <p class="font-bold text-red-900 mb-1">Please review the following MBS compliance / required fields before exporting:</p>
+                        <ul id="validation-error-list" class="list-disc list-inside space-y-0.5 text-red-800"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div id="action-buttons" class="mt-8 p-4 bg-white border border-gray-200 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="clear-form-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-gray-700 bg-gray-100 hover:bg-red-50 hover:text-red-700 border border-gray-300 hover:border-red-300 transition">
+                    Clear Form
+                </button>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="patient-summary-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition">
+                        Patient Summary
+                    </button>
+                    <button type="button" id="preview-report-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">
+                        Preview Report
+                    </button>
+                    <button type="button" id="print-report-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-white bg-slate-700 hover:bg-slate-800 shadow-sm transition">
+                        Print / PDF
+                    </button>
+                    <button type="button" id="save-txt-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition">
+                        Save as .txt
+                    </button>
+                    <button type="button" id="save-rtf-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">
+                        Save as .rtf
+                    </button>
+                </div>
+            </div>
+
+            <!-- Practitioner Checklist (Not Included in Export) -->
+            <div class="mt-6 p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-900 rounded-lg">
+                <h4 class="font-bold text-sm uppercase tracking-wide mb-1.5">Practitioner Checklist (Not Included in Export)</h4>
+                <ul class="list-disc list-inside space-y-1 text-sm text-emerald-800">
+                    <li>Add this completed GPCCMP Review document to the patient’s clinical record and upload to My Health Record if consented.</li>
+                    <li>Provide a copy of the updated plan/review to the patient or their carer.</li>
+                    <li>Send updated referral letters or relevant plan excerpts to multidisciplinary care team members where appropriate.</li>
+                    <li>Confirm a recall reminder is set in practice software for the next scheduled review date.</li>
+                </ul>
+            </div>
+
+            <!-- Generated Report Preview -->
+            <section id="report-container" class="mt-8 hidden" aria-label="Generated GPCCMP Review Document">
+                <div class="section-card">
+                    <div class="bg-indigo-700 text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-lg font-bold">Generated GPCCMP Review Document</h2>
+                        <button type="button" id="copy-report-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium rounded-md text-indigo-900 bg-white hover:bg-indigo-50 shadow-sm transition">
+                            Copy to Clipboard
+                        </button>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <pre id="report-output" class="p-4 bg-gray-50 border border-gray-200 rounded-lg whitespace-pre-wrap font-mono text-sm text-gray-800 leading-relaxed overflow-x-auto"></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Dedicated Print / Save-to-PDF Output Container -->
+    <div id="print-report-view" aria-hidden="true"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Patient-Friendly Review Summary Modal -->
+    <div id="patient-summary-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="summary-modal-title" class="text-xl font-bold text-gray-900">Patient-Friendly Review Summary</h2>
+                    <p class="text-xs text-gray-500 mt-0.5">Live-synced with today’s progress, achieved/updated goals, plan updates, and next check-in</p>
+                </div>
+                <button type="button" id="close-summary-x" class="text-2xl leading-none text-gray-400 hover:text-gray-700 px-1" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="patient-summary-content" class="space-y-4 text-sm text-gray-800 leading-relaxed"></div>
+            <div class="mt-6 pt-4 border-t border-gray-200 flex flex-wrap justify-end items-center gap-2.5">
+                <button type="button" id="print-summary-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-white bg-slate-700 hover:bg-slate-800 transition">Print / PDF Handout</button>
+                <button type="button" id="copy-summary-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition">Copy to Clipboard</button>
+                <button type="button" id="close-summary-btn" class="px-4 py-2 text-sm font-medium rounded-lg text-gray-700 bg-gray-200 hover:bg-gray-300 transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Easter Egg Modal (Preserved Gold Standard Signature) -->
+    <div id="easter-egg-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="easter-egg-title">
+        <div class="modal-content modal-sm text-center">
+            <h3 id="easter-egg-title" class="text-lg font-bold text-indigo-800 mb-1">Developed by Dr Bobby Tork MD, FRACGP-RG</h3>
+            <p class="text-sm text-gray-600">&copy; 2026 Dr Bobby Tork</p>
+            <button type="button" id="close-easter-egg" class="mt-5 inline-flex items-center px-5 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition">Close</button>
+        </div>
+    </div>
+
+    <!-- Clear Confirmation Modal -->
+    <div id="clear-confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+        <div class="modal-content modal-sm text-center">
+            <h3 id="clear-modal-title" class="text-lg font-bold text-gray-900 mb-2">Clear Review Form?</h3>
+            <p class="text-sm text-gray-600 mb-6">All entered clinical data for this review session will be permanently cleared.</p>
+            <div class="flex justify-center gap-3">
+                <button type="button" id="cancel-clear-btn" class="px-4 py-2 text-sm font-medium rounded-lg text-gray-700 bg-gray-200 hover:bg-gray-300 transition">Cancel</button>
+                <button type="button" id="confirm-clear-btn" class="px-4 py-2 text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transition">Clear Form</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restore Session Confirmation Modal -->
+    <div id="restore-confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="restore-modal-title">
+        <div class="modal-content modal-sm text-center">
+            <h3 id="restore-modal-title" class="text-xl font-bold text-gray-900 mb-2">Restore Previous Session?</h3>
+            <p class="text-sm text-gray-600 mb-6">Saved review data from this browser tab was found (patient name, DOB, and Medicare number are never stored). Would you like to continue where you left off?</p>
+            <div class="flex justify-center gap-3">
+                <button type="button" id="start-fresh-btn" class="px-5 py-2 text-sm font-medium rounded-lg text-gray-700 bg-gray-200 hover:bg-gray-300 transition">Start Fresh</button>
+                <button type="button" id="confirm-restore-btn" class="px-5 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition">Restore Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MyMedicare Compliance Warning Modal -->
+    <div id="ineligible-warning-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ineligible-modal-title">
+        <div class="modal-content modal-sm text-center">
+            <div class="mx-auto w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+            <h3 id="ineligible-modal-title" class="text-lg font-bold text-red-900 mb-2">MyMedicare Billing Restriction</h3>
+            <p class="text-sm text-gray-700 mb-5">This patient is marked as registered with MyMedicare at <strong>another practice</strong>. Under MBS rules, GPCCMP review items (967/92030/92034 or PMP 393/92061/92064) cannot be claimed at this clinic unless registration is transferred first.</p>
+            <div class="flex justify-center gap-3">
+                <button type="button" id="ineligible-cancel-btn" class="px-4 py-2 text-sm font-medium rounded-lg text-gray-700 bg-gray-200 hover:bg-gray-300 transition">Go Back &amp; Check</button>
+                <button type="button" id="ineligible-proceed-btn" class="px-4 py-2 text-sm font-medium rounded-lg text-white bg-amber-600 hover:bg-amber-700 transition">Export Notes Anyway</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        'use strict';
+
+        /* =====================================================================
+           1. TOOL CONFIGURATION
+           ===================================================================== */
+        const TOOL_CONFIG = {
+            storageKey: 'gpc_gpccmp_review_v3_1',
+            legacyStorageKeys: ['gpc_gpccmp_review_v3'],
+            inactivityTimeoutMs: 30 * 60 * 1000, // 30 minutes wall-clock
+            // Direct patient identifiers excluded from browser storage (APP privacy compliance)
+            excludedStorageIds: new Set(['review-patient-name', 'review-patient-medicare', 'review-dob'])
+        };
+
+        /* =====================================================================
+           2. SHARED CORE UTILITIES (GPCOMPANION GOLD STANDARD)
+           ===================================================================== */
+        const GPCore = {
+            getLocalIsoDate(dateObj = new Date()) {
+                const y = dateObj.getFullYear();
+                const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+                const d = String(dateObj.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            },
+
+            addMonthsSkipWeekend(baseIso, months) {
+                const base = (baseIso && /^\d{4}-\d{2}-\d{2}$/.test(baseIso))
+                    ? new Date(`${baseIso}T12:00:00`)
+                    : new Date();
+                base.setMonth(base.getMonth() + months);
+                const day = base.getDay();
+                if (day === 6) base.setDate(base.getDate() + 2);
+                else if (day === 0) base.setDate(base.getDate() + 1);
+                return this.getLocalIsoDate(base);
+            },
+
+            // Checks if laterIso is strictly less than 3 calendar months after earlierIso
+            isUnderThreeMonths(earlierIso, laterIso) {
+                if (!earlierIso || !laterIso || !/^\d{4}-\d{2}-\d{2}$/.test(earlierIso) || !/^\d{4}-\d{2}-\d{2}$/.test(laterIso)) {
+                    return false;
+                }
+                if (earlierIso > laterIso) return false;
+                const minEligible = new Date(`${earlierIso}T12:00:00`);
+                minEligible.setMonth(minEligible.getMonth() + 3);
+                const current = new Date(`${laterIso}T12:00:00`);
+                return current < minEligible;
+            },
+
+            formatAusDate(isoDate) {
+                if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return 'N/A';
+                const [year, month, day] = isoDate.split('-');
+                return `${day}/${month}/${year}`;
+            },
+
+            calculateAge(dobIso, referenceIso) {
+                if (!dobIso || !/^\d{4}-\d{2}-\d{2}$/.test(dobIso)) return null;
+                const refIso = (referenceIso && /^\d{4}-\d{2}-\d{2}$/.test(referenceIso))
+                    ? referenceIso
+                    : this.getLocalIsoDate();
+                const [bY, bM, bD] = dobIso.split('-').map(Number);
+                const [rY, rM, rD] = refIso.split('-').map(Number);
+                let age = rY - bY;
+                if (rM < bM || (rM === bM && rD < bD)) age--;
+                return age;
+            },
+
+            escapeHtml(str) {
+                if (typeof str !== 'string') return '';
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            },
+
+            escapeRtf(str) {
+                if (typeof str !== 'string') return '';
+                let out = '';
+                for (let i = 0; i < str.length; i++) {
+                    const code = str.charCodeAt(i);
+                    const ch = str[i];
+                    if (ch === '\\') out += '\\\\';
+                    else if (ch === '{') out += '\\{';
+                    else if (ch === '}') out += '\\}';
+                    else if (ch === '\r') continue;
+                    else if (ch === '\n') out += '\\line\n';
+                    else if (code > 127) {
+                        const signed = code > 32767 ? code - 65536 : code;
+                        out += `\\u${signed}?`;
+                    } else out += ch;
+                }
+                return out;
+            },
+
+            buildRtfDocument(headerTitle, subtitleLine, sections) {
+                let rtf = '{\\rtf1\\ansi\\ansicpg1252\\deff0{\\fonttbl{\\f0\\fswiss\\fcharset0 Arial;}}\\viewkind4\\uc1\\pard\\f0\\fs22\n';
+                rtf += `{\\pard\\qc\\b\\f0\\fs28 ${this.escapeRtf(headerTitle)}\\b0\\par}\n`;
+                if (subtitleLine) rtf += `{\\pard\\qc\\f0\\fs22 ${this.escapeRtf(subtitleLine)}\\par}\n`;
+                rtf += '{\\pard\\sa120\\par}\n';
+
+                sections.forEach(sec => {
+                    if (!sec.items || !sec.items.length) return;
+                    rtf += `{\\pard\\sb120\\sa60\\keepn\\b\\ul\\f0\\fs22 ${this.escapeRtf(sec.title.toUpperCase())}\\ul0\\b0\\par}\n`;
+                    if (sec.type === 'freetext') {
+                        sec.items[0].split('\n').forEach(line => {
+                            const t = line.trim();
+                            if (!t) rtf += '{\\pard\\sa60\\f0\\fs22\\par}\n';
+                            else if (t.startsWith('- ')) rtf += `{\\pard\\li360\\fi-180\\sa60\\sl252\\slmult1\\f0\\fs22 - ${this.escapeRtf(t.slice(2))}\\par}\n`;
+                            else rtf += `{\\pard\\sa60\\sl252\\slmult1\\f0\\fs22 ${this.escapeRtf(line)}\\par}\n`;
+                        });
+                    } else {
+                        sec.items.forEach(item => {
+                            const isBullet = item.startsWith('- ');
+                            const txt = isBullet ? item.slice(2) : item;
+                            rtf += isBullet
+                                ? `{\\pard\\li360\\fi-180\\sa60\\sl252\\slmult1\\f0\\fs22 - ${this.escapeRtf(txt)}\\par}\n`
+                                : `{\\pard\\sa60\\sl252\\slmult1\\f0\\fs22 ${this.escapeRtf(txt)}\\par}\n`;
+                        });
+                    }
+                });
+                rtf += '}';
+                return rtf;
+            },
+
+            buildPlainTextDocument(headerTitle, subtitleLine, sections) {
+                let text = `${headerTitle}\n${subtitleLine ? `${subtitleLine}\n` : ''}\n`;
+                sections.forEach(sec => {
+                    if (!sec.items || !sec.items.length) return;
+                    text += `${sec.title.toUpperCase()}:\n`;
+                    if (sec.type === 'freetext') text += `${sec.items[0]}\n\n`;
+                    else {
+                        sec.items.forEach(item => {
+                            text += item.startsWith('- ') ? `- ${item.slice(2)}\n` : `${item}\n`;
+                        });
+                        text += '\n';
+                    }
+                });
+                return text.trim();
+            },
+
+            buildPrintHtml(headerTitle, subtitleLine, sections) {
+                const body = sections.filter(s => s.items && s.items.length).map(sec => {
+                    if (sec.type === 'freetext') {
+                        return `<div class="print-section"><h2>${this.escapeHtml(sec.title)}</h2><p class="print-paragraph">${this.escapeHtml(sec.items[0])}</p></div>`;
+                    }
+                    const lis = sec.items.map(i => `<li>- ${this.escapeHtml(i.startsWith('- ') ? i.slice(2) : i)}</li>`).join('');
+                    return `<div class="print-section"><h2>${this.escapeHtml(sec.title)}</h2><ul>${lis}</ul></div>`;
+                }).join('');
+                return `
+                    <div class="print-header">
+                        <h1>${this.escapeHtml(headerTitle)}</h1>
+                        ${subtitleLine ? `<p>${this.escapeHtml(subtitleLine)}</p>` : ''}
+                    </div>
+                    ${body}
+                    <div class="print-footer">Generated via GPCompanion · ${this.formatAusDate(this.getLocalIsoDate())}</div>`;
+            },
+
+            downloadFile(filename, content, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            },
+
+            copyText(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    if (ok) return true;
+                } catch { /* fall through */ }
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                    return true;
+                }
+                return false;
+            },
+
+            showToast(message) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const el = document.createElement('div');
+                el.className = 'toast-item';
+                el.textContent = message;
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(6px)';
+                    setTimeout(() => el.remove(), 260);
+                }, 2600);
+            },
+
+            sanitizeFilename(name) {
+                return (name || '').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+            },
+
+            renderSectionCard({ id, number, title, bodyHtml }) {
+                const contentId = `${id}-content`;
+                return `
+                    <section id="${id}" class="section-card">
+                        <button type="button" class="section-header-btn" aria-expanded="true" aria-controls="${contentId}">
+                            <span class="flex items-center">
+                                <span class="section-badge">${number}</span>
+                                <span>${title}</span>
+                            </span>
+                            <svg class="chevron-icon w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="${contentId}" class="accordion-body">
+                            <div class="accordion-inner"><div class="section-content">${bodyHtml}</div></div>
+                        </div>
+                    </section>`;
+            }
+        };
+
+        /* =====================================================================
+           3. CLINICAL CONSTANTS & WORKFLOW ACCELERATORS
+           ===================================================================== */
+        const ALLIED_HEALTH = [
+            'Podiatrist', 'Dietitian', 'Exercise Physiologist', 'Physiotherapist',
+            'Psychologist', 'Mental Health Worker', 'Occupational Therapist', 'Speech Pathologist',
+            'Diabetic Educator', 'Audiologist', 'Osteopath', 'Chiropractor',
+            'Aboriginal Health Worker', 'Social Worker'
+        ];
+
+        const SPECIALIST_PRESETS = [
+            'Cardiologist', 'Endocrinologist', 'Respiratory Physician', 'Nephrologist',
+            'Rheumatologist', 'Neurologist', 'Gastroenterologist', 'Psychiatrist',
+            'Orthopaedic Surgeon', 'Ophthalmologist'
+        ];
+
+        const PROGRESS_QUICK_CHIPS = [
+            'Chronic conditions clinically stable at review.',
+            'Good medication adherence; nil significant adverse effects reported.',
+            'Home BP readings consistently within target range.',
+            'HbA1c and metabolic markers trending towards target.',
+            'Recent pathology reviewed and discussed with patient.',
+            'Barriers to self-management discussed (cost / mobility / fatigue).'
+        ];
+
+        const FEEDBACK_QUICK_CHIPS = [
+            'Specialist correspondence reviewed — nil urgent management changes.',
+            'Allied health progress report received — good patient engagement.',
+            'Awaiting pending specialist / allied health correspondence.',
+            'No new external care team correspondence received since last review.'
+        ];
+
+        const GENDER_LABELS = { male: 'Male', female: 'Female', other: 'Other / Non-binary' };
+        const MM_LABELS = {
+            registered_here: 'Registered at this clinic (Eligible)',
+            not_registered: 'Not registered anywhere — Usual GP (Eligible; registration encouraged)',
+            registered_elsewhere: 'Registered at ANOTHER practice (MBS billing restricted)'
+        };
+
+        /* =====================================================================
+           4. APPLICATION STATE
+           ===================================================================== */
+        const state = {
+            ongoingGoals: [],     // [{ uid, text, status }]
+            achievedGoals: [],    // [{ uid, text }]
+            newGoals: [],         // [{ uid, text }]
+            otherAllied: [],      // [{ uid, text }]
+            specialists: [],      // [{ uid, text }]
+            pendingExportAction: null,
+            easterEggShown: false,
+            inactivityTimer: null,
+            lastActivityAt: Date.now(),
+            uidCounter: 1
+        };
+
+        const nextUid = () => `u_${state.uidCounter++}`;
+        const $ = id => document.getElementById(id);
+        const getVal = id => ($(id)?.value ?? '').trim();
+        const isChk = id => Boolean($(id)?.checked);
+        const getRadio = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+
+        /* --- Invalidate Visible Report Preview on Any Clinical Edit --- */
+        function invalidateReportPreview() {
+            const container = $('report-container');
+            if (container && !container.classList.contains('hidden')) {
+                container.classList.add('hidden');
+                const output = $('report-output');
+                if (output) output.textContent = '';
+            }
+        }
+
+        /* --- Advance UID Counter Past Restored IDs to Prevent Collisions --- */
+        function syncUidCounterFromState() {
+            let maxId = state.uidCounter;
+            const scan = arr => (arr || []).forEach(item => {
+                const m = String(item?.uid || '').match(/^u_(\d+)$/);
+                if (m) maxId = Math.max(maxId, parseInt(m[1], 10) + 1);
+            });
+            [state.ongoingGoals, state.achievedGoals, state.newGoals, state.otherAllied, state.specialists].forEach(scan);
+            state.uidCounter = maxId;
+        }
+
+        /* =====================================================================
+           5. FORM TEMPLATE BUILDER (9 GOLD-STANDARD NUMBERED SECTIONS)
+           ===================================================================== */
+        function buildFormHtml() {
+            const today = GPCore.getLocalIsoDate();
+            const defaultNextReview = GPCore.addMonthsSkipWeekend(today, 3);
+
+            const mbsBody = `
+                <p class="text-sm font-medium text-gray-700 mb-3">Select the MBS review item number applicable to this consultation:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-200 space-y-1.5">
+                        <p class="text-xs font-bold uppercase tracking-wide text-indigo-800 mb-1">Specialist GP (VR GP)</p>
+                        <label class="check-row"><input type="radio" name="review-mbs" value="967" checked><span><strong>Item 967</strong> — Face-to-face GPCCMP review</span></label>
+                        <label class="check-row"><input type="radio" name="review-mbs" value="92030"><span><strong>Item 92030</strong> — Video Telehealth review</span></label>
+                        <label class="check-row"><input type="radio" name="review-mbs" value="92034"><span><strong>Item 92034</strong> — Phone Telehealth review <span class="text-xs text-gray-500">(MyMedicare / eligible)</span></span></label>
+                    </div>
+                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-200 space-y-1.5">
+                        <p class="text-xs font-bold uppercase tracking-wide text-slate-700 mb-1">Prescribed Medical Practitioner (Non-VR)</p>
+                        <label class="check-row"><input type="radio" name="review-mbs" value="393"><span><strong>Item 393</strong> — Face-to-face GPCCMP review</span></label>
+                        <label class="check-row"><input type="radio" name="review-mbs" value="92061"><span><strong>Item 92061</strong> — Video Telehealth review</span></label>
+                        <label class="check-row"><input type="radio" name="review-mbs" value="92064"><span><strong>Item 92064</strong> — Phone Telehealth review <span class="text-xs text-gray-500">(MyMedicare / eligible)</span></span></label>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-200 space-y-3">
+                    <label class="check-row">
+                        <input type="checkbox" id="review-existing-gpccmp-confirm">
+                        <span><strong>Existing GPCCMP Confirmed (Required):</strong> Patient has an existing GPCCMP (Item 965 / 92029 / 92033 or PMP 392 / 92060 / 92063) eligible for review. <span class="text-red-600">*</span></span>
+                    </label>
+                    <div class="p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-xs sm:text-sm text-indigo-900">
+                        <strong>Transition Reminder:</strong> Patients who only have a legacy pre-July 2025 GPMP/TCA cannot be billed under Item 967/393; transition them by preparing a new GPCCMP (Item 965/392).
+                    </div>
+                    <div class="max-w-md">
+                        <label for="review-original-plan-date" class="field-label">Date of Original GPCCMP / Last Review <span class="text-gray-400 font-normal">(optional · checks MBS 3-month interval)</span></label>
+                        <input type="date" id="review-original-plan-date" class="form-control max-w-xs">
+                        <div id="rev-interval-warning" class="hidden mt-2 p-2.5 bg-amber-50 border-l-4 border-amber-400 rounded-r-md text-xs text-amber-900">
+                            <strong>MBS 3-Month Interval Notice:</strong> Less than 3 calendar months since the original GPCCMP or last review. Standard MBS rules require a minimum 3-month interval unless exceptional clinical circumstances are documented.
+                        </div>
+                        <div id="rev-date-order-error" class="hidden mt-2 p-2.5 bg-red-50 border-l-4 border-red-500 rounded-r-md text-xs text-red-800">
+                            <strong>Invalid Date Order:</strong> Original GPCCMP / last review date cannot be later than the Date of this Review.
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const patientBody = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+                    <div>
+                        <label for="review-patient-name" class="field-label">Name <span class="text-gray-400 font-normal">(optional · not saved to storage)</span></label>
+                        <input type="text" id="review-patient-name" class="form-control" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="review-date" class="field-label">Date of this Review <span class="text-red-600">*</span></label>
+                        <input type="date" id="review-date" class="form-control" value="${today}">
+                    </div>
+                    <div>
+                        <label for="review-dob" class="field-label">Date of Birth <span class="text-gray-400 font-normal">(not saved to storage)</span></label>
+                        <input type="date" id="review-dob" class="form-control">
+                    </div>
+                    <div class="sm:pt-6">
+                        <div id="review-age-display" class="px-3 py-2 bg-gray-100 border border-gray-200 rounded-lg text-center text-sm font-semibold text-gray-700">Age will be calculated</div>
+                    </div>
+                    <div>
+                        <label for="review-patient-medicare" class="field-label">Medicare No <span class="text-gray-400 font-normal">(optional · not saved to storage)</span></label>
+                        <input type="text" id="review-patient-medicare" class="form-control" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="review-gender" class="field-label">Gender</label>
+                        <select id="review-gender" class="form-control">
+                            <option value="">Select gender...</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other / Non-binary</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2 pt-1">
+                        <label class="check-row">
+                            <input type="checkbox" id="review-atsi">
+                            <span>Aboriginal and/or Torres Strait Islander origin</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+
+            const myMedicareBody = `
+                <div class="space-y-5">
+                    <div>
+                        <label for="review-regular-gp" class="field-label">Patient's Usual GP</label>
+                        <input type="text" id="review-regular-gp" class="form-control" placeholder="Enter usual GP name...">
+                    </div>
+                    <div class="pt-4 border-t border-gray-200">
+                        <p class="field-label">MyMedicare Registration Status <span class="text-red-600">*</span></p>
+                        <div class="space-y-2 mt-1">
+                            <label class="check-row"><input type="radio" name="review-mymedicare" value="registered_here"><span><strong>Registered at this clinic</strong> — Eligible to claim GPCCMP review items here</span></label>
+                            <label class="check-row"><input type="radio" name="review-mymedicare" value="not_registered"><span><strong>Not registered with MyMedicare anywhere</strong> — Eligible via usual GP (encourage registration)</span></label>
+                            <label class="check-row"><input type="radio" name="review-mymedicare" value="registered_elsewhere"><span><strong>Registered with MyMedicare at ANOTHER practice</strong> — Ineligible to claim Item 967/393 here</span></label>
+                        </div>
+                        <div id="rev-mm-advice-not-reg" class="hidden mt-3 p-3 bg-amber-50 border-l-4 border-amber-400 rounded-r-lg text-sm text-amber-900">
+                            <strong>Reminder:</strong> Encourage and assist the patient to register with MyMedicare at this clinic to access enhanced chronic care benefits.
+                        </div>
+                        <div id="rev-mm-advice-elsewhere" class="hidden mt-3 p-3 bg-red-50 border-l-4 border-red-500 rounded-r-lg text-sm text-red-900">
+                            <strong>MBS Billing Restriction:</strong> Patients registered with MyMedicare at another practice cannot claim GPCCMP review items (967/92030/92034 or PMP 393/92061/92064) at this clinic unless they transfer their registration first.
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const goalsProgressBody = `
+                <div class="space-y-7">
+                    <!-- Mandatory Clinical Progress Section (MBS Item 967 / 393) -->
+                    <div>
+                        <h3 class="subsection-title">Progress Towards Existing Goals (MBS Item 967 / 393 Requirement)</h3>
+                        <p class="text-sm text-gray-600 mb-3">Document clinical progress on current goals, barriers encountered, or partially met targets.</p>
+                        <label for="review-progress-summary" class="field-label">Overall Clinical Progress Summary <span class="text-red-600">*</span></label>
+                        <div class="flex flex-wrap gap-1.5 mb-2">
+                            ${PROGRESS_QUICK_CHIPS.map(txt => `<button type="button" class="quick-chip" data-insert-target="review-progress-summary" data-insert-text="${GPCore.escapeHtml(txt)}">+ ${GPCore.escapeHtml(txt)}</button>`).join('')}
+                        </div>
+                        <textarea id="review-progress-summary" rows="3" class="form-control mb-4" placeholder="e.g., HbA1c improved from 7.8% to 7.1%; home BP averaging 132/82 mmHg; walking 3x/week but knee pain limiting intensity..."></textarea>
+
+                        <p class="field-label">Specific Ongoing / Partially Met Goals <span class="text-gray-400 font-normal">(optional itemised tracker — click any row to edit inline)</span></p>
+                        <div id="review-ongoing-goals-container" class="plan-list-box space-y-2"></div>
+                        <div class="flex flex-col sm:flex-row gap-2.5 mt-3">
+                            <input type="text" id="review-ongoing-goal-input" class="form-control" placeholder="Add an ongoing goal and press Enter...">
+                            <select id="review-ongoing-goal-status" class="form-control sm:w-44" aria-label="Goal status">
+                                <option value="In Progress">In Progress</option>
+                                <option value="Partially Met">Partially Met</option>
+                                <option value="Unmet — Barriers">Unmet — Barriers</option>
+                            </select>
+                            <button type="button" id="review-add-ongoing-goal-btn" class="shrink-0 px-4 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition">Add</button>
+                        </div>
+                    </div>
+
+                    <!-- Achieved Goals -->
+                    <div class="pt-5 border-t border-gray-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="subsection-title mb-0 border-0 pb-0">Achieved Goals</h3>
+                            <label class="check-row py-0 text-sm">
+                                <input type="checkbox" id="review-no-achieved-goals">
+                                <span>None achieved since last plan</span>
+                            </label>
+                        </div>
+                        <div id="review-achieved-goals-container" class="plan-list-box space-y-2"></div>
+                        <div class="flex gap-2.5 mt-3">
+                            <input type="text" id="review-achieved-goal-input" class="form-control" placeholder="Enter achieved goal and press Enter...">
+                            <button type="button" id="review-add-achieved-goal-btn" class="shrink-0 px-4 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 transition">Add</button>
+                        </div>
+                    </div>
+
+                    <!-- New / Revised Goals -->
+                    <div class="pt-5 border-t border-gray-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="subsection-title mb-0 border-0 pb-0">New / Revised Goals</h3>
+                            <label class="check-row py-0 text-sm">
+                                <input type="checkbox" id="review-no-new-goals">
+                                <span>No new or revised goals</span>
+                            </label>
+                        </div>
+                        <div id="review-new-goals-container" class="plan-list-box space-y-2"></div>
+                        <div class="flex gap-2.5 mt-3">
+                            <input type="text" id="review-new-goal-input" class="form-control" placeholder="Enter new or revised goal and press Enter...">
+                            <button type="button" id="review-add-new-goal-btn" class="shrink-0 px-4 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 transition">Add</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const feedbackBody = `
+                <label for="review-team-feedback" class="field-label">Correspondence, reports, or feedback from specialists, allied health, or care team members</label>
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                    ${FEEDBACK_QUICK_CHIPS.map(txt => `<button type="button" class="quick-chip" data-insert-target="review-team-feedback" data-insert-text="${GPCore.escapeHtml(txt)}">+ ${GPCore.escapeHtml(txt)}</button>`).join('')}
+                </div>
+                <textarea id="review-team-feedback" rows="4" class="form-control" placeholder="e.g., Letter from Cardiologist confirming stable LV function; Podiatrist noted intact protective sensation; Physio recommends continuing home program..."></textarea>
+            `;
+
+            const updatesBody = `
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label for="review-update-meds" class="field-label mb-0">Changes to Medications</label>
+                            <label class="check-row py-0 text-sm"><input type="checkbox" id="review-no-med-change"><span>No Change</span></label>
+                        </div>
+                        <textarea id="review-update-meds" rows="3" class="form-control" placeholder="List new medications, ceased medications, or dose adjustments..."></textarea>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label for="review-update-diagnoses" class="field-label mb-0">Changes to Diagnoses / Chronic Conditions</label>
+                            <label class="check-row py-0 text-sm"><input type="checkbox" id="review-no-diag-change"><span>No Change</span></label>
+                        </div>
+                        <textarea id="review-update-diagnoses" rows="3" class="form-control" placeholder="List newly diagnosed, deteriorated, or resolved conditions..."></textarea>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label for="review-update-actions" class="field-label mb-0">Changes to Patient Actions / Treatments / Services</label>
+                            <label class="check-row py-0 text-sm"><input type="checkbox" id="review-no-action-change"><span>No Change</span></label>
+                        </div>
+                        <textarea id="review-update-actions" rows="3" class="form-control" placeholder="List updated patient self-management tasks, pathology recalls, or services..."></textarea>
+                    </div>
+                </div>
+            `;
+
+            const alliedGrid = ALLIED_HEALTH.map(item => {
+                const safeId = `rev-ah-${item.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+                return `
+                    <label class="check-row p-2 border border-gray-200 rounded-lg bg-gray-50/50">
+                        <input type="checkbox" id="${safeId}" name="review-allied" value="${GPCore.escapeHtml(item)}">
+                        <span class="text-sm">${GPCore.escapeHtml(item)}</span>
+                    </label>`;
+            }).join('');
+
+            const referralsBody = `
+                <h3 class="subsection-title">New or Renewed Allied Health Referrals</h3>
+                <p class="text-xs text-gray-600 mb-3">Allied health referrals under a GPCCMP use standard GP referral letters (valid for 18 months unless specified otherwise).</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${alliedGrid}</div>
+                <div id="review-other-allied-container" class="mt-3 space-y-2"></div>
+                <button type="button" id="review-add-other-allied-btn" class="mt-3 inline-flex items-center px-3.5 py-1.5 text-xs font-semibold rounded-md text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">+ Add Other Allied Health</button>
+
+                <div class="mt-5 pt-4 border-t border-gray-200">
+                    <label class="check-row">
+                        <input type="checkbox" id="review-pharmacist-dmmr">
+                        <span><strong>Pharmacist — Home Medicines Review (DMMR, Item 900)</strong> recommended</span>
+                    </label>
+                </div>
+
+                <h3 class="subsection-title mt-6">New or Updated Specialist Referrals</h3>
+                <div class="flex flex-wrap gap-1.5 mb-2.5">
+                    ${SPECIALIST_PRESETS.map(sp => `<button type="button" class="quick-chip" data-spec-preset="${GPCore.escapeHtml(sp)}">+ ${GPCore.escapeHtml(sp)}</button>`).join('')}
+                </div>
+                <div id="review-specialist-list" class="space-y-2 mb-3"></div>
+                <div class="flex gap-2.5">
+                    <input type="text" id="review-specialist-input" class="form-control" placeholder="Enter specialist name, specialty, and practice — press Enter...">
+                    <button type="button" id="review-add-specialist-btn" class="shrink-0 px-4 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition">Add</button>
+                </div>
+            `;
+
+            const consentBody = `
+                <div class="space-y-3">
+                    <label class="check-row">
+                        <input type="checkbox" id="review-consent-updates">
+                        <span><strong>Patient Agreement (Required):</strong> The patient (or carer/guardian) agrees with the reviewed GPCCMP and documented updates. <span class="text-red-600">*</span></span>
+                    </label>
+                    <label class="check-row">
+                        <input type="checkbox" id="review-consent-share">
+                        <span><strong>Information Sharing:</strong> Patient consents to sharing updated plan information with existing and/or new members of the multidisciplinary team <span class="text-xs text-gray-500">(required if referrals issued in Section 7)</span>.</span>
+                    </label>
+                    <label class="check-row">
+                        <input type="checkbox" id="review-consent-mhr">
+                        <span><strong>My Health Record Upload:</strong> Patient consents to uploading this GPCCMP review to My Health Record (where available).</span>
+                    </label>
+                    <label class="check-row pt-2 border-t border-gray-100">
+                        <input type="checkbox" id="review-copy-offered">
+                        <span><strong>Copy Offered (Required):</strong> A copy of the updated plan/review was offered to the patient and/or their carer. <span class="text-red-600">*</span></span>
+                    </label>
+                </div>
+            `;
+
+            const nextReviewBody = `
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="text-xs font-medium text-gray-600">Quick set from review date (automatically skips weekends):</span>
+                    <button type="button" data-rev-months="3" class="rev-quick-date-btn text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">+3 Months</button>
+                    <button type="button" data-rev-months="6" class="rev-quick-date-btn text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">+6 Months</button>
+                    <button type="button" data-rev-months="12" class="rev-quick-date-btn text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">+12 Months</button>
+                </div>
+                <div class="max-w-xs">
+                    <label for="review-next-date" class="field-label">Next Scheduled Review Date</label>
+                    <input type="date" id="review-next-date" class="form-control" value="${defaultNextReview}">
+                    <p id="rev-next-date-error" class="hidden mt-1.5 text-xs font-medium text-red-700">Next review date must be after the Date of this Review.</p>
+                </div>
+            `;
+
+            return [
+                GPCore.renderSectionCard({ id: 'rev-mbs', number: 1, title: 'MBS Item & Transition Check', bodyHtml: mbsBody }),
+                GPCore.renderSectionCard({ id: 'rev-patient', number: 2, title: 'Patient & Review Details', bodyHtml: patientBody }),
+                GPCore.renderSectionCard({ id: 'rev-mymedicare', number: 3, title: 'MyMedicare Registration', bodyHtml: myMedicareBody }),
+                GPCore.renderSectionCard({ id: 'rev-goals', number: 4, title: 'Review of Patient Goals & Progress', bodyHtml: goalsProgressBody }),
+                GPCore.renderSectionCard({ id: 'rev-feedback', number: 5, title: 'Feedback from Multidisciplinary Team', bodyHtml: feedbackBody }),
+                GPCore.renderSectionCard({ id: 'rev-updates', number: 6, title: 'Updates to Management Plan', bodyHtml: updatesBody }),
+                GPCore.renderSectionCard({ id: 'rev-referrals', number: 7, title: 'New Referrals & Care Team Updates', bodyHtml: referralsBody }),
+                GPCore.renderSectionCard({ id: 'rev-consent', number: 8, title: 'Patient Agreement & Consent', bodyHtml: consentBody }),
+                GPCore.renderSectionCard({ id: 'rev-next', number: 9, title: 'Next Plan Review', bodyHtml: nextReviewBody })
+            ].join('');
+        }
+
+        /* =====================================================================
+           6. DYNAMIC LIST RENDERERS & DERIVED UI LOGIC
+           ===================================================================== */
+        function initFreshForm() {
+            state.ongoingGoals = [];
+            state.achievedGoals = [];
+            state.newGoals = [];
+            state.otherAllied = [];
+            state.specialists = [];
+            state.easterEggShown = false;
+            state.lastActivityAt = Date.now();
+            state.uidCounter = 1;
+
+            $('form-container').innerHTML = buildFormHtml();
+            hideValidationBanner();
+            invalidateReportPreview();
+            $('print-report-view').innerHTML = '';
+            renderAllDynamicUI();
+            updateDerivedUI();
+        }
+
+        function renderSimpleEditableList(containerId, arr, placeholder, kind, emptyText = '') {
+            const container = $(containerId);
+            if (!container) return;
+            if (!arr.length) {
+                container.innerHTML = emptyText ? `<p class="text-sm text-gray-500 italic">${emptyText}</p>` : '';
+                return;
+            }
+            container.innerHTML = arr.map(item => `
+                <div class="flex items-center gap-2" data-list-kind="${kind}" data-uid="${item.uid}">
+                    <input type="text" class="form-control py-1.5 text-sm simple-list-input" value="${GPCore.escapeHtml(item.text)}" placeholder="${GPCore.escapeHtml(placeholder)}">
+                    <button type="button" class="remove-simple-item-btn text-gray-400 hover:text-red-600 font-bold text-lg px-2" aria-label="Remove">&times;</button>
+                </div>`).join('');
+        }
+
+        function renderAllDynamicUI() {
+            const ogContainer = $('review-ongoing-goals-container');
+            if (ogContainer) {
+                if (!state.ongoingGoals.length) {
+                    ogContainer.innerHTML = '<p class="text-sm text-gray-500 italic py-2 px-1">No itemised ongoing goals added (overall clinical progress summary above is always included).</p>';
+                } else {
+                    ogContainer.innerHTML = state.ongoingGoals.map(item => `
+                        <div class="plan-item-row flex-wrap sm:flex-nowrap" data-rev-list="ongoing" data-uid="${item.uid}">
+                            <select class="rev-ongoing-status text-xs font-semibold rounded-md border border-indigo-200 bg-indigo-50 text-indigo-800 px-2 py-1" aria-label="Goal progress status">
+                                <option value="In Progress" ${item.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="Partially Met" ${item.status === 'Partially Met' ? 'selected' : ''}>Partially Met</option>
+                                <option value="Unmet — Barriers" ${item.status === 'Unmet — Barriers' ? 'selected' : ''}>Unmet — Barriers</option>
+                            </select>
+                            <input type="text" class="plan-item-input rev-goal-input" value="${GPCore.escapeHtml(item.text)}" aria-label="Edit ongoing goal">
+                            <button type="button" class="remove-rev-goal-btn text-gray-400 hover:text-red-600 font-bold text-lg leading-none px-1.5" aria-label="Remove">&times;</button>
+                        </div>`).join('');
+                }
+            }
+
+            // Non-destructive display when "None achieved" is checked (preserves array if unticked)
+            const achContainer = $('review-achieved-goals-container');
+            if (achContainer) {
+                const noneAch = isChk('review-no-achieved-goals');
+                if (noneAch) {
+                    const note = state.achievedGoals.length
+                        ? 'Marked as none achieved (untick above to restore previously entered achieved goals).'
+                        : 'None achieved since last plan.';
+                    achContainer.innerHTML = `<p class="text-sm text-gray-500 italic py-2 px-1">${note}</p>`;
+                } else if (!state.achievedGoals.length) {
+                    achContainer.innerHTML = '<p class="text-sm text-gray-500 italic py-2 px-1">No achieved goals added.</p>';
+                } else {
+                    achContainer.innerHTML = state.achievedGoals.map(item => `
+                        <div class="plan-item-row" data-rev-list="achieved" data-uid="${item.uid}">
+                            <span class="item-tag item-tag-custom">Achieved</span>
+                            <input type="text" class="plan-item-input rev-goal-input" value="${GPCore.escapeHtml(item.text)}" aria-label="Edit achieved goal">
+                            <button type="button" class="remove-rev-goal-btn text-gray-400 hover:text-red-600 font-bold text-lg leading-none px-1.5" aria-label="Remove">&times;</button>
+                        </div>`).join('');
+                }
+            }
+
+            // Non-destructive display when "No new or revised goals" is checked (preserves array if unticked)
+            const newContainer = $('review-new-goals-container');
+            if (newContainer) {
+                const noneNew = isChk('review-no-new-goals');
+                if (noneNew) {
+                    const note = state.newGoals.length
+                        ? 'Marked as no new or revised goals (untick above to restore previously entered goals).'
+                        : 'No new or revised goals.';
+                    newContainer.innerHTML = `<p class="text-sm text-gray-500 italic py-2 px-1">${note}</p>`;
+                } else if (!state.newGoals.length) {
+                    newContainer.innerHTML = '<p class="text-sm text-gray-500 italic py-2 px-1">No new or revised goals added.</p>';
+                } else {
+                    newContainer.innerHTML = state.newGoals.map(item => `
+                        <div class="plan-item-row" data-rev-list="new" data-uid="${item.uid}">
+                            <span class="item-tag item-tag-auto">New / Revised</span>
+                            <input type="text" class="plan-item-input rev-goal-input" value="${GPCore.escapeHtml(item.text)}" aria-label="Edit new goal">
+                            <button type="button" class="remove-rev-goal-btn text-gray-400 hover:text-red-600 font-bold text-lg leading-none px-1.5" aria-label="Remove">&times;</button>
+                        </div>`).join('');
+                }
+            }
+
+            renderSimpleEditableList('review-other-allied-container', state.otherAllied, 'Enter other allied health provider...', 'other-ah');
+            renderSimpleEditableList('review-specialist-list', state.specialists, 'Specialist name & practice', 'spec', 'No new specialists added.');
+        }
+
+        function updateDerivedUI() {
+            const dob = getVal('review-dob');
+            const revDate = getVal('review-date');
+            const origDate = getVal('review-original-plan-date');
+            const nextDate = getVal('review-next-date');
+
+            const ageDisp = $('review-age-display');
+            if (ageDisp) {
+                if (dob) {
+                    const age = GPCore.calculateAge(dob, revDate);
+                    ageDisp.textContent = (age !== null && age >= 0) ? `Age: ${age} years` : 'Invalid DOB';
+                } else {
+                    ageDisp.textContent = 'Age will be calculated';
+                }
+            }
+
+            // MBS 3-month minimum review interval & chronology inline checks
+            const badOrigOrder = Boolean(origDate && revDate && origDate > revDate);
+            const under3m = !badOrigOrder && GPCore.isUnderThreeMonths(origDate, revDate);
+            $('rev-date-order-error')?.classList.toggle('hidden', !badOrigOrder);
+            $('rev-interval-warning')?.classList.toggle('hidden', !under3m);
+
+            const badNextOrder = Boolean(nextDate && revDate && nextDate <= revDate);
+            $('rev-next-date-error')?.classList.toggle('hidden', !badNextOrder);
+
+            const mm = getRadio('review-mymedicare');
+            $('rev-mm-advice-not-reg')?.classList.toggle('hidden', mm !== 'not_registered');
+            $('rev-mm-advice-elsewhere')?.classList.toggle('hidden', mm !== 'registered_elsewhere');
+
+            const noAch = isChk('review-no-achieved-goals');
+            if ($('review-achieved-goal-input')) $('review-achieved-goal-input').disabled = noAch;
+            if ($('review-add-achieved-goal-btn')) $('review-add-achieved-goal-btn').disabled = noAch;
+
+            const noNew = isChk('review-no-new-goals');
+            if ($('review-new-goal-input')) $('review-new-goal-input').disabled = noNew;
+            if ($('review-add-new-goal-btn')) $('review-add-new-goal-btn').disabled = noNew;
+
+            // Non-destructive "No Change" toggles: disable textarea without overwriting clinician's typed notes
+            [
+                ['review-no-med-change', 'review-update-meds'],
+                ['review-no-diag-change', 'review-update-diagnoses'],
+                ['review-no-action-change', 'review-update-actions']
+            ].forEach(([chkId, taId]) => {
+                const ta = $(taId);
+                if (!ta) return;
+                const checked = isChk(chkId);
+                ta.disabled = checked;
+                ta.classList.toggle('opacity-60', checked);
+            });
+        }
+
+        /* =====================================================================
+           7. VALIDATION & UNIFIED REPORT EXPORT (TXT, ARIAL 11PT RTF, PRINT)
+           ===================================================================== */
+        function hideValidationBanner() {
+            $('validation-banner').classList.add('hidden');
+            $('validation-error-list').innerHTML = '';
+            document.querySelectorAll('.field-invalid').forEach(el => el.classList.remove('field-invalid'));
+        }
+
+        function expandSection(secId) {
+            const sec = $(secId);
+            const btn = sec?.querySelector('.section-header-btn');
+            const body = btn ? $(btn.getAttribute('aria-controls')) : null;
+            if (btn && body) {
+                btn.setAttribute('aria-expanded', 'true');
+                body.classList.remove('collapsed');
+            }
+        }
+
+        function validateForm() {
+            hideValidationBanner();
+            const errors = [];
+            let firstSectionId = null;
+
+            const addErr = (msg, secId, elId = null) => {
+                errors.push(msg);
+                if (!firstSectionId) firstSectionId = secId;
+                if (elId) $(elId)?.classList.add('field-invalid');
+            };
+
+            if (!isChk('review-existing-gpccmp-confirm')) {
+                addErr('Confirm the patient has an existing GPCCMP rather than a legacy pre-July 2025 GPMP/TCA (Section 1).', 'rev-mbs');
+            }
+
+            const origDate = getVal('review-original-plan-date');
+            const revDate = getVal('review-date');
+            const nextDate = getVal('review-next-date');
+
+            if (!revDate) {
+                addErr('Enter the Date of this Review (Section 2).', 'rev-patient', 'review-date');
+            }
+            if (origDate && revDate && origDate > revDate) {
+                addErr('Date of Original GPCCMP / Last Review cannot be after the Date of this Review (Section 1).', 'rev-mbs', 'review-original-plan-date');
+            }
+
+            const mm = getRadio('review-mymedicare');
+            if (!mm) {
+                addErr('Select the patient’s MyMedicare registration status (Section 3).', 'rev-mymedicare');
+            }
+
+            // Require actual non-whitespace progress text (prevents blank ongoing goal row bypass)
+            const hasOngoingText = state.ongoingGoals.some(g => g.text.trim().length > 0);
+            const hasAchievedText = !isChk('review-no-achieved-goals') && state.achievedGoals.some(g => g.text.trim().length > 0);
+            if (!getVal('review-progress-summary') && !hasOngoingText && !hasAchievedText) {
+                addErr('Document clinical progress towards existing goals as required under MBS Item 967 / 393 (Section 4).', 'rev-goals', 'review-progress-summary');
+            }
+
+            const hasNewReferrals = document.querySelectorAll('input[name="review-allied"]:checked').length > 0
+                || state.otherAllied.some(a => a.text.trim().length > 0)
+                || isChk('review-pharmacist-dmmr')
+                || state.specialists.some(s => s.text.trim().length > 0);
+
+            if (!isChk('review-consent-updates')) {
+                addErr('Confirm patient agreement with the reviewed plan and documented updates (Section 8).', 'rev-consent');
+            }
+            if (hasNewReferrals && !isChk('review-consent-share')) {
+                addErr('Confirm patient consent to share updated plan information given new/renewed referrals in Section 7 (Section 8).', 'rev-consent');
+            }
+            if (!isChk('review-copy-offered')) {
+                addErr('Confirm a copy of the updated plan/review was offered to the patient/carer (Section 8).', 'rev-consent');
+            }
+            if (nextDate && revDate && nextDate <= revDate) {
+                addErr('Next Scheduled Review Date must be after the Date of this Review (Section 9).', 'rev-next', 'review-next-date');
+            }
+
+            if (errors.length) {
+                $('validation-error-list').innerHTML = errors.map(e => `<li>${GPCore.escapeHtml(e)}</li>`).join('');
+                $('validation-banner').classList.remove('hidden');
+                if (firstSectionId) expandSection(firstSectionId);
+                $('validation-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return { ok: false, myMedicareBlocked: false };
+            }
+            return { ok: true, myMedicareBlocked: mm === 'registered_elsewhere' };
+        }
+
+        function buildReport() {
+            const mbsItem = getRadio('review-mbs') || '967';
+            const revDate = getVal('review-date');
+            const origDate = getVal('review-original-plan-date');
+            const age = GPCore.calculateAge(getVal('review-dob'), revDate);
+            const sections = [];
+
+            const patientLines = [
+                `- Name: ${getVal('review-patient-name') || 'N/A'}`,
+                `- Date of Review: ${GPCore.formatAusDate(revDate)}`,
+                `- DOB: ${GPCore.formatAusDate(getVal('review-dob'))}`,
+                `- Age: ${age !== null && age >= 0 ? `${age} years` : 'N/A'}`,
+                `- Gender: ${GENDER_LABELS[getVal('review-gender')] || 'N/A'}`,
+                `- Medicare No: ${getVal('review-patient-medicare') || 'N/A'}`,
+                `- Aboriginal and/or Torres Strait Islander origin: ${isChk('review-atsi') ? 'Yes' : 'No'}`
+            ];
+            if (origDate) {
+                const earlyNote = GPCore.isUnderThreeMonths(origDate, revDate) ? ' (<3 months — exceptional circumstances apply)' : '';
+                patientLines.push(`- Date of Original GPCCMP / Last Review: ${GPCore.formatAusDate(origDate)}${earlyNote}`);
+            }
+            sections.push({ title: 'Patient & Review Details', type: 'list', items: patientLines });
+
+            sections.push({
+                title: 'MyMedicare & MBS Compliance',
+                type: 'list',
+                items: [
+                    `- Patient's Usual GP: ${getVal('review-regular-gp') || 'N/A'}`,
+                    `- MyMedicare Status: ${MM_LABELS[getRadio('review-mymedicare')] || 'Not specified'}`,
+                    `- Existing GPCCMP confirmed for review: ${isChk('review-existing-gpccmp-confirm') ? 'Yes' : 'No'}`
+                ]
+            });
+
+            if (getVal('review-progress-summary')) {
+                sections.push({ title: 'Clinical Progress Towards Existing Goals', type: 'freetext', items: [getVal('review-progress-summary')] });
+            }
+
+            const ongoingItems = state.ongoingGoals.filter(g => g.text.trim()).map(g => `- [${g.status}] ${g.text.trim()}`);
+            if (ongoingItems.length) {
+                sections.push({ title: 'Ongoing / Partially Met Goals', type: 'list', items: ongoingItems });
+            }
+
+            const achItems = isChk('review-no-achieved-goals')
+                ? ['- None achieved since last plan.']
+                : state.achievedGoals.filter(g => g.text.trim()).map(g => `- ${g.text.trim()}`);
+            sections.push({ title: 'Achieved Goals', type: 'list', items: achItems.length ? achItems : ['- None recorded.'] });
+
+            const newItems = isChk('review-no-new-goals')
+                ? ['- No new or revised goals.']
+                : state.newGoals.filter(g => g.text.trim()).map(g => `- ${g.text.trim()}`);
+            sections.push({ title: 'New / Revised Goals', type: 'list', items: newItems.length ? newItems : ['- None recorded.'] });
+
+            sections.push({
+                title: 'Feedback from Multidisciplinary Team',
+                type: 'freetext',
+                items: [getVal('review-team-feedback') || 'None documented.']
+            });
+
+            sections.push({
+                title: 'Updates to Management Plan',
+                type: 'list',
+                items: [
+                    `- Medication Changes: ${isChk('review-no-med-change') ? 'No Change' : (getVal('review-update-meds') || 'None documented')}`,
+                    `- Diagnosis / Condition Changes: ${isChk('review-no-diag-change') ? 'No Change' : (getVal('review-update-diagnoses') || 'None documented')}`,
+                    `- Patient Actions / Treatments / Services Changes: ${isChk('review-no-action-change') ? 'No Change' : (getVal('review-update-actions') || 'None documented')}`
+                ]
+            });
+
+            const refItems = [];
+            document.querySelectorAll('input[name="review-allied"]:checked').forEach(cb => refItems.push(`- Allied Health Referral: ${cb.value}`));
+            state.otherAllied.forEach(oa => { if (oa.text.trim()) refItems.push(`- Allied Health Referral: ${oa.text.trim()}`); });
+            if (isChk('review-pharmacist-dmmr')) refItems.push('- Pharmacist: Home Medicines Review (DMMR, Item 900) recommended');
+            state.specialists.forEach(sp => { if (sp.text.trim()) refItems.push(`- Specialist Referral: ${sp.text.trim()}`); });
+            sections.push({
+                title: 'New Referrals & Care Team Updates',
+                type: 'list',
+                items: refItems.length ? refItems : ['- No new referrals issued at this review.']
+            });
+
+            sections.push({
+                title: 'Patient Agreement & Consent',
+                type: 'list',
+                items: [
+                    `- Patient agrees with reviewed plan and updates: ${isChk('review-consent-updates') ? 'Yes' : 'No'}`,
+                    `- Consent to share updated plan with multidisciplinary care team: ${isChk('review-consent-share') ? 'Yes' : 'No'}`,
+                    `- Consent to upload review to My Health Record: ${isChk('review-consent-mhr') ? 'Yes' : 'No'}`,
+                    `- Copy of updated plan offered to patient/carer: ${isChk('review-copy-offered') ? 'Yes' : 'No'}`
+                ]
+            });
+
+            sections.push({
+                title: 'Next Plan Review',
+                type: 'list',
+                items: [`- Next Scheduled Review Date: ${GPCore.formatAusDate(getVal('review-next-date'))}`]
+            });
+
+            const headerTitle = 'GP Chronic Condition Management Plan — Review';
+            const subtitle = `MBS Item ${mbsItem} · Review Date: ${GPCore.formatAusDate(revDate)}`;
+
+            return {
+                text: GPCore.buildPlainTextDocument(headerTitle, subtitle, sections),
+                rtf: GPCore.buildRtfDocument(headerTitle, subtitle, sections),
+                printHtml: GPCore.buildPrintHtml(headerTitle, subtitle, sections),
+                dateStamp: revDate || GPCore.getLocalIsoDate(),
+                patientName: getVal('review-patient-name')
+            };
+        }
+
+        function executeExportAction(actionType, bypassMyMedicareWarning = false) {
+            const check = validateForm();
+            if (!check.ok) return;
+
+            if (check.myMedicareBlocked && !bypassMyMedicareWarning) {
+                state.pendingExportAction = actionType;
+                $('ineligible-warning-modal').classList.remove('hidden');
+                return;
+            }
+
+            const report = buildReport();
+            $('report-output').textContent = report.text;
+            $('print-report-view').innerHTML = report.printHtml;
+            $('report-container').classList.remove('hidden');
+
+            if (actionType === 'preview') {
+                $('report-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (actionType === 'print') {
+                window.print();
+            } else {
+                const safeName = GPCore.sanitizeFilename(report.patientName);
+                const baseName = `GPCCMP_Review_${safeName || report.dateStamp}`;
+                if (actionType === 'rtf') {
+                    GPCore.downloadFile(`${baseName}.rtf`, report.rtf, 'application/rtf');
+                    GPCore.showToast('RTF review document downloaded (Arial 11pt)');
+                } else {
+                    GPCore.downloadFile(`${baseName}.txt`, report.text, 'text/plain;charset=utf-8');
+                    GPCore.showToast('Plain text (.txt) review downloaded');
+                }
+            }
+        }
+
+        /* =====================================================================
+           8. LIVE-SYNCED PATIENT-FRIENDLY REVIEW SUMMARY
+           ===================================================================== */
+        function buildPatientSummaryData() {
+            const name = getVal('review-patient-name');
+            const revDate = GPCore.formatAusDate(getVal('review-date'));
+            const gpName = getVal('review-regular-gp');
+            const nextDate = GPCore.formatAusDate(getVal('review-next-date'));
+            const progressSummary = getVal('review-progress-summary');
+
+            const achieved = isChk('review-no-achieved-goals') ? [] : state.achievedGoals.map(g => g.text.trim()).filter(Boolean);
+            const ongoing = state.ongoingGoals.filter(g => g.text.trim()).map(g => `${g.text.trim()} (${g.status})`);
+            const updated = isChk('review-no-new-goals') ? [] : state.newGoals.map(g => g.text.trim()).filter(Boolean);
+
+            const updates = [];
+            if (!isChk('review-no-med-change') && getVal('review-update-meds')) updates.push(`Medications: ${getVal('review-update-meds')}`);
+            if (!isChk('review-no-diag-change') && getVal('review-update-diagnoses')) updates.push(`Conditions / Diagnoses: ${getVal('review-update-diagnoses')}`);
+            if (!isChk('review-no-action-change') && getVal('review-update-actions')) updates.push(`Actions & Services: ${getVal('review-update-actions')}`);
+
+            const referrals = [];
+            document.querySelectorAll('input[name="review-allied"]:checked').forEach(cb => referrals.push(cb.value));
+            state.otherAllied.forEach(oa => { if (oa.text.trim()) referrals.push(oa.text.trim()); });
+            if (isChk('review-pharmacist-dmmr')) referrals.push('Pharmacist (Home Medicines Review)');
+            state.specialists.forEach(sp => { if (sp.text.trim()) referrals.push(sp.text.trim()); });
+
+            const sections = [{
+                title: 'Overview',
+                type: 'freetext',
+                items: [`Hi ${name || 'there'},\nHere is a summary of your Care Plan Review on ${revDate}${gpName ? ` with ${gpName}` : ''}, including the progress you have made and our updated next steps.`]
+            }];
+            if (progressSummary) sections.push({ title: 'Summary of Your Progress', type: 'freetext', items: [progressSummary] });
+            if (achieved.length) sections.push({ title: 'Goals You Have Achieved', type: 'list', items: achieved.map(g => `- ${g}`) });
+            if (ongoing.length) sections.push({ title: 'Goals We Are Continuing to Work On', type: 'list', items: ongoing.map(g => `- ${g}`) });
+            if (updated.length) sections.push({ title: 'New or Updated Goals', type: 'list', items: updated.map(g => `- ${g}`) });
+            if (updates.length) sections.push({ title: 'Key Updates to Your Plan', type: 'list', items: updates.map(u => `- ${u}`) });
+            if (referrals.length) sections.push({ title: 'New or Renewed Care Team Referrals', type: 'list', items: referrals.map(r => `- ${r}`) });
+            if (nextDate && nextDate !== 'N/A') sections.push({ title: 'Next Planned Check-In', type: 'list', items: [`- Scheduled review date: ${nextDate}`] });
+
+            return {
+                name, revDate, progressSummary, achieved, ongoing, updated, updates, referrals, nextDate,
+                plainText: GPCore.buildPlainTextDocument('My Care Plan Review Summary', `Reviewed on ${revDate}`, sections),
+                printHtml: GPCore.buildPrintHtml('My Care Plan Review Summary', `Reviewed on ${revDate}`, sections)
+            };
+        }
+
+        function openPatientSummaryModal() {
+            const s = buildPatientSummaryData();
+            let html = `
+                <div class="p-4 bg-indigo-50 border border-indigo-200 rounded-lg text-indigo-950">
+                    <p class="font-semibold">Hi ${GPCore.escapeHtml(s.name || 'there')},</p>
+                    <p class="mt-1">Here is a clear summary of your Care Plan Review on <strong>${GPCore.escapeHtml(s.revDate)}</strong> and what we agreed on for the months ahead.</p>
+                </div>`;
+            if (s.progressSummary) {
+                html += `<div><h3 class="text-base font-bold text-indigo-800 mb-1.5">Summary of Your Progress</h3><p class="text-gray-800 whitespace-pre-wrap">${GPCore.escapeHtml(s.progressSummary)}</p></div>`;
+            }
+            if (s.achieved.length) {
+                html += `<div><h3 class="text-base font-bold text-emerald-700 mb-1.5">Goals You Have Achieved</h3><ul class="list-disc list-inside space-y-1 text-gray-800">${s.achieved.map(g => `<li>${GPCore.escapeHtml(g)}</li>`).join('')}</ul></div>`;
+            }
+            if (s.ongoing.length) {
+                html += `<div><h3 class="text-base font-bold text-indigo-800 mb-1.5">Goals We Are Continuing</h3><ul class="list-disc list-inside space-y-1 text-gray-800">${s.ongoing.map(g => `<li>${GPCore.escapeHtml(g)}</li>`).join('')}</ul></div>`;
+            }
+            if (s.updated.length) {
+                html += `<div><h3 class="text-base font-bold text-indigo-800 mb-1.5">New or Updated Goals</h3><ul class="list-disc list-inside space-y-1 text-gray-800">${s.updated.map(g => `<li>${GPCore.escapeHtml(g)}</li>`).join('')}</ul></div>`;
+            }
+            if (s.updates.length) {
+                html += `<div><h3 class="text-base font-bold text-indigo-800 mb-1.5">Key Plan Updates</h3><ul class="list-disc list-inside space-y-1 text-gray-800">${s.updates.map(u => `<li class="whitespace-pre-wrap">${GPCore.escapeHtml(u)}</li>`).join('')}</ul></div>`;
+            }
+            if (s.referrals.length) {
+                html += `<div><h3 class="text-base font-bold text-indigo-800 mb-1.5">New or Renewed Referrals</h3><ul class="list-disc list-inside space-y-1 text-gray-800">${s.referrals.map(r => `<li>${GPCore.escapeHtml(r)}</li>`).join('')}</ul></div>`;
+            }
+            if (s.nextDate && s.nextDate !== 'N/A') {
+                html += `<div><h3 class="text-base font-bold text-indigo-800 mb-1.5">Next Planned Check-In</h3><p class="text-gray-800">Scheduled review date: <strong>${GPCore.escapeHtml(s.nextDate)}</strong></p></div>`;
+            }
+            if (!s.progressSummary && !s.achieved.length && !s.ongoing.length && !s.updated.length && !s.updates.length && !s.referrals.length) {
+                html += `<p class="text-gray-500 italic">Document progress, goals, or updates in Sections 4–7 to populate this patient handout.</p>`;
+            }
+            $('patient-summary-content').innerHTML = html;
+            $('patient-summary-modal').classList.remove('hidden');
+        }
+
+        /* =====================================================================
+           9. PRIVACY-FIRST SESSION STORAGE (IDENTIFIER-STRIPPED + WALL-CLOCK WIPE)
+           ===================================================================== */
+        function saveSessionState() {
+            const fields = {};
+            const radios = {};
+
+            $('form-container').querySelectorAll('input, textarea, select').forEach(el => {
+                if (el.closest('.plan-item-row') || el.closest('[data-list-kind]')) return;
+                if (el.id) {
+                    if (TOOL_CONFIG.excludedStorageIds.has(el.id)) return;
+                    fields[el.id] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+                } else if (el.name && el.type === 'radio' && el.checked) {
+                    radios[el.name] = el.value;
+                }
+            });
+
+            const payload = {
+                savedAt: Date.now(),
+                fields,
+                radios,
+                ongoingGoals: state.ongoingGoals,
+                achievedGoals: state.achievedGoals,
+                newGoals: state.newGoals,
+                otherAllied: state.otherAllied,
+                specialists: state.specialists
+            };
+            try { sessionStorage.setItem(TOOL_CONFIG.storageKey, JSON.stringify(payload)); } catch {}
+        }
+
+        function restoreSessionState() {
+            const raw = sessionStorage.getItem(TOOL_CONFIG.storageKey);
+            if (!raw) return;
+            try {
+                const p = JSON.parse(raw);
+                if (p.fields) {
+                    Object.entries(p.fields).forEach(([id, val]) => {
+                        if (TOOL_CONFIG.excludedStorageIds.has(id)) return;
+                        const el = $(id);
+                        if (!el) return;
+                        if (el.type === 'checkbox' || el.type === 'radio') el.checked = Boolean(val);
+                        else el.value = val;
+                    });
+                }
+                if (p.radios) {
+                    Object.entries(p.radios).forEach(([name, val]) => {
+                        const r = document.querySelector(`input[name="${name}"][value="${CSS.escape(val)}"]`);
+                        if (r) r.checked = true;
+                    });
+                }
+                state.ongoingGoals = p.ongoingGoals || [];
+                state.achievedGoals = p.achievedGoals || [];
+                state.newGoals = p.newGoals || [];
+                state.otherAllied = p.otherAllied || [];
+                state.specialists = p.specialists || [];
+
+                // Advance uidCounter past all restored IDs so new items never collide
+                syncUidCounterFromState();
+
+                renderAllDynamicUI();
+                updateDerivedUI();
+                GPCore.showToast('Previous review session restored');
+            } catch {
+                sessionStorage.removeItem(TOOL_CONFIG.storageKey);
+            }
+        }
+
+        // Sleep-safe wall-clock inactivity enforcement (cannot be bypassed by OS sleep / background tab throttling)
+        function enforceOrResetInactivity(checkOnly = false) {
+            const now = Date.now();
+            if (now - state.lastActivityAt >= TOOL_CONFIG.inactivityTimeoutMs) {
+                sessionStorage.removeItem(TOOL_CONFIG.storageKey);
+                ['patient-summary-modal', 'clear-confirm-modal', 'easter-egg-modal', 'ineligible-warning-modal']
+                    .forEach(id => $(id)?.classList.add('hidden'));
+                state.pendingExportAction = null;
+                initFreshForm();
+                GPCore.showToast('Session cleared after 30 minutes of inactivity');
+                if (state.inactivityTimer) clearTimeout(state.inactivityTimer);
+                state.inactivityTimer = setTimeout(() => enforceOrResetInactivity(true), TOOL_CONFIG.inactivityTimeoutMs);
+                return false;
+            }
+            if (!checkOnly) {
+                state.lastActivityAt = now;
+            }
+            const remaining = Math.max(1000, TOOL_CONFIG.inactivityTimeoutMs - (now - state.lastActivityAt));
+            if (state.inactivityTimer) clearTimeout(state.inactivityTimer);
+            state.inactivityTimer = setTimeout(() => enforceOrResetInactivity(true), remaining);
+            return true;
+        }
+
+        function setAllAccordions(expanded) {
+            $('form-container').querySelectorAll('.section-header-btn').forEach(btn => {
+                const body = $(btn.getAttribute('aria-controls'));
+                btn.setAttribute('aria-expanded', String(expanded));
+                body?.classList.toggle('collapsed', !expanded);
+            });
+        }
+
+        /* =====================================================================
+           10. ONE-TIME DELEGATED EVENT WIRING
+           ===================================================================== */
+        function addGoalItem(listKey, inputId, statusSelectId = null) {
+            const input = $(inputId);
+            const text = input?.value.trim();
+            if (!text) return;
+            if (listKey === 'ongoing') {
+                state.ongoingGoals.push({ uid: nextUid(), text, status: getVal(statusSelectId) || 'In Progress' });
+            } else if (listKey === 'achieved') {
+                state.achievedGoals.push({ uid: nextUid(), text });
+            } else if (listKey === 'new') {
+                state.newGoals.push({ uid: nextUid(), text });
+            }
+            input.value = '';
+            invalidateReportPreview();
+            renderAllDynamicUI();
+            saveSessionState();
+            input.focus();
+        }
+
+        function bindStaticEvents() {
+            $('expand-all-btn').addEventListener('click', () => setAllAccordions(true));
+            $('collapse-all-btn').addEventListener('click', () => setAllAccordions(false));
+
+            // Sticky nav pills auto-expand collapsed sections when clicked
+            $('section-nav-links').addEventListener('click', e => {
+                const link = e.target.closest('a.nav-pill');
+                if (!link) return;
+                const targetId = link.getAttribute('href')?.slice(1);
+                if (targetId) expandSection(targetId);
+            });
+
+            $('form-container').addEventListener('click', e => {
+                if (!enforceOrResetInactivity(false)) return;
+
+                const headerBtn = e.target.closest('.section-header-btn');
+                if (headerBtn) {
+                    const expanded = headerBtn.getAttribute('aria-expanded') === 'true';
+                    const body = $(headerBtn.getAttribute('aria-controls'));
+                    headerBtn.setAttribute('aria-expanded', String(!expanded));
+                    body?.classList.toggle('collapsed', expanded);
+                    return;
+                }
+
+                const insertChip = e.target.closest('[data-insert-target]');
+                if (insertChip) {
+                    const ta = $(insertChip.dataset.insertTarget);
+                    const phrase = insertChip.dataset.insertText;
+                    if (ta && phrase && !ta.value.includes(phrase)) {
+                        ta.value = ta.value.trim() ? `${ta.value.trim()}\n- ${phrase}` : `- ${phrase}`;
+                        ta.classList.remove('field-invalid');
+                        ta.focus();
+                        invalidateReportPreview();
+                        saveSessionState();
+                    }
+                    return;
+                }
+
+                const specPreset = e.target.closest('[data-spec-preset]');
+                if (specPreset) {
+                    const inp = $('review-specialist-input');
+                    if (inp) {
+                        inp.value = `${specPreset.dataset.specPreset} — `;
+                        inp.focus();
+                        inp.setSelectionRange(inp.value.length, inp.value.length);
+                    }
+                    return;
+                }
+
+                if (e.target.id === 'review-add-ongoing-goal-btn') { addGoalItem('ongoing', 'review-ongoing-goal-input', 'review-ongoing-goal-status'); return; }
+                if (e.target.id === 'review-add-achieved-goal-btn') { addGoalItem('achieved', 'review-achieved-goal-input'); return; }
+                if (e.target.id === 'review-add-new-goal-btn') { addGoalItem('new', 'review-new-goal-input'); return; }
+
+                if (e.target.closest('.remove-rev-goal-btn')) {
+                    const row = e.target.closest('[data-rev-list]');
+                    const listKey = row?.dataset.revList;
+                    const uid = row?.dataset.uid;
+                    if (listKey === 'ongoing') state.ongoingGoals = state.ongoingGoals.filter(i => i.uid !== uid);
+                    else if (listKey === 'achieved') state.achievedGoals = state.achievedGoals.filter(i => i.uid !== uid);
+                    else if (listKey === 'new') state.newGoals = state.newGoals.filter(i => i.uid !== uid);
+                    invalidateReportPreview();
+                    renderAllDynamicUI();
+                    saveSessionState();
+                    return;
+                }
+
+                if (e.target.id === 'review-add-other-allied-btn') {
+                    state.otherAllied.push({ uid: nextUid(), text: '' });
+                    invalidateReportPreview();
+                    renderAllDynamicUI();
+                    $('review-other-allied-container').querySelector('input:last-of-type')?.focus();
+                    saveSessionState();
+                    return;
+                }
+
+                if (e.target.id === 'review-add-specialist-btn') {
+                    const inp = $('review-specialist-input');
+                    const val = inp?.value.trim();
+                    if (val) {
+                        state.specialists.push({ uid: nextUid(), text: val });
+                        inp.value = '';
+                        invalidateReportPreview();
+                        renderAllDynamicUI();
+                        saveSessionState();
+                        inp.focus();
+                    }
+                    return;
+                }
+
+                if (e.target.closest('.remove-simple-item-btn')) {
+                    const row = e.target.closest('[data-list-kind]');
+                    const kind = row?.dataset.listKind;
+                    const uid = row?.dataset.uid;
+                    if (kind === 'other-ah') state.otherAllied = state.otherAllied.filter(i => i.uid !== uid);
+                    else if (kind === 'spec') state.specialists = state.specialists.filter(i => i.uid !== uid);
+                    invalidateReportPreview();
+                    renderAllDynamicUI();
+                    saveSessionState();
+                    return;
+                }
+
+                const quickBtn = e.target.closest('.rev-quick-date-btn');
+                if (quickBtn) {
+                    const dateIso = GPCore.addMonthsSkipWeekend(getVal('review-date'), parseInt(quickBtn.dataset.revMonths, 10));
+                    if ($('review-next-date')) $('review-next-date').value = dateIso;
+                    invalidateReportPreview();
+                    updateDerivedUI();
+                    saveSessionState();
+                    GPCore.showToast(`Next review set to ${GPCore.formatAusDate(dateIso)}`);
+                }
+            });
+
+            $('form-container').addEventListener('keydown', e => {
+                if (e.key !== 'Enter') return;
+                const map = {
+                    'review-ongoing-goal-input': 'review-add-ongoing-goal-btn',
+                    'review-achieved-goal-input': 'review-add-achieved-goal-btn',
+                    'review-new-goal-input': 'review-add-new-goal-btn',
+                    'review-specialist-input': 'review-add-specialist-btn'
+                };
+                if (map[e.target.id]) { e.preventDefault(); $(map[e.target.id])?.click(); }
+            });
+
+            const handleMutation = e => {
+                if (!enforceOrResetInactivity(false)) return;
+                const t = e.target;
+                if (t.classList.contains('field-invalid')) t.classList.remove('field-invalid');
+
+                invalidateReportPreview();
+
+                if (t.id === 'review-patient-name') {
+                    const match = t.value.trim().toLowerCase() === atob('YmlnIGJyb3RoZXIh');
+                    if (match && !state.easterEggShown) { state.easterEggShown = true; $('easter-egg-modal').classList.remove('hidden'); }
+                    else if (!match) state.easterEggShown = false;
+                    return;
+                }
+                if (t.id === 'review-patient-medicare') return;
+
+                if (t.classList.contains('rev-goal-input') || t.classList.contains('rev-ongoing-status')) {
+                    const row = t.closest('[data-rev-list]');
+                    const listKey = row?.dataset.revList;
+                    const arr = listKey === 'ongoing' ? state.ongoingGoals : (listKey === 'achieved' ? state.achievedGoals : state.newGoals);
+                    const item = arr.find(i => i.uid === row?.dataset.uid);
+                    if (item) {
+                        if (t.classList.contains('rev-goal-input')) item.text = t.value;
+                        else item.status = t.value;
+                    }
+                    saveSessionState();
+                    return;
+                }
+
+                if (t.classList.contains('simple-list-input')) {
+                    const row = t.closest('[data-list-kind]');
+                    const arr = row?.dataset.listKind === 'other-ah' ? state.otherAllied : state.specialists;
+                    const item = arr.find(i => i.uid === row?.dataset.uid);
+                    if (item) item.text = t.value;
+                    saveSessionState();
+                    return;
+                }
+
+                // Re-render non-destructively when toggling "None achieved" or "No new goals"
+                if (t.id === 'review-no-achieved-goals' || t.id === 'review-no-new-goals') {
+                    renderAllDynamicUI();
+                }
+
+                updateDerivedUI();
+
+                if (!TOOL_CONFIG.excludedStorageIds.has(t.id)) {
+                    saveSessionState();
+                }
+            };
+
+            // Clean separation of input vs change: prevents double firing on checkboxes, radios, selects, and dates
+            const onFormEvent = e => {
+                const t = e.target;
+                const isSelectOrCheckOrDate = t.type === 'checkbox' || t.type === 'radio' || t.tagName === 'SELECT' || t.type === 'date';
+                if (e.type === 'input' && isSelectOrCheckOrDate) return;
+                if (e.type === 'change' && !isSelectOrCheckOrDate) return;
+                handleMutation(e);
+            };
+
+            $('form-container').addEventListener('input', onFormEvent);
+            $('form-container').addEventListener('change', onFormEvent);
+
+            // Toolbar Buttons
+            $('patient-summary-btn').addEventListener('click', openPatientSummaryModal);
+            $('preview-report-btn').addEventListener('click', () => executeExportAction('preview'));
+            $('print-report-btn').addEventListener('click', () => executeExportAction('print'));
+            $('save-txt-btn').addEventListener('click', () => executeExportAction('txt'));
+            $('save-rtf-btn').addEventListener('click', () => executeExportAction('rtf'));
+
+            window.addEventListener('beforeprint', () => {
+                $('print-report-view').innerHTML = !$('patient-summary-modal').classList.contains('hidden')
+                    ? buildPatientSummaryData().printHtml
+                    : buildReport().printHtml;
+            });
+
+            $('copy-report-btn').addEventListener('click', () => {
+                if (GPCore.copyText($('report-output').textContent)) {
+                    const btn = $('copy-report-btn');
+                    btn.textContent = 'Copied!';
+                    GPCore.showToast('Review document copied to clipboard');
+                    setTimeout(() => { btn.textContent = 'Copy to Clipboard'; }, 2000);
+                } else GPCore.showToast('Unable to copy automatically — please select text manually');
+            });
+
+            const closeSummary = () => $('patient-summary-modal').classList.add('hidden');
+            $('close-summary-btn').addEventListener('click', closeSummary);
+            $('close-summary-x').addEventListener('click', closeSummary);
+            $('copy-summary-btn').addEventListener('click', () => {
+                if (GPCore.copyText(buildPatientSummaryData().plainText)) {
+                    const btn = $('copy-summary-btn');
+                    btn.textContent = 'Copied!';
+                    GPCore.showToast('Patient summary copied to clipboard');
+                    setTimeout(() => { btn.textContent = 'Copy to Clipboard'; }, 2000);
+                }
+            });
+            $('print-summary-btn').addEventListener('click', () => {
+                $('print-report-view').innerHTML = buildPatientSummaryData().printHtml;
+                window.print();
+            });
+
+            $('clear-form-btn').addEventListener('click', () => $('clear-confirm-modal').classList.remove('hidden'));
+            $('cancel-clear-btn').addEventListener('click', () => $('clear-confirm-modal').classList.add('hidden'));
+            $('confirm-clear-btn').addEventListener('click', () => {
+                $('clear-confirm-modal').classList.add('hidden');
+                sessionStorage.removeItem(TOOL_CONFIG.storageKey);
+                initFreshForm();
+                GPCore.showToast('Review form cleared');
+            });
+
+            $('ineligible-cancel-btn').addEventListener('click', () => {
+                $('ineligible-warning-modal').classList.add('hidden');
+                state.pendingExportAction = null;
+            });
+            $('ineligible-proceed-btn').addEventListener('click', () => {
+                $('ineligible-warning-modal').classList.add('hidden');
+                const act = state.pendingExportAction;
+                state.pendingExportAction = null;
+                if (act) executeExportAction(act, true);
+            });
+
+            $('close-easter-egg').addEventListener('click', () => $('easter-egg-modal').classList.add('hidden'));
+
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay && overlay.id !== 'restore-confirm-modal') overlay.classList.add('hidden');
+                });
+            });
+
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+                ['patient-summary-modal', 'clear-confirm-modal', 'easter-egg-modal', 'ineligible-warning-modal'].forEach(id => $(id)?.classList.add('hidden'));
+            });
+
+            // Global activity & wake listeners for 30-min wall-clock inactivity auto-wipe
+            ['pointerdown', 'keydown'].forEach(evt => {
+                document.addEventListener(evt, () => enforceOrResetInactivity(false), { passive: true });
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) enforceOrResetInactivity(true);
+            });
+            window.addEventListener('focus', () => enforceOrResetInactivity(true));
+        }
+
+        /* =====================================================================
+           11. BOOT SEQUENCE
+           ===================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Purge legacy storage keys that previously cached patient DOB
+            TOOL_CONFIG.legacyStorageKeys.forEach(k => {
+                try { sessionStorage.removeItem(k); } catch {}
+            });
+
+            bindStaticEvents();
+            initFreshForm();
+            enforceOrResetInactivity(false);
+
+            const savedRaw = sessionStorage.getItem(TOOL_CONFIG.storageKey);
+            if (savedRaw) {
+                try {
+                    const parsed = JSON.parse(savedRaw);
+                    if (parsed?.savedAt && (Date.now() - parsed.savedAt) < TOOL_CONFIG.inactivityTimeoutMs) {
+                        const modal = $('restore-confirm-modal');
+                        modal.classList.remove('hidden');
+                        $('confirm-restore-btn').addEventListener('click', () => { modal.classList.add('hidden'); restoreSessionState(); }, { once: true });
+                        $('start-fresh-btn').addEventListener('click', () => { modal.classList.add('hidden'); sessionStorage.removeItem(TOOL_CONFIG.storageKey); }, { once: true });
+                    } else sessionStorage.removeItem(TOOL_CONFIG.storageKey);
+                } catch { sessionStorage.removeItem(TOOL_CONFIG.storageKey); }
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

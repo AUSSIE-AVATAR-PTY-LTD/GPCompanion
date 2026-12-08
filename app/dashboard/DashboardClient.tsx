@@ -268,17 +268,25 @@ function DashboardInner({ profile, subscription, invoices }: { profile: Profile;
             <CardTitle className="text-lg text-slate-900">Your Clinical Tools</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-6">
-            <a href="/api/tools?tool=gpccmp" className="group">
-              <div className="border border-teal-100 rounded-xl p-5 hover:border-teal-300 hover:shadow-md transition-all cursor-pointer bg-gradient-to-br from-white to-teal-50/30">
+            <div className="group">
+              <div className="h-full border border-teal-100 rounded-xl p-5 hover:border-teal-300 hover:shadow-md transition-all bg-gradient-to-br from-white to-teal-50/30">
                 <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center mb-3 group-hover:bg-teal-200 transition-colors">
                   <svg className="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                 </div>
-                <h3 className="font-semibold text-slate-900">GPCCMP Tool</h3>
-                <p className="text-sm text-slate-500 mt-1">Create GP Chronic Care Management Plans</p>
+                <h3 className="font-semibold text-slate-900">GPCCMP Tools</h3>
+                <p className="text-sm text-slate-500 mt-1">Create and review GP Chronic Care Management Plans</p>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  <a href="/api/tools?tool=gpccmp" className="text-sm font-medium bg-teal-600 hover:bg-teal-700 text-white px-3 py-1.5 rounded-lg transition-colors">
+                    New GPCCMP →
+                  </a>
+                  <a href="/api/tools?tool=gpccmp-review" className="text-sm font-medium border border-teal-600 text-teal-700 hover:bg-teal-50 px-3 py-1.5 rounded-lg transition-colors">
+                    GPCCMP Review →
+                  </a>
+                </div>
               </div>
-            </a>
+            </div>
             <a href="/HealthAssessments" className="group">
               <div className="border border-teal-100 rounded-xl p-5 hover:border-teal-300 hover:shadow-md transition-all cursor-pointer bg-gradient-to-br from-white to-teal-50/30">
                 <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center mb-3 group-hover:bg-teal-200 transition-colors">

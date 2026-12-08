@@ -3,7 +3,8 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
-const cards = [
+const cards: { title: string; desc: string; href: string; isNew?: boolean }[] = [
+  { title: "Healthy Kids Check",                                           desc: "GP Health Assessment Tool for 3-year-old children",                           href: "/api/tools?tool=healthy-kids", isNew: true },
   { title: "Type 2 Diabetes Risk Evaluation",                              desc: "GP Health Assessment Tool for people aged 40–49 years",                     href: "/api/tools?tool=diabetes-risk" },
   { title: "45–49 Year Old Health Assessment",                             desc: "GP Health Assessment Tool for people at risk of developing chronic disease", href: "/api/tools?tool=health-check-45" },
   { title: "75+ Health Assessment",                                        desc: "GP Health Assessment Tool for older adults",                                  href: "/api/tools?tool=health-assessment-75" },
@@ -44,7 +45,7 @@ export default function HealthAssessmentsPage() {
         <section className="py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {cards.map(({ title, desc, href }) => (
+              {cards.map(({ title, desc, href, isNew }) => (
                 <a
                   key={href}
                   href={href}
@@ -55,6 +56,11 @@ export default function HealthAssessmentsPage() {
                     <CardHeader className="pt-6 px-6">
                       <CardTitle className="text-base font-semibold text-slate-900 leading-snug">
                         {title}
+                        {isNew && (
+                          <span className="ml-2 align-middle inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full">
+                            New
+                          </span>
+                        )}
                       </CardTitle>
                       <CardDescription className="text-slate-500 mt-1 text-sm leading-relaxed">
                         {desc}

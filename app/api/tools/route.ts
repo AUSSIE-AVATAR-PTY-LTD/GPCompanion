@@ -5,7 +5,9 @@ import { readFile } from "fs/promises"
 import path from "path"
 
 const ALLOWED_FILES: Record<string, string> = {
-  "gpccmp":                "GPCCMP and Review generator.html",
+  "gpccmp":                "GPCCMP.html",
+  "gpccmp-review":         "GPCCMPReview.html",
+  "healthy-kids":          "HealthyKidsCheck.html",
   "1554":                  "1554.html",
   "diabetes-risk":         "40-49DiabetesRiskAssessment.html",
   "health-check-45":       "45-49YearHealthCheck.html",
@@ -77,11 +79,13 @@ export async function GET(request: Request) {
 
     const navbar = `
 <style>
-  /* Hide any nav already built into the HTML tool */
-  body > nav { display: none !important; }
+  /* Hide any site nav already built into the HTML tool, but keep the
+     tools' own section navigation bar (.utility-bar) */
+  body > nav:not(.utility-bar) { display: none !important; }
+  @media print { #gpc-navbar { display: none !important; } }
   #gpc-navbar {
-    position: sticky;
-    top: 0;
+    /* Not sticky: the upgraded tools have their own sticky section bar */
+    position: relative;
     z-index: 9999;
     background: #ffffff;
     border-bottom: 1px solid #ccfbf1;

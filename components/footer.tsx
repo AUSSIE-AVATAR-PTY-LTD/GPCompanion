@@ -63,12 +63,22 @@ export function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <Link href="/gpccmp" className="text-teal-300 hover:text-white transition-colors text-sm flex items-center gap-1.5">
-                  <span className="text-teal-600">›</span> GPCCMP Tool
+                  <span className="text-teal-600">›</span> New GPCCMP
+                </Link>
+              </li>
+              <li>
+                <Link href="/gpccmp-review" className="text-teal-300 hover:text-white transition-colors text-sm flex items-center gap-1.5">
+                  <span className="text-teal-600">›</span> GPCCMP Review
                 </Link>
               </li>
               <li>
                 <Link href="/HealthAssessments" className="text-teal-300 hover:text-white transition-colors text-sm flex items-center gap-1.5">
                   <span className="text-teal-600">›</span> Health Assessments
+                </Link>
+              </li>
+              <li>
+                <Link href="/healthy-kids-check" className="text-teal-300 hover:text-white transition-colors text-sm flex items-center gap-1.5">
+                  <span className="text-teal-600">›</span> Healthy Kids Check
                 </Link>
               </li>
               <li>

@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Kids Check (3-Year-Old)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           GPCOMPANION UNIFIED CLINICAL DESIGN SYSTEM (INDIGO REFERENCE THEME)
+           ===================================================================== */
+        :root {
+            --brand-primary: #4338ca;        /* indigo-700 */
+            --brand-primary-hover: #3730a3;  /* indigo-800 */
+            --brand-primary-dark: #312e81;   /* indigo-900 */
+            --brand-accent: #4f46e5;         /* indigo-600 */
+            --brand-soft-bg: #eef2ff;        /* indigo-50 */
+            --brand-soft-border: #c7d2fe;    /* indigo-200 */
+            --surface-canvas: #f3f4f6;       /* gray-100 */
+            --surface-card: #ffffff;
+            --surface-subtle: #f9fafb;       /* gray-50 */
+            --border-default: #e5e7eb;       /* gray-200 */
+            --border-input: #d1d5db;         /* gray-300 */
+            --text-primary: #111827;         /* gray-900 */
+            --text-secondary: #4b5563;       /* gray-600 */
+        }
+
+        /* Offline / CDN-block safeguard for hidden modals, conditional panels & preview */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Dedicated responsive privacy badge (immune to .hidden override & CDN blocks) */
+        .privacy-badge {
+            display: none;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--brand-primary-hover);
+            background-color: var(--brand-soft-bg);
+            border: 1px solid var(--brand-soft-border);
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            .privacy-badge {
+                display: inline-flex;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 4.5rem;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--surface-canvas);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Section Cards & Smooth Accordion --- */
+        .section-card {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-default);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px -2px rgba(17, 24, 39, 0.06), 0 2px 4px -2px rgba(17, 24, 39, 0.04);
+            margin-bottom: 1.75rem;
+            overflow: hidden;
+        }
+
+        .section-header-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            padding: 0.875rem 1.5rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            transition: background-color 0.15s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .section-header-btn:hover {
+            background-color: var(--brand-primary-hover);
+        }
+
+        .section-header-btn:focus-visible {
+            outline: 3px solid #a5b4fc;
+            outline-offset: -3px;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.625rem;
+            height: 1.625rem;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .chevron-icon {
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .section-header-btn[aria-expanded="false"] .chevron-icon {
+            transform: rotate(-90deg);
+        }
+
+        /* Grid-row accordion animation (never clips tall dynamic content) */
+        .accordion-body {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows 0.25s ease, opacity 0.2s ease;
+            opacity: 1;
+        }
+
+        .accordion-body.collapsed {
+            grid-template-rows: 0fr;
+            opacity: 0;
+        }
+
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        .section-content {
+            padding: 1.5rem;
+        }
+
+        /* --- Unified Inputs & Subsections --- */
+        .field-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.925rem;
+            line-height: 1.4;
+            color: var(--text-primary);
+            background-color: var(--surface-subtle);
+            border: 1px solid var(--border-input);
+            border-radius: 0.5rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: var(--brand-accent);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+        }
+
+        .form-control[readonly] {
+            background-color: #e5e7eb;
+            color: #1f2937;
+            cursor: default;
+        }
+
+        .subsection-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            margin-top: 0.25rem;
+            margin-bottom: 0.875rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid var(--border-default);
+        }
+
+        .details-container {
+            padding-left: 1.75rem;
+            margin-top: 0.45rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.25rem 0;
+            cursor: pointer;
+            font-size: 0.9375rem;
+            color: #1f2937;
+        }
+
+        .check-row input[type="checkbox"],
+        .check-row input[type="radio"] {
+            margin-top: 0.2rem;
+            width: 1rem;
+            height: 1rem;
+            accent-color: var(--brand-accent);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* --- WHO Chart Card Styling --- */
+        .who-chart-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-default);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+        }
+
+        .who-chart-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Sticky Utility Navigation Bar --- */
+        .utility-bar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-default);
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.05);
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.7rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #374151;
+            background-color: #f3f4f6;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            text-decoration: none;
+        }
+
+        .nav-pill:hover {
+            background-color: var(--brand-soft-bg);
+            color: var(--brand-primary);
+        }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 1.75rem;
+            border-radius: 0.875rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.18);
+            width: 100%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* --- Toast Notification --- */
+        #toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            pointer-events: none;
+        }
+
+        .toast-item {
+            pointer-events: auto;
+            background-color: #1e1b4b;
+            color: #ffffff;
+            padding: 0.7rem 1.1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        /* --- Print View (Hidden on Screen, Primary Output on Print/PDF) --- */
+        #print-report-view {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-family: Arial, Helvetica, sans-serif !important;
+                font-size: 11pt !important;
+                line-height: 1.4 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .no-print,
+            .utility-bar,
+            .modal-overlay,
+            #toast-container,
+            #app-shell {
+                display: none !important;
+            }
+
+            #print-report-view {
+                display: block !important;
+                width: 100% !important;
+                padding: 0 !important;
+            }
+
+            .print-header {
+                text-align: center;
+                border-bottom: 1.5pt solid #111827;
+                padding-bottom: 8pt;
+                margin-bottom: 14pt;
+            }
+
+            .print-header h1 {
+                font-size: 15pt;
+                font-weight: 700;
+                margin: 0 0 4pt 0;
+            }
+
+            .print-header p {
+                font-size: 11pt;
+                margin: 0;
+            }
+
+            .print-section {
+                margin-bottom: 11pt;
+            }
+
+            .print-section h2 {
+                font-size: 11pt;
+                font-weight: 700;
+                text-transform: uppercase;
+                text-decoration: underline;
+                margin: 0 0 4pt 0;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            .print-section ul {
+                list-style: none;
+                padding-left: 14pt;
+                margin: 0;
+            }
+
+            .print-section li {
+                text-indent: -10pt;
+                padding-left: 10pt;
+                margin-bottom: 2.5pt;
+                white-space: pre-wrap;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .print-charts-wrapper {
+                margin-top: 14pt;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .print-charts-wrapper h2 {
+                font-size: 11pt;
+                font-weight: 700;
+                text-transform: uppercase;
+                text-decoration: underline;
+                margin: 0 0 6pt 0;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            /* 2-column A4 print grid keeps WHO SVG axis labels crisp and legible */
+            .print-charts-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10pt !important;
+            }
+
+            .print-charts-grid .who-chart-card {
+                border: 1px solid #d1d5db !important;
+                padding: 6pt !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .print-footer {
+                margin-top: 18pt;
+                padding-top: 6pt;
+                border-top: 0.75pt solid #9ca3af;
+                font-size: 9pt;
+                color: #4b5563;
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Utility Bar -->
+    <nav class="utility-bar no-print" aria-label="Assessment Navigation">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto py-0.5" id="section-nav-links">
+                <a href="#sec-patient" class="nav-pill">1. Patient</a>
+                <a href="#sec-intro" class="nav-pill">2. Consent</a>
+                <a href="#sec-history" class="nav-pill">3. History</a>
+                <a href="#sec-exam" class="nav-pill">4. Exam &amp; WHO</a>
+                <a href="#sec-plan" class="nav-pill">5. Plan</a>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="privacy-badge" title="100% client-side. Child's name, DOB, Medicare number, and carer name are never saved to browser storage. Auto-clears after 30 minutes of inactivity.">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    Local Only · 30m Auto-Wipe
+                </span>
+                <button type="button" id="expand-all-btn" class="text-xs font-medium text-gray-700 hover:text-indigo-700 bg-gray-100 hover:bg-indigo-50 px-2.5 py-1.5 rounded-md transition">Expand All</button>
+                <button type="button" id="collapse-all-btn" class="text-xs font-medium text-gray-700 hover:text-indigo-700 bg-gray-100 hover:bg-indigo-50 px-2.5 py-1.5 rounded-md transition">Collapse All</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Interactive Application Shell -->
+    <div id="app-shell" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 no-print">
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold uppercase tracking-wide mb-3">
+                3-Year-Old Check · 36–47 Months · WHO 2006 Centiles
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">Healthy Kids Check</h1>
+            <p class="text-base text-gray-600 mt-2 max-w-2xl mx-auto">Comprehensive Child Health &amp; Development Check for 3-Year-Olds (36–47 Months)</p>
+            <p class="text-sm text-gray-700 mt-3 font-semibold">Developed by Dr Bobby Tork MD, FRACGP-RG</p>
+            <p class="text-xs text-gray-500 mt-0.5">&copy; 2026 Dr Bobby Tork</p>
+        </header>
+
+        <main class="max-w-4xl mx-auto">
+            <!-- Eligibility Error Banner -->
+            <div id="eligibility-message-container" aria-live="assertive"></div>
+
+            <!-- Dynamic Form Container -->
+            <div id="form-container"></div>
+
+            <!-- Action Toolbar -->
+            <div id="action-buttons" class="mt-8 p-4 bg-white border border-gray-200 rounded-xl shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="clear-form-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-gray-700 bg-gray-100 hover:bg-red-50 hover:text-red-700 border border-gray-300 hover:border-red-300 transition">
+                    Clear Form
+                </button>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="preview-report-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">
+                        Preview Report
+                    </button>
+                    <button type="button" id="print-report-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-white bg-slate-700 hover:bg-slate-800 shadow-sm transition">
+                        Print / PDF
+                    </button>
+                    <button type="button" id="save-txt-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition">
+                        Save as .txt
+                    </button>
+                    <button type="button" id="save-rtf-btn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">
+                        Save as .rtf
+                    </button>
+                </div>
+            </div>
+
+            <!-- Generated Report Preview -->
+            <section id="report-container" class="mt-8 hidden" aria-label="Generated Healthy Kids Check Report">
+                <div class="section-card">
+                    <div class="bg-indigo-700 text-white px-6 py-3.5 flex items-center justify-between">
+                        <h2 class="text-lg font-bold">Generated Healthy Kids Check Report</h2>
+                        <button type="button" id="copy-report-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium rounded-md text-indigo-900 bg-white hover:bg-indigo-50 shadow-sm transition">
+                            Copy to Clipboard
+                        </button>
+                    </div>
+                    <div class="p-6 bg-white">
+                        <pre id="report-output" class="p-4 bg-gray-50 border border-gray-200 rounded-lg whitespace-pre-wrap font-mono text-sm text-gray-800 leading-relaxed overflow-x-auto"></pre>
+                        <div id="report-charts-container" class="mt-6 hidden">
+                            <h3 class="text-sm font-bold text-gray-800 uppercase tracking-wide mb-3 border-b border-gray-200 pb-1.5">WHO Child Growth Standards (36–48 Months)</h3>
+                            <div id="report-charts-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Dedicated Print / Save-to-PDF Output Container -->
+    <div id="print-report-view" aria-hidden="true"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Modals -->
+    <div id="easter-egg-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="easter-egg-title">
+        <div class="modal-content text-center">
+            <h3 id="easter-egg-title" class="text-lg font-bold text-indigo-800 mb-1">Developed by Dr Bobby Tork MD, FRACGP-RG</h3>
+            <p class="text-sm text-gray-600">&copy; 2026 Dr Bobby Tork</p>
+            <button type="button" id="close-easter-egg" class="mt-5 inline-flex items-center px-5 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition">Close</button>
+        </div>
+    </div>
+
+    <div id="clear-confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+        <div class="modal-content text-center">
+            <h3 id="clear-modal-title" class="text-lg font-bold text-gray-900 mb-2">Clear Healthy Kids Check?</h3>
+            <p class="text-sm text-gray-600 mb-6">All entered clinical data for this session will be permanently cleared.</p>
+            <div class="flex justify-center gap-3">
+                <button type="button" id="cancel-clear-btn" class="px-4 py-2 text-sm font-medium rounded-lg text-gray-700 bg-gray-200 hover:bg-gray-300 transition">Cancel</button>
+                <button type="button" id="confirm-clear-btn" class="px-4 py-2 text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transition">Clear Form</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="restore-confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="restore-modal-title">
+        <div class="modal-content text-center">
+            <h3 id="restore-modal-title" class="text-xl font-bold text-gray-900 mb-2">Restore Previous Session?</h3>
+            <p class="text-sm text-gray-600 mb-6">Non-identifying clinical draft data from this browser tab was found (Name, DOB, Medicare No, and Carer Name are never stored). Would you like to continue where you left off?</p>
+            <div class="flex justify-center gap-3">
+                <button type="button" id="start-fresh-btn" class="px-5 py-2 text-sm font-medium rounded-lg text-gray-700 bg-gray-200 hover:bg-gray-300 transition">Start Fresh</button>
+                <button type="button" id="confirm-restore-btn" class="px-5 py-2 text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition">Restore Session</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        'use strict';
+
+        /* =====================================================================
+           1. TOOL CONFIGURATION
+           ===================================================================== */
+        const TOOL_CONFIG = {
+            id: 'ha_healthy_kids_3yo',
+            storageKey: 'gpc_ha_healthy_kids_3yo_v3',
+            reportTitle: 'Healthy Kids Check (3-Year-Old)',
+            reportSubtitle: '3-Year-Old Child Health & Development Assessment (36–47 Months)',
+            filePrefix: 'HealthyKidsCheck_3yo',
+            // Physiological bounds for 3-year-olds (eliminates mid-keystroke false WHO alerts)
+            minHeightCm: 50,
+            maxHeightCm: 140,
+            minWeightKg: 5,
+            maxWeightKg: 40,
+            minHeadCircCm: 35,
+            maxHeadCircCm: 65,
+            inactivityTimeoutMs: 30 * 60 * 1000, // 30 minutes
+            // Strict direct identifier exclusion from browser storage
+            excludedStorageIds: new Set(['patient-name', 'patient-dob', 'patient-medicare', 'carer-name'])
+        };
+
+        const DYNAMIC_LIST_IDS = ['investigations-list', 'allied-health-list', 'specialist-list'];
+        const DEFAULT_STATIC_INVESTIGATIONS = new Set(['vitamin d', 'fbe', 'ferritin']);
+
+        /* =====================================================================
+           2. SHARED CORE UTILITIES (GOLD-STANDARD GPCORE)
+           ===================================================================== */
+        const GPCore = {
+            getLocalIsoDate(dateObj = new Date()) {
+                const y = dateObj.getFullYear();
+                const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+                const d = String(dateObj.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            },
+
+            parseLocalIso(isoStr) {
+                if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+                const [y, m, d] = isoStr.split('-').map(Number);
+                const date = new Date(y, m - 1, d);
+                if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+                return date;
+            },
+
+            addMonthsSafe(date, monthsToAdd) {
+                const target = new Date(date.getFullYear(), date.getMonth() + monthsToAdd, 1);
+                const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+                target.setDate(Math.min(date.getDate(), lastDay));
+                return target;
+            },
+
+            // Returns empty string when baseIso is cleared/invalid so stale reminder dates are never retained
+            calculateAnnualBusinessDate(baseIso) {
+                const base = this.parseLocalIso(baseIso);
+                if (!base) return '';
+                const target = this.addMonthsSafe(base, 12);
+                const day = target.getDay();
+                if (day === 6) target.setDate(target.getDate() + 2);
+                else if (day === 0) target.setDate(target.getDate() + 1);
+                return this.getLocalIsoDate(target);
+            },
+
+            formatAusDate(isoDate) {
+                if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return 'N/A';
+                const [year, month, day] = isoDate.split('-');
+                return `${day}/${month}/${year}`;
+            },
+
+            // Safe sessionStorage wrappers (prevent SecurityError from breaking Boot, Clear, or Auto-Wipe)
+            storageGet(key) {
+                try {
+                    return sessionStorage.getItem(key);
+                } catch (err) {
+                    console.warn('Session storage read unavailable:', err);
+                    return null;
+                }
+            },
+
+            storageSet(key, value) {
+                try {
+                    sessionStorage.setItem(key, value);
+                    return true;
+                } catch (err) {
+                    console.warn('Session storage write unavailable:', err);
+                    return false;
+                }
+            },
+
+            storageRemove(key) {
+                try {
+                    sessionStorage.removeItem(key);
+                } catch (err) {
+                    console.warn('Session storage remove unavailable:', err);
+                }
+            },
+
+            escapeHtml(str) {
+                if (typeof str !== 'string') return '';
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            },
+
+            // Full RTF escaping with signed 16-bit Unicode (\uN?) and \line\n for clean hanging bullets
+            escapeRtf(str) {
+                if (typeof str !== 'string') return '';
+                let out = '';
+                for (let i = 0; i < str.length; i++) {
+                    const code = str.charCodeAt(i);
+                    const ch = str[i];
+                    if (ch === '\\') out += '\\\\';
+                    else if (ch === '{') out += '\\{';
+                    else if (ch === '}') out += '\\}';
+                    else if (ch === '\r') continue;
+                    else if (ch === '\n') out += '\\line\n';
+                    else if (code > 127) {
+                        const signed = code > 32767 ? code - 65536 : code;
+                        out += `\\u${signed}?`;
+                    } else {
+                        out += ch;
+                    }
+                }
+                return out;
+            },
+
+            buildRtfDocument(headerTitle, subtitleLine, sections) {
+                let rtf = '{\\rtf1\\ansi\\ansicpg1252\\deff0{\\fonttbl{\\f0\\fswiss\\fcharset0 Arial;}}\\viewkind4\\uc1\\pard\\f0\\fs22\n';
+                rtf += `{\\pard\\qc\\b\\f0\\fs28 ${this.escapeRtf(headerTitle)}\\b0\\par}\n`;
+                if (subtitleLine) {
+                    rtf += `{\\pard\\qc\\f0\\fs22 ${this.escapeRtf(subtitleLine)}\\par}\n`;
+                }
+                rtf += '{\\pard\\sa120\\par}\n';
+
+                sections.forEach(sec => {
+                    if (!sec.items || sec.items.length === 0) return;
+                    rtf += `{\\pard\\sb120\\sa60\\keepn\\b\\ul\\f0\\fs22 ${this.escapeRtf(sec.title.toUpperCase())}\\ul0\\b0\\par}\n`;
+                    sec.items.forEach(item => {
+                        const clean = item.startsWith('- ') ? item.slice(2) : item;
+                        rtf += `{\\pard\\li360\\fi-180\\sa60\\sl252\\slmult1\\f0\\fs22 - ${this.escapeRtf(clean)}\\par}\n`;
+                    });
+                });
+
+                rtf += '}';
+                return rtf;
+            },
+
+            buildPlainTextDocument(headerTitle, subtitleLine, sections) {
+                let text = `${headerTitle}\n`;
+                if (subtitleLine) text += `${subtitleLine}\n`;
+                text += '\n';
+
+                sections.forEach(sec => {
+                    if (!sec.items || sec.items.length === 0) return;
+                    text += `${sec.title.toUpperCase()}:\n`;
+                    sec.items.forEach(item => {
+                        const clean = item.startsWith('- ') ? item.slice(2) : item;
+                        text += `- ${clean}\n`;
+                    });
+                    text += '\n';
+                });
+
+                return text.trim();
+            },
+
+            buildPrintHtml(headerTitle, subtitleLine, sections, chartsHtml = '') {
+                const sectionHtml = sections
+                    .filter(sec => sec.items && sec.items.length > 0)
+                    .map(sec => {
+                        const listItems = sec.items.map(item => {
+                            const clean = item.startsWith('- ') ? item.slice(2) : item;
+                            return `<li>- ${this.escapeHtml(clean)}</li>`;
+                        }).join('');
+                        return `
+                            <div class="print-section">
+                                <h2>${this.escapeHtml(sec.title)}</h2>
+                                <ul>${listItems}</ul>
+                            </div>`;
+                    }).join('');
+
+                const chartsBlock = chartsHtml.trim()
+                    ? `
+                        <div class="print-charts-wrapper">
+                            <h2>WHO Child Growth Standards (36–48 Months)</h2>
+                            <div class="print-charts-grid">${chartsHtml}</div>
+                        </div>`
+                    : '';
+
+                return `
+                    <div class="print-header">
+                        <h1>${this.escapeHtml(headerTitle)}</h1>
+                        ${subtitleLine ? `<p>${this.escapeHtml(subtitleLine)}</p>` : ''}
+                    </div>
+                    ${sectionHtml}
+                    ${chartsBlock}
+                    <div class="print-footer">Generated via GPCompanion · ${this.formatAusDate(this.getLocalIsoDate())}</div>
+                `;
+            },
+
+            downloadFile(filename, content, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            },
+
+            async copyText(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) return true;
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+                throw new Error('Copy failed');
+            },
+
+            showToast(message) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const el = document.createElement('div');
+                el.className = 'toast-item';
+                el.textContent = message;
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(6px)';
+                    setTimeout(() => el.remove(), 260);
+                }, 2800);
+            },
+
+            sanitizeFilename(name) {
+                return (name || '').trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+            },
+
+            renderSectionCard({ id, number, title, bodyHtml }) {
+                const contentId = `${id}-content`;
+                return `
+                    <section id="${id}" class="section-card">
+                        <button type="button" class="section-header-btn" aria-expanded="true" aria-controls="${contentId}">
+                            <span class="flex items-center">
+                                <span class="section-badge">${number}</span>
+                                <span>${title}</span>
+                            </span>
+                            <svg class="chevron-icon w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="${contentId}" class="accordion-body">
+                            <div class="accordion-inner">
+                                <div class="section-content">${bodyHtml}</div>
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }
+        };
+
+        /* =====================================================================
+           3. OFFICIAL WHO 2006 CHILD GROWTH STANDARDS LMS TABLES (36–48 MONTHS)
+           Format: month index 0..12 => months 36..48 => [L, M, S]
+           ===================================================================== */
+        const WHO_LMS = {
+            boys: {
+                height: [
+                    [1, 96.0835, 0.03858], [1, 96.7337, 0.03879], [1, 97.3749, 0.03900],
+                    [1, 98.0073, 0.03919], [1, 98.6310, 0.03938], [1, 99.2463, 0.03956],
+                    [1, 99.8535, 0.03974], [1, 100.4529, 0.03991], [1, 101.0448, 0.04008],
+                    [1, 101.6295, 0.04024], [1, 102.2073, 0.04040], [1, 102.7785, 0.04055],
+                    [1, 103.3273, 0.04068]
+                ],
+                weight: [
+                    [-0.0689, 14.3429, 0.12116], [-0.0729, 14.5113, 0.12168], [-0.0769, 14.6791, 0.12220],
+                    [-0.0808, 14.8466, 0.12271], [-0.0846, 15.0140, 0.12322], [-0.0883, 15.1813, 0.12373],
+                    [-0.0920, 15.3486, 0.12425], [-0.0957, 15.5158, 0.12478], [-0.0993, 15.6828, 0.12531],
+                    [-0.1028, 15.8497, 0.12586], [-0.1063, 16.0163, 0.12643], [-0.1097, 16.1827, 0.12700],
+                    [-0.1131, 16.3489, 0.12759]
+                ],
+                bmi: [
+                    [-0.2196, 15.5819, 0.07932], [-0.2317, 15.5567, 0.07951], [-0.2438, 15.5322, 0.07971],
+                    [-0.2559, 15.5085, 0.07992], [-0.2679, 15.4856, 0.08014], [-0.2799, 15.4634, 0.08037],
+                    [-0.2919, 15.4420, 0.08061], [-0.3038, 15.4214, 0.08087], [-0.3156, 15.4017, 0.08114],
+                    [-0.3274, 15.3829, 0.08142], [-0.3391, 15.3651, 0.08172], [-0.3507, 15.3483, 0.08204],
+                    [-0.3622, 15.3326, 0.08238]
+                ]
+            },
+            girls: {
+                height: [
+                    [1, 95.0515, 0.04006], [1, 95.7399, 0.04024], [1, 96.4187, 0.04041],
+                    [1, 97.0885, 0.04057], [1, 97.7495, 0.04073], [1, 98.4017, 0.04089],
+                    [1, 99.0448, 0.04105], [1, 99.6790, 0.04120], [1, 100.3046, 0.04135],
+                    [1, 100.9220, 0.04150], [1, 101.5318, 0.04164], [1, 102.1348, 0.04178],
+                    [1, 102.7312, 0.04192]
+                ],
+                weight: [
+                    [-0.3201, 13.8503, 0.12919], [-0.3216, 14.0385, 0.12988], [-0.3230, 14.2265, 0.13059],
+                    [-0.3243, 14.4140, 0.13135], [-0.3257, 14.6010, 0.13213], [-0.3270, 14.7873, 0.13293],
+                    [-0.3283, 14.9727, 0.13376], [-0.3296, 15.1573, 0.13459], [-0.3309, 15.3411, 0.13543],
+                    [-0.3322, 15.5241, 0.13628], [-0.3335, 15.7064, 0.13713], [-0.3348, 15.8883, 0.13798],
+                    [-0.3361, 16.0697, 0.13884]
+                ],
+                bmi: [
+                    [-0.5684, 15.4000, 0.08488], [-0.5684, 15.3830, 0.08540], [-0.5684, 15.3668, 0.08593],
+                    [-0.5684, 15.3515, 0.08647], [-0.5684, 15.3372, 0.08702], [-0.5684, 15.3239, 0.08757],
+                    [-0.5684, 15.3116, 0.08813], [-0.5684, 15.3003, 0.08870], [-0.5684, 15.2901, 0.08928],
+                    [-0.5684, 15.2809, 0.08987], [-0.5684, 15.2728, 0.09047], [-0.5684, 15.2659, 0.09107],
+                    [-0.5684, 15.2602, 0.09168]
+                ]
+            }
+        };
+
+        const WHO_CURVE_LEVELS = [
+            { label: '97th', z: 1.88079, color: '#ef4444', dash: '4,3', width: 1.3 },
+            { label: '85th', z: 1.03643, color: '#f59e0b', dash: '3,3', width: 1.2 },
+            { label: '50th', z: 0.0,     color: '#10b981', dash: '',    width: 2.0 },
+            { label: '15th', z: -1.03643, color: '#f59e0b', dash: '3,3', width: 1.2 },
+            { label: '3rd',  z: -1.88079, color: '#ef4444', dash: '4,3', width: 1.3 }
+        ];
+
+        function interpolateLMS(table, exactMonths) {
+            const clamped = Math.max(36, Math.min(48, exactMonths));
+            const idxLow = Math.floor(clamped) - 36;
+            const idxHigh = Math.min(12, Math.ceil(clamped) - 36);
+            const frac = clamped - Math.floor(clamped);
+            const low = table[idxLow];
+            const high = table[idxHigh];
+            return [
+                low[0] + (high[0] - low[0]) * frac,
+                low[1] + (high[1] - low[1]) * frac,
+                low[2] + (high[2] - low[2]) * frac
+            ];
+        }
+
+        function valueAtZ(z, L, M, S) {
+            if (Math.abs(L) < 1e-6) return M * Math.exp(S * z);
+            return M * Math.pow(1 + L * S * z, 1 / L);
+        }
+
+        function calculateWhoZScore(value, L, M, S, useTailAdjustment = false) {
+            if (!(value > 0) || !(M > 0) || !(S > 0)) return null;
+            let z = Math.abs(L) < 1e-6
+                ? Math.log(value / M) / S
+                : (Math.pow(value / M, L) - 1) / (L * S);
+
+            if (useTailAdjustment && Math.abs(z) > 3) {
+                if (z > 3) {
+                    const sd3pos = valueAtZ(3, L, M, S);
+                    const sd2pos = valueAtZ(2, L, M, S);
+                    z = 3 + (value - sd3pos) / (sd3pos - sd2pos);
+                } else {
+                    const sd3neg = valueAtZ(-3, L, M, S);
+                    const sd2neg = valueAtZ(-2, L, M, S);
+                    z = -3 + (value - sd3neg) / (sd2neg - sd3neg);
+                }
+            }
+            return z;
+        }
+
+        function normalCDF(z) {
+            const sign = z < 0 ? -1 : 1;
+            const x = Math.abs(z) / Math.SQRT2;
+            const t = 1 / (1 + 0.3275911 * x);
+            const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+            return 0.5 * (1 + sign * y);
+        }
+
+        function formatCentile(pct) {
+            if (pct < 0.1) return '<0.1st';
+            if (pct > 99.9) return '>99.9th';
+            const rounded = Math.round(pct * 10) / 10;
+            const whole = Math.floor(rounded);
+            if (Math.abs(rounded - whole) > 1e-6) return `${rounded.toFixed(1)}th`;
+            const mod100 = whole % 100;
+            if (mod100 >= 11 && mod100 <= 13) return `${whole}th`;
+            const mod10 = whole % 10;
+            if (mod10 === 1) return `${whole}st`;
+            if (mod10 === 2) return `${whole}nd`;
+            if (mod10 === 3) return `${whole}rd`;
+            return `${whole}th`;
+        }
+
+        function classifyGrowth(metric, pct) {
+            if (metric === 'bmi') {
+                if (pct < 3) return { label: 'Below 3rd centile (underweight range)', flag: 'low', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' };
+                if (pct >= 97) return { label: 'At/above 97th centile (high BMI range)', flag: 'high', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' };
+                if (pct >= 85) return { label: '85th–96th centile (above typical range)', flag: 'elevated', badgeClass: 'bg-yellow-100 text-yellow-800 border-yellow-300' };
+                return { label: 'Within typical range (3rd–84th)', flag: 'normal', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+            }
+            if (pct < 3) return { label: 'Below 3rd centile (monitor/review)', flag: 'low', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' };
+            if (pct > 97) return { label: 'Above 97th centile (monitor/review)', flag: 'high', badgeClass: 'bg-blue-100 text-blue-800 border-blue-300' };
+            return { label: 'Within typical range (3rd–97th)', flag: 'normal', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+        }
+
+        function buildWhoChartSvg({ title, unit, decimals = 1, sexKey, table, yMin, yMax, yStep, pointMonths, pointValue, centileText, zText }) {
+            const W = 310, H = 220, padL = 40, padR = 32, padT = 26, padB = 34;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+            const xOf = m => padL + ((m - 36) / 12) * plotW;
+            const yOf = v => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+            const upperPts = [], lowerPts = [];
+            for (let i = 0; i <= 12; i++) {
+                const [L, M, S] = table[i];
+                const m = 36 + i;
+                upperPts.push(`${xOf(m).toFixed(1)},${yOf(valueAtZ(1.88079, L, M, S)).toFixed(1)}`);
+                lowerPts.unshift(`${xOf(m).toFixed(1)},${yOf(valueAtZ(-1.88079, L, M, S)).toFixed(1)}`);
+            }
+            const bandFill = sexKey === 'boys' ? '#eff6ff' : '#fdf2f8';
+            const accentStroke = sexKey === 'boys' ? '#2563eb' : '#db2777';
+
+            let gridSvg = '';
+            for (let yVal = yMin; yVal <= yMax + 1e-6; yVal += yStep) {
+                const y = yOf(yVal);
+                gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e5e7eb" stroke-width="0.8"/>`;
+                gridSvg += `<text x="${padL - 5}" y="${(y + 3).toFixed(1)}" font-size="8.5" fill="#6b7280" text-anchor="end">${Number.isInteger(yVal) ? yVal : yVal.toFixed(1)}</text>`;
+            }
+            for (let m = 36; m <= 48; m += 2) {
+                const x = xOf(m);
+                gridSvg += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="#e5e7eb" stroke-width="0.8"/>`;
+                gridSvg += `<text x="${x.toFixed(1)}" y="${H - padB + 12}" font-size="8.5" fill="#6b7280" text-anchor="middle">${m}</text>`;
+            }
+
+            let curvesSvg = '';
+            WHO_CURVE_LEVELS.forEach(curve => {
+                const pts = [];
+                let endY = 0;
+                for (let i = 0; i <= 12; i++) {
+                    const [L, M, S] = table[i];
+                    const px = xOf(36 + i);
+                    const py = yOf(valueAtZ(curve.z, L, M, S));
+                    pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+                    if (i === 12) endY = py;
+                }
+                curvesSvg += `<polyline fill="none" stroke="${curve.color}" stroke-width="${curve.width}" ${curve.dash ? `stroke-dasharray="${curve.dash}"` : ''} points="${pts.join(' ')}"/>`;
+                curvesSvg += `<text x="${W - padR + 3}" y="${(endY + 3).toFixed(1)}" font-size="7.5" font-weight="600" fill="${curve.color}">${curve.label}</text>`;
+            });
+
+            let pointSvg = '';
+            if (pointMonths !== null && pointValue !== null && pointValue > 0) {
+                const clampedX = xOf(Math.max(36, Math.min(48, pointMonths)));
+                const clampedVal = Math.max(yMin, Math.min(yMax, pointValue));
+                const clampedY = yOf(clampedVal);
+                const outOfBounds = pointValue < yMin || pointValue > yMax;
+                pointSvg += `
+                    <line x1="${clampedX.toFixed(1)}" y1="${padT}" x2="${clampedX.toFixed(1)}" y2="${H - padB}" stroke="${accentStroke}" stroke-width="0.9" stroke-dasharray="2,2" opacity="0.7"/>
+                    <line x1="${padL}" y1="${clampedY.toFixed(1)}" x2="${W - padR}" y2="${clampedY.toFixed(1)}" stroke="${accentStroke}" stroke-width="0.9" stroke-dasharray="2,2" opacity="0.7"/>
+                    <circle cx="${clampedX.toFixed(1)}" cy="${clampedY.toFixed(1)}" r="5" fill="${accentStroke}" stroke="#ffffff" stroke-width="1.8"/>
+                `;
+                if (outOfBounds) {
+                    pointSvg += `<text x="${clampedX.toFixed(1)}" y="${(clampedY + (pointValue > yMax ? 12 : -8)).toFixed(1)}" font-size="7.5" font-weight="700" fill="#dc2626" text-anchor="middle">${pointValue.toFixed(decimals)} (off-scale)</text>`;
+                }
+            }
+
+            const sexLabel = sexKey === 'boys' ? 'Boys' : 'Girls';
+            const subtitle = centileText ? `${pointValue.toFixed(decimals)} ${unit} · ${centileText} (${zText})` : `WHO 2006 (${sexLabel})`;
+
+            return `
+                <div class="who-chart-card">
+                    <div class="flex items-baseline justify-between mb-1">
+                        <span class="text-xs font-bold text-gray-800">${title}</span>
+                        <span class="text-[11px] font-semibold ${sexKey === 'boys' ? 'text-blue-700' : 'text-pink-700'}">${subtitle}</span>
+                    </div>
+                    <svg class="who-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title} WHO growth chart for ${sexLabel}, 36 to 48 months">
+                        <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+                        <polygon points="${upperPts.join(' ')} ${lowerPts.join(' ')}" fill="${bandFill}"/>
+                        ${gridSvg}
+                        ${curvesSvg}
+                        ${pointSvg}
+                        <text x="${W / 2}" y="14" font-size="9.5" font-weight="700" fill="#1f2937" text-anchor="middle">${title} (${sexLabel}, 36–48 mo)</text>
+                        <text x="${padL + plotW / 2}" y="${H - 6}" font-size="8.5" fill="#4b5563" text-anchor="middle">Age (months)</text>
+                        <text x="11" y="${padT + plotH / 2}" font-size="8.5" fill="#4b5563" text-anchor="middle" transform="rotate(-90 11 ${padT + plotH / 2})">${unit}</text>
+                    </svg>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           4. APPLICATION STATE & DOM REFERENCES
+           ===================================================================== */
+        const formContainer = document.getElementById('form-container');
+        const eligibilityMessageContainer = document.getElementById('eligibility-message-container');
+        const reportContainer = document.getElementById('report-container');
+        const reportOutput = document.getElementById('report-output');
+        const reportChartsContainer = document.getElementById('report-charts-container');
+        const reportChartsGrid = document.getElementById('report-charts-grid');
+        const printReportView = document.getElementById('print-report-view');
+
+        let latestWhoSummary = null;
+        let lastActiveCdsKeys = new Set();
+        let dismissedAutoItems = {
+            'investigations-list': new Set(),
+            'allied-health-list': new Set(),
+            'specialist-list': new Set()
+        };
+        let easterEggShownForValue = false;
+        let inactivityTimer = null;
+        let lastActivityAt = Date.now();
+
+        const $ = id => document.getElementById(id);
+        const isFieldVisible = el => Boolean(el && !el.closest('.hidden'));
+        const getVal = id => {
+            const el = $(id);
+            return isFieldVisible(el) ? (el.value ?? '').trim() : '';
+        };
+        const isChk = id => {
+            const el = $(id);
+            return isFieldVisible(el) ? Boolean(el.checked) : false;
+        };
+        const getVisibleRadio = name => {
+            const el = formContainer.querySelector(`input[name="${name}"]:checked`);
+            return isFieldVisible(el) ? el.value : '';
+        };
+        const getVisibleRadioLabel = name => {
+            const el = formContainer.querySelector(`input[name="${name}"]:checked`);
+            if (!isFieldVisible(el)) return '';
+            return el.closest('label')?.querySelector('span')?.textContent?.trim() || el.value;
+        };
+
+        /* =====================================================================
+           5. FORM TEMPLATE BUILDERS (WITH ACCESSIBLE ARIA-LABELS)
+           ===================================================================== */
+        const getCheckboxWithDetails = (id, label, placeholder = 'Details...') => `
+            <label class="check-row">
+                <input type="checkbox" id="${id}-checkbox">
+                <span>${label}</span>
+            </label>
+            <div id="${id}-details-container" data-checkbox-toggle="${id}-checkbox" class="details-container hidden">
+                <textarea id="${id}-details" rows="2" class="form-control" aria-label="${GPCore.escapeHtml(label)} details" placeholder="${placeholder}"></textarea>
+            </div>
+        `;
+
+        const getRadioWithDetails = (id, label, options, triggerValues, placeholder = 'Details...') => {
+            const triggers = Array.isArray(triggerValues) ? triggerValues.join(',') : (triggerValues || '');
+            const cleanLabel = label.replace(/:$/, '');
+            const radios = options.map(opt => `
+                <label class="check-row">
+                    <input type="radio" name="${id}-radio" value="${opt.value}">
+                    <span>${opt.label}</span>
+                </label>
+            `).join('');
+            return `
+                <fieldset>
+                    <legend class="text-sm font-medium text-gray-800 mb-1.5">${label}</legend>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1">${radios}</div>
+                    <div id="${id}-details-container" data-radio-group="${id}-radio" data-trigger-values="${triggers}" class="details-container hidden">
+                        <textarea id="${id}-details" rows="2" class="form-control" aria-label="${GPCore.escapeHtml(cleanLabel)} details" placeholder="${placeholder}"></textarea>
+                    </div>
+                </fieldset>
+            `;
+        };
+
+        function buildFormHtml() {
+            const today = GPCore.getLocalIsoDate();
+            const defaultReminder = GPCore.calculateAnnualBusinessDate(today);
+
+            const patientBody = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+                    <div>
+                        <label for="patient-name" class="field-label">Child's Name <span class="text-gray-400 font-normal">(optional · not saved)</span></label>
+                        <input type="text" id="patient-name" class="form-control" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="assessment-date" class="field-label">Assessment Date <span class="text-red-500 font-bold">*</span></label>
+                        <input type="date" id="assessment-date" class="form-control" value="${today}">
+                    </div>
+                    <div>
+                        <label for="patient-dob" class="field-label">Date of Birth <span class="text-red-500 font-bold">*</span> <span class="text-gray-400 font-normal">(not saved)</span></label>
+                        <input type="date" id="patient-dob" class="form-control" autocomplete="off">
+                    </div>
+                    <div class="sm:pt-6">
+                        <div class="flex items-center gap-2.5">
+                            <div id="patient-age-display" class="flex-1 px-3 py-2 bg-gray-100 border border-gray-200 rounded-lg text-center text-sm font-semibold text-gray-700">Age will be calculated</div>
+                            <div id="patient-age-status" class="hidden px-3 py-2 rounded-lg text-xs font-bold text-center whitespace-nowrap"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="patient-medicare" class="field-label">Medicare No <span class="text-gray-400 font-normal">(optional · not saved)</span></label>
+                        <input type="text" id="patient-medicare" class="form-control" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="patient-gender" class="field-label">Sex / Gender <span class="text-red-500 font-bold">*</span></label>
+                        <select id="patient-gender" class="form-control">
+                            <option value="">Select Sex / Gender...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-binary / Other">Non-binary / Other</option>
+                            <option value="Not stated">Not stated</option>
+                        </select>
+                    </div>
+                    <div id="who-ref-sex-container" class="hidden sm:col-span-2 bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                        <label for="who-ref-sex" class="field-label text-indigo-950">WHO Growth Chart Reference Curve</label>
+                        <select id="who-ref-sex" class="form-control bg-white max-w-xs">
+                            <option value="">Select WHO curve for centiles...</option>
+                            <option value="boys">WHO Boys (36–48 months)</option>
+                            <option value="girls">WHO Girls (36–48 months)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="carer-name" class="field-label">Parent / Carer Name <span class="text-gray-400 font-normal">(optional · not saved)</span></label>
+                        <input type="text" id="carer-name" class="form-control" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="carer-relationship" class="field-label">Relationship to Child <span class="text-gray-400 font-normal">(optional)</span></label>
+                        <input type="text" id="carer-relationship" class="form-control" placeholder="e.g. Mother, Father, Legal Guardian">
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-4"><span class="text-red-500 font-bold">*</span> Required fields. This Healthy Kids Check applies strictly to 3-year-old children (36–47 completed months on the assessment date).</p>
+            `;
+
+            const introBody = `
+                <p class="text-sm text-gray-600 mb-4">Comprehensive Healthy Kids Check for a 3-year-old child covering early years history, nutrition, oral health, immunisation, growth (WHO centiles), physical examination, development, and emotional wellbeing.</p>
+                <label class="check-row">
+                    <input type="checkbox" id="prev-assessment-available-checkbox">
+                    <span>Previous child health record / Maternal &amp; Child Health (MCH) check available</span>
+                </label>
+                <div id="prev-assessment-available-details-container" data-checkbox-toggle="prev-assessment-available-checkbox" class="details-container hidden">
+                    <label for="prev-assessment-date" class="field-label">Date of previous check</label>
+                    <input type="date" id="prev-assessment-date" class="form-control max-w-xs">
+                </div>
+                ${getCheckboxWithDetails('usual-gp', 'Usual GP confirmed', 'Optional notes or GP name...')}
+                <label class="check-row">
+                    <input type="checkbox" id="consent-obtained-checkbox">
+                    <span>Parent/carer consent obtained to perform the Healthy Kids Check with input from practice nurses and clinical staff.</span>
+                </label>
+            `;
+
+            const historyBody = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-6">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="subsection-title">Perinatal &amp; Early Years History</h3>
+                            ${getCheckboxWithDetails('in-utero', 'In-utero / pregnancy history', 'e.g. pregnancy complications, maternal exposures, GDM/hypertension...')}
+                            ${getCheckboxWithDetails('birth-history', 'Birth / neonatal history', 'e.g. gestation, birth weight, delivery type, SCN/NICU stay, newborn hearing screen...')}
+                            <div class="mt-3">
+                                <span class="field-label">Early Feeding History</span>
+                                <div class="flex flex-wrap gap-x-5 gap-y-1">
+                                    <label class="check-row"><input type="checkbox" name="feeding-type" value="Breastfed"><span>Breastfed</span></label>
+                                    <label class="check-row"><input type="checkbox" name="feeding-type" value="Formula fed"><span>Formula fed</span></label>
+                                    <label class="check-row"><input type="checkbox" name="feeding-type" value="Mixed breast and formula fed"><span>Mixed breast and formula fed</span></label>
+                                </div>
+                                <div id="feeding-details-container" class="details-container hidden">
+                                    <textarea id="feeding-details" rows="2" class="form-control" aria-label="Early feeding history details" placeholder="e.g. feeding duration, solids transition, bottle/cup habits..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="subsection-title">Lifestyle, Nutrition &amp; Oral Health</h3>
+                            <div class="space-y-4">
+                                ${getRadioWithDetails('diet-type', 'Food access &amp; current diet:', [
+                                    { label: 'Adequate and age-appropriate', value: 'adequate' },
+                                    { label: 'Dietary concerns / support needed', value: 'concern' }
+                                ], 'concern', 'Details of dietary concerns, fussy eating, milk intake, or food access...')}
+
+                                <div class="pt-2 border-t border-gray-100">
+                                    <h4 class="text-sm font-bold text-indigo-800 uppercase tracking-wide mb-2">Anaemia &amp; Iron Screening</h4>
+                                    ${getRadioWithDetails('anemia-diet', "Dietary iron intake assessed (e.g. iron-rich foods, excessive cow's milk)?", [
+                                        { label: 'Adequate', value: 'adequate' },
+                                        { label: 'Concerns / inadequate', value: 'inadequate' }
+                                    ], 'inadequate', 'Details of low dietary iron or high milk intake...')}
+                                    <div class="mt-3">
+                                        ${getRadioWithDetails('anemia-symptoms', 'Any symptoms such as fatigue or pallor noted?', [
+                                            { label: 'Yes', value: 'yes' },
+                                            { label: 'No', value: 'no' }
+                                        ], 'yes', 'Details of symptoms...')}
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 border-t border-gray-100">
+                                    ${getRadioWithDetails('physical-activity', 'Physical activity &amp; active play:', [
+                                        { label: 'Meets guidelines / adequate', value: 'adequate' },
+                                        { label: 'Concerns / below guidelines', value: 'inadequate' }
+                                    ], 'inadequate', 'Details of activity levels, screen time, or barriers to active play...')}
+                                </div>
+
+                                <div class="pt-3 border-t border-gray-200">
+                                    <h4 class="text-sm font-bold text-indigo-800 uppercase tracking-wide mb-2">Dental &amp; Oral Hygiene</h4>
+                                    <div class="space-y-3">
+                                        ${getRadioWithDetails('dental-hygiene-practice', 'Brushes twice daily with age-appropriate fluoride toothpaste?', [
+                                            { label: 'Yes', value: 'yes' },
+                                            { label: 'No', value: 'no' }
+                                        ], 'no', 'Details of brushing routine or barriers...')}
+                                        ${getRadioWithDetails('dental-checkup', 'Has established regular dental check-ups (recommended from age 1)?', [
+                                            { label: 'Yes', value: 'yes' },
+                                            { label: 'No', value: 'no' }
+                                        ], 'no', 'Last dental visit or barriers to access...')}
+                                        ${getRadioWithDetails('dental-sugary-drinks', 'Regular consumption of sugary drinks / juice or night-time bottle use?', [
+                                            { label: 'Yes', value: 'yes' },
+                                            { label: 'No', value: 'no' }
+                                        ], 'yes', 'Type, timing, and frequency of sugary drinks/bottle use...')}
+                                        ${getRadioWithDetails('dental-decay', 'Visible plaque, chalky white spots, or decay noted?', [
+                                            { label: 'Yes', value: 'yes' },
+                                            { label: 'No', value: 'no' }
+                                        ], 'yes', 'Location and severity of plaque/decay...')}
+                                        <div>
+                                            <label for="dental-comments" class="field-label">Dental Comments</label>
+                                            <textarea id="dental-comments" rows="2" class="form-control" placeholder="Additional oral health notes..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="subsection-title">Medical History &amp; Immunisations</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="past-medical-history" class="field-label">Past Medical History</label>
+                                    <textarea id="past-medical-history" rows="3" class="form-control"></textarea>
+                                </div>
+                                ${getRadioWithDetails('hospital-admission', 'Has the child ever been admitted to hospital?', [
+                                    { label: 'Yes', value: 'yes' },
+                                    { label: 'No', value: 'no' }
+                                ], 'yes', 'Details of admission(s)...')}
+                                <div>
+                                    <label for="regular-medications" class="field-label">Regular Medications</label>
+                                    <textarea id="regular-medications" rows="2" class="form-control"></textarea>
+                                </div>
+                                <div>
+                                    <label for="allergies" class="field-label">Allergies / Adverse Reactions</label>
+                                    <textarea id="allergies" rows="2" class="form-control" placeholder="e.g. NKDA or specify allergen and reaction..."></textarea>
+                                </div>
+                                ${getRadioWithDetails('family-history', 'Significant family medical history:', [
+                                    { label: 'Yes', value: 'yes' },
+                                    { label: 'No', value: 'no' }
+                                ], 'yes', 'Details of family medical history...')}
+
+                                <div class="pt-2 border-t border-gray-100">
+                                    <fieldset>
+                                        <legend class="text-sm font-medium text-gray-800 mb-1.5">Immunisation status (AIR checked):</legend>
+                                        <div class="space-y-1">
+                                            <label class="check-row"><input type="radio" name="immunisation-status-radio" value="utd"><span>Up to date with National Immunisation Program schedule.</span></label>
+                                            <label class="check-row"><input type="radio" name="immunisation-status-radio" value="not-utd"><span>Not up to date / catch-up required.</span></label>
+                                        </div>
+                                        <div id="immunisation-status-details-container" data-radio-group="immunisation-status-radio" data-trigger-values="not-utd" class="details-container hidden">
+                                            <textarea id="immunisation-status-details" rows="2" class="form-control" aria-label="Overdue immunisation details" placeholder="Due/overdue immunisation details..."></textarea>
+                                        </div>
+                                    </fieldset>
+                                    <div class="mt-2.5 pl-4 grid grid-cols-1 sm:grid-cols-2 gap-1">
+                                        <label class="check-row text-sm"><input type="checkbox" id="influenza-rec-checkbox"><span>Annual Influenza recommended</span></label>
+                                        <label class="check-row text-sm"><input type="checkbox" id="bexsero-rec-checkbox"><span>Bexsero (MenB) discussed/recommended</span></label>
+                                        <label class="check-row text-sm"><input type="checkbox" id="pneumo-elig-checkbox"><span>Eligible for additional Pneumococcal</span></label>
+                                        <label class="check-row text-sm"><input type="checkbox" id="hepa-elig-checkbox"><span>Eligible for Hepatitis A</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="subsection-title">Social, Environmental &amp; Emotional Wellbeing</h3>
+                            <div class="space-y-4">
+                                <div>${getCheckboxWithDetails('family-relationships', 'Family relationships, supports, and social circumstances')}</div>
+                                <div>${getCheckboxWithDetails('living-conditions', 'Home environment, safety, and living conditions')}</div>
+                                ${getRadioWithDetails('env-factors', 'Exposure to harmful environmental factors (e.g. tobacco/vape smoke):', [
+                                    { label: 'Yes', value: 'yes' },
+                                    { label: 'No', value: 'no' }
+                                ], 'yes', 'Details of environmental exposures...')}
+                                ${getRadioWithDetails('education-progress', 'Early learning / Childcare / 3-year-old Kindergarten progress:', [
+                                    { label: 'Progressing well / age-appropriate', value: 'normal' },
+                                    { label: 'Concerns noted / support helpful', value: 'concerns' }
+                                ], 'concerns', 'Details of early learning, socialisation, or educator feedback...')}
+
+                                <div class="pt-3 border-t border-gray-200 space-y-3">
+                                    <h4 class="text-sm font-bold text-indigo-800 uppercase tracking-wide">Social &amp; Emotional Wellbeing (SEWB)</h4>
+                                    ${getRadioWithDetails('sewb-community', 'Connection to family, community, and culture:', [
+                                        { label: 'Strong', value: 'strong' },
+                                        { label: 'Some concerns', value: 'concerns' },
+                                        { label: 'Disconnected / limited support', value: 'disconnected' }
+                                    ], ['concerns', 'disconnected'], 'Details regarding community/cultural connection...')}
+                                    ${getRadioWithDetails('sewb-identity', 'Sense of belonging and emotional security:', [
+                                        { label: 'Strong', value: 'strong' },
+                                        { label: 'Some concerns', value: 'concerns' },
+                                        { label: 'Disconnected / unsettled', value: 'disconnected' }
+                                    ], ['concerns', 'disconnected'], 'Details regarding belonging/security...')}
+                                    ${getRadioWithDetails('sewb-racism', 'Any family/child experiences of discrimination or racism?', [
+                                        { label: 'Yes', value: 'yes' },
+                                        { label: 'No', value: 'no' }
+                                    ], 'yes', 'Details and support needed...')}
+                                </div>
+
+                                ${getRadioWithDetails('stressful-events', 'Has the child experienced any significantly stressful life events or disruptions?', [
+                                    { label: 'Yes', value: 'yes' },
+                                    { label: 'No', value: 'no' }
+                                ], 'yes', 'Details of stressful life events...')}
+
+                                <div class="pt-3 border-t border-gray-200">
+                                    <h4 class="text-sm font-bold text-indigo-800 uppercase tracking-wide mb-2">Early Childhood Mental Health &amp; Behaviour</h4>
+                                    ${getRadioWithDetails('mental-health-history', 'Any emotional, behavioural, sleep, or early mental health concerns noted?', [
+                                        { label: 'Yes', value: 'yes' },
+                                        { label: 'No', value: 'no' }
+                                    ], 'yes', 'Details of emotional regulation, anxiety, behavioural, or sleep concerns...')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const examBody = `
+                <div>
+                    <h3 class="subsection-title">Measurements &amp; WHO Growth Centiles (36–48 Months)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 items-start">
+                        <div>
+                            <label for="height-cm" class="field-label">Standing Height (cm)</label>
+                            <input type="number" step="0.1" min="${TOOL_CONFIG.minHeightCm}" max="${TOOL_CONFIG.maxHeightCm}" id="height-cm" class="form-control" placeholder="e.g. 98.5">
+                            <p id="height-validation-hint" class="hidden mt-1 text-xs text-red-600">Enter ${TOOL_CONFIG.minHeightCm}–${TOOL_CONFIG.maxHeightCm} cm.</p>
+                        </div>
+                        <div>
+                            <label for="weight-kg" class="field-label">Weight (kg)</label>
+                            <input type="number" step="0.1" min="${TOOL_CONFIG.minWeightKg}" max="${TOOL_CONFIG.maxWeightKg}" id="weight-kg" class="form-control" placeholder="e.g. 15.2">
+                            <p id="weight-validation-hint" class="hidden mt-1 text-xs text-red-600">Enter ${TOOL_CONFIG.minWeightKg}–${TOOL_CONFIG.maxWeightKg} kg.</p>
+                        </div>
+                        <div>
+                            <label for="bmi" class="field-label">BMI (kg/m²)</label>
+                            <input type="text" id="bmi" class="form-control" readonly placeholder="Auto">
+                        </div>
+                        <div>
+                            <label for="head-circumference" class="field-label">Head Circ. (cm) <span class="text-gray-400 font-normal">(optional)</span></label>
+                            <input type="number" step="0.1" min="${TOOL_CONFIG.minHeadCircCm}" max="${TOOL_CONFIG.maxHeadCircCm}" id="head-circumference" class="form-control" placeholder="e.g. 49.5">
+                            <p id="hc-validation-hint" class="hidden mt-1 text-xs text-red-600">Enter ${TOOL_CONFIG.minHeadCircCm}–${TOOL_CONFIG.maxHeadCircCm} cm.</p>
+                        </div>
+                    </div>
+
+                    <div id="who-growth-section" class="mt-5 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="text-sm font-bold text-gray-800">Automatic WHO Growth Assessment (3-Year-Old Standards)</h4>
+                            <span class="text-[11px] text-gray-500">WHO 2006 LMS interpolation (36.0–48.0 months)</span>
+                        </div>
+                        <div id="who-status-banner" class="text-xs text-gray-600 bg-white border border-gray-200 rounded-md p-3">
+                            Enter DOB, sex, height, and weight to automatically generate WHO growth centiles and charts.
+                        </div>
+                        <div id="who-summary-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3"></div>
+                        <div id="who-charts-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4"></div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="subsection-title">Examinations</h3>
+
+                    <label class="check-row"><input type="checkbox" id="vision-exam-checkbox"><span>Eye / vision examination (red reflex, alignment/cover test, visual acuity)</span></label>
+                    <div id="vision-exam-details-container" data-checkbox-toggle="vision-exam-checkbox" class="details-container hidden space-y-3">
+                        ${getRadioWithDetails('gross-vision', 'Gross vision / eye alignment assessment:', [
+                            { label: 'Normal', value: 'normal' },
+                            { label: 'Concerns noted', value: 'abnormal' }
+                        ], 'abnormal', 'Details of vision or strabismus concern...')}
+                        <div>
+                            <span class="field-label">Visual Acuity (e.g. Lea symbols / Kay pictures at age 3)</span>
+                            <div class="grid grid-cols-3 gap-2">
+                                <input type="text" id="vision-va-r" class="form-control" aria-label="Visual acuity right eye" placeholder="VA Right (e.g. 6/9)">
+                                <input type="text" id="vision-va-l" class="form-control" aria-label="Visual acuity left eye" placeholder="VA Left (e.g. 6/9)">
+                                <input type="text" id="vision-va-b" class="form-control" aria-label="Visual acuity both eyes" placeholder="VA Both">
+                            </div>
+                        </div>
+                        ${getRadioWithDetails('trachoma-concern', 'Concerns regarding trachoma (if in endemic/at-risk region)?', [
+                            { label: 'Yes', value: 'yes' },
+                            { label: 'No', value: 'no' }
+                        ], 'yes', 'Details of trachoma signs...')}
+                        <textarea id="vision-exam-details" rows="2" class="form-control" aria-label="Other eye and vision details" placeholder="Other eye/vision details..."></textarea>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-3 mt-3">
+                        <label class="check-row"><input type="checkbox" id="ent-exam-checkbox"><span>ENT &amp; hearing examination</span></label>
+                        <div id="ent-exam-details-container" data-checkbox-toggle="ent-exam-checkbox" class="details-container hidden space-y-2.5">
+                            ${getRadioWithDetails('gross-hearing', 'Gross hearing / parent hearing concern assessment:', [
+                                { label: 'Normal', value: 'normal' },
+                                { label: 'Concerns noted', value: 'abnormal' }
+                            ], 'abnormal', 'Details of hearing concern...')}
+                            <label class="check-row"><input type="checkbox" id="ent-otitis-signs"><span>Visible signs of Acute Otitis Media / effusion on otoscopy?</span></label>
+                            <label class="check-row"><input type="checkbox" id="ent-discharge-history"><span>Current or recurrent ear discharge (perforation / suspected CSOM)?</span></label>
+                            <textarea id="ent-exam-details" rows="2" class="form-control" aria-label="Other ENT and tympanic membrane details" placeholder="Other ENT / tympanic membrane details..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-3 mt-3">
+                        ${getCheckboxWithDetails('oral-exam', 'Oral / dental examination (lift-the-lip check)')}
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-3 mt-3">
+                        <label class="check-row"><input type="checkbox" id="skin-exam-checkbox"><span>Skin examination (if indicated)</span></label>
+                        <div id="skin-exam-details-container" data-checkbox-toggle="skin-exam-checkbox" class="details-container hidden space-y-1.5">
+                            <label class="check-row"><input type="checkbox" id="skin-impetigo-checkbox"><span>Evidence of skin sores or impetigo?</span></label>
+                            <label class="check-row"><input type="checkbox" id="skin-scabies-checkbox"><span>Evidence of scabies?</span></label>
+                            <label class="check-row"><input type="checkbox" id="skin-fungal-checkbox"><span>Fungal infections present?</span></label>
+                            <textarea id="skin-exam-details" rows="2" class="form-control mt-2" aria-label="Other skin examination findings" placeholder="Other skin findings (e.g. eczema, dry skin)..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-3 mt-3">
+                        ${getCheckboxWithDetails('resp-exam', 'Respiratory examination')}
+                        ${getCheckboxWithDetails('cardiac-exam', 'Cardiovascular examination')}
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-3 mt-3">
+                        <label class="check-row"><input type="checkbox" id="dev-assessment-checkbox"><span>Developmental assessment (3-year-old 4-domain review)</span></label>
+                        <div id="dev-assessment-details-container" data-checkbox-toggle="dev-assessment-checkbox" class="details-container hidden space-y-3">
+                            <div>
+                                <label for="dev-physical-details" class="field-label">Physical (Gross &amp; Fine Motor — e.g. climbs, pedals, copies circle)</label>
+                                <textarea id="dev-physical-details" rows="2" class="form-control" placeholder="e.g. progressing well or specify areas needing support..."></textarea>
+                            </div>
+                            <div>
+                                <label for="dev-cognitive-details" class="field-label">Cognitive &amp; Play (e.g. imaginative play, sorts shapes/colours)</label>
+                                <textarea id="dev-cognitive-details" rows="2" class="form-control" placeholder="e.g. progressing well or specify areas needing support..."></textarea>
+                            </div>
+                            <div>
+                                <label for="dev-social-details" class="field-label">Social-Emotional (e.g. turn-taking, empathy, separation comfort)</label>
+                                <textarea id="dev-social-details" rows="2" class="form-control" placeholder="e.g. progressing well or specify areas needing support..."></textarea>
+                            </div>
+                            <div>
+                                <label for="dev-language-details" class="field-label">Language &amp; Communication (e.g. 3+ word sentences, understood by familiar adults)</label>
+                                <textarea id="dev-language-details" rows="2" class="form-control" placeholder="e.g. progressing well or specify areas needing support..."></textarea>
+                            </div>
+                        </div>
+                        <div class="pl-6 mt-1">
+                            <label class="check-row font-semibold text-amber-800"><input type="checkbox" id="dev-concerns-checkbox"><span>Developmental concerns noted</span></label>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-3 mt-3">
+                        ${getCheckboxWithDetails('parent-interaction', 'Observation of child/parent interaction &amp; attachment')}
+                    </div>
+                </div>
+            `;
+
+            const planBody = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="subsection-title">Investigations</h3>
+                        <div id="investigations-list" class="space-y-1.5 mb-2.5">
+                            <div class="flex items-center justify-between gap-2 dyn-item-row"><label class="check-row py-0.5 flex-1"><input type="checkbox" value="Vitamin D"><span>Vitamin D</span></label></div>
+                            <div class="flex items-center justify-between gap-2 dyn-item-row"><label class="check-row py-0.5 flex-1"><input type="checkbox" value="FBE"><span>FBE</span></label></div>
+                            <div class="flex items-center justify-between gap-2 dyn-item-row"><label class="check-row py-0.5 flex-1"><input type="checkbox" value="Ferritin"><span>Ferritin</span></label></div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="add-investigation-input" class="form-control py-1.5 text-sm" aria-label="Add custom investigation" placeholder="Add other investigation...">
+                            <button type="button" id="add-investigation-btn" class="px-3 py-1.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition shrink-0">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="subsection-title">Allied Health Referrals</h3>
+                        <div id="allied-health-list" class="space-y-1.5 mb-2.5"></div>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="add-allied-health-input" class="form-control py-1.5 text-sm" aria-label="Add custom allied health referral" placeholder="Add allied health referral...">
+                            <button type="button" id="add-allied-health-btn" class="px-3 py-1.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition shrink-0">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="subsection-title">Specialist Referrals</h3>
+                    <div id="specialist-list" class="space-y-1.5 mb-2.5"></div>
+                    <div class="flex items-center gap-2 max-w-md">
+                        <input type="text" id="add-specialist-input" class="form-control py-1.5 text-sm" aria-label="Add custom specialist referral" placeholder="Add specialist referral...">
+                        <button type="button" id="add-specialist-btn" class="px-3 py-1.5 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition shrink-0">+ Add</button>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">Care Plan &amp; Follow-Up</h3>
+                <div class="space-y-1.5 mb-4">
+                    <label class="check-row"><input type="checkbox" id="plan-advice-provided"><span>Parent/carer provided with preventative health care advice and anticipatory guidance.</span></label>
+                    <label class="check-row"><input type="checkbox" id="plan-copy-offered"><span>Parent/carer offered a copy of the Healthy Kids Check summary.</span></label>
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <label for="plan-details" class="field-label mb-0">Plan Details</label>
+                        <span class="text-xs text-gray-500">Clinical prompts auto-update without overwriting your edits</span>
+                    </div>
+                    <textarea id="plan-details" rows="6" class="form-control" placeholder="Auto-suggested clinical prompts appear here. Add custom follow-up and anticipatory guidance..."></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <label for="reminder-date" class="field-label mb-0">Follow-up / next review reminder date (default 12 months for 4-year-old check &amp; immunisations):</label>
+                    <input type="date" id="reminder-date" class="form-control max-w-xs" value="${defaultReminder}">
+                </div>
+            `;
+
+            return [
+                GPCore.renderSectionCard({ id: 'sec-patient', number: 1, title: 'Patient & Carer Details', bodyHtml: patientBody }),
+                GPCore.renderSectionCard({ id: 'sec-intro', number: 2, title: 'Introduction & Consent', bodyHtml: introBody }),
+                GPCore.renderSectionCard({ id: 'sec-history', number: 3, title: 'History (Early Years, Lifestyle, Medical & Wellbeing)', bodyHtml: historyBody }),
+                GPCore.renderSectionCard({ id: 'sec-exam', number: 4, title: 'Physical Examination & WHO Growth Charts', bodyHtml: examBody }),
+                GPCore.renderSectionCard({ id: 'sec-plan', number: 5, title: 'Interventions, Referrals & Plan', bodyHtml: planBody })
+            ].join('');
+        }
+
+        /* =====================================================================
+           6. DYNAMIC LISTS & STATE-TRANSITION CDS ENGINE
+           ===================================================================== */
+        function addCheckboxItem(listId, text, isChecked = false, opts = {}) {
+            const listContainer = $(listId);
+            const cleanText = (text || '').trim();
+            if (!listContainer || !cleanText) return null;
+
+            const normKey = cleanText.toLowerCase();
+            if (opts.manualOverride) {
+                dismissedAutoItems[listId]?.delete(normKey);
+            }
+
+            const existing = [...listContainer.querySelectorAll('input[type="checkbox"]')]
+                .find(cb => cb.value.toLowerCase() === normKey);
+            if (existing) {
+                if (isChecked) existing.checked = true;
+                if (opts.manualOverride) {
+                    existing.dataset.manualOverride = 'true';
+                    delete existing.dataset.dynamicAuto;
+                }
+                return existing;
+            }
+
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 dyn-item-row';
+
+            const label = document.createElement('label');
+            label.className = 'check-row py-0.5 flex-1';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.value = cleanText;
+            checkbox.checked = Boolean(isChecked);
+            if (opts.cdsManaged) checkbox.dataset.cdsManaged = 'true';
+            if (opts.dynamicAuto) checkbox.dataset.dynamicAuto = 'true';
+            if (opts.manualOverride) checkbox.dataset.manualOverride = 'true';
+
+            const span = document.createElement('span');
+            span.textContent = cleanText;
+
+            label.appendChild(checkbox);
+            label.appendChild(span);
+            row.appendChild(label);
+
+            const isStaticDefault = listId === 'investigations-list' && DEFAULT_STATIC_INVESTIGATIONS.has(normKey);
+            if (!isStaticDefault) {
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'remove-dyn-btn text-gray-400 hover:text-red-600 font-bold px-1.5 py-0.5 rounded text-lg leading-none';
+                removeBtn.setAttribute('aria-label', `Remove ${cleanText}`);
+                removeBtn.textContent = '×';
+                row.appendChild(removeBtn);
+            }
+
+            listContainer.appendChild(row);
+            return checkbox;
+        }
+
+        // Broad Snellen / Lea / Kay visual acuity impairment detection (>6/12, ratio < 0.5, or CF/HM/PL/NPL/Blind)
+        function isSingleVaAbnormal(val) {
+            if (!val) return false;
+            if (/\b(CF|HM|PL|LP|NPL|NLP|counting\s+fingers|hand\s+movements?|light\s+perception|blind)\b/i.test(val)) {
+                return true;
+            }
+            const frac = val.match(/(?:^|\D)(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+            if (frac) {
+                const num = parseFloat(frac[1]);
+                const den = parseFloat(frac[2]);
+                if (num > 0 && den > 0) return (num / den) < 0.5;
+            }
+            return false;
+        }
+
+        function isVisualAcuityAbnormal() {
+            if (!isChk('vision-exam-checkbox')) return false;
+            return isSingleVaAbnormal(getVal('vision-va-r')) ||
+                   isSingleVaAbnormal(getVal('vision-va-l')) ||
+                   isSingleVaAbnormal(getVal('vision-va-b'));
+        }
+
+        const CDS_RULES = [
+            {
+                id: 'mental_health',
+                isActive: () => getVisibleRadio('stressful-events-radio') === 'yes' || getVisibleRadio('mental-health-history-radio') === 'yes',
+                planTexts: ['- Consider age-appropriate early childhood social-emotional screening (e.g. Strengths and Difficulties Questionnaire - SDQ for 2–4 years) and family support review.'],
+                referrals: [{ listId: 'allied-health-list', label: 'Child Psychologist' }]
+            },
+            {
+                id: 'sewb_counselling',
+                isActive: () => {
+                    const c = getVisibleRadio('sewb-community-radio');
+                    const i = getVisibleRadio('sewb-identity-radio');
+                    return c === 'concerns' || i === 'concerns' || getVisibleRadio('sewb-racism-radio') === 'yes';
+                },
+                planTexts: ['- Explore culturally safe family counselling and community support services.'],
+                referrals: [{ listId: 'allied-health-list', label: 'Family Support / Cultural Health Worker' }]
+            },
+            {
+                id: 'sewb_disconnected',
+                isActive: () => getVisibleRadio('sewb-community-radio') === 'disconnected' || getVisibleRadio('sewb-identity-radio') === 'disconnected',
+                planTexts: ['- Connect family with local community playgroups, MCH supports, or culturally specific community health services.'],
+                referrals: [{ listId: 'allied-health-list', label: 'Family Support / Cultural Health Worker' }]
+            },
+            {
+                id: 'env_exposure',
+                isActive: () => getVisibleRadio('env-factors-radio') === 'yes',
+                planTexts: ['- Harmful environmental exposure (e.g. tobacco/vape smoke) reported: counsel on smoke/vape-free home and car to reduce otitis media and respiratory risk, and offer carer smoking cessation support (Quitline 13 78 48).'],
+                referrals: []
+            },
+            {
+                id: 'hearing_audiology',
+                isActive: () => getVisibleRadio('gross-hearing-radio') === 'abnormal' || isChk('ent-otitis-signs') || isChk('ent-discharge-history'),
+                planTexts: ['- Arrange formal paediatric audiology assessment.'],
+                referrals: [{ listId: 'allied-health-list', label: 'Audiologist' }]
+            },
+            {
+                id: 'otitis_acute',
+                isActive: () => isChk('ent-otitis-signs') && !isChk('ent-discharge-history'),
+                planTexts: ['- Manage acute otitis media / effusion per Australian Otitis Media Guidelines (analgesia, watchful waiting or oral antibiotics where clinically indicated, and ear review).'],
+                referrals: []
+            },
+            {
+                id: 'otitis_discharge_csom',
+                isActive: () => isChk('ent-discharge-history'),
+                planTexts: ['- Distinguish acute otitis media with perforation (AOMwiP) from chronic suppurative otitis media (CSOM); if CSOM, perform dry mopping/ear toilet and treat with topical ciprofloxacin ear drops per Australian Otitis Media Guidelines.'],
+                referrals: []
+            },
+            {
+                id: 'dental_at_risk',
+                isActive: () =>
+                    getVisibleRadio('dental-decay-radio') === 'yes' ||
+                    getVisibleRadio('dental-hygiene-practice-radio') === 'no' ||
+                    getVisibleRadio('dental-checkup-radio') === 'no' ||
+                    getVisibleRadio('dental-sugary-drinks-radio') === 'yes',
+                planTexts: [],
+                referrals: [{ listId: 'allied-health-list', label: 'Dentist' }]
+            },
+            {
+                id: 'dental_decay',
+                isActive: () => getVisibleRadio('dental-decay-radio') === 'yes',
+                planTexts: ['- Provide oral hygiene advice (twice-daily brushing with low-fluoride toothpaste, water as main drink, avoid sugary drinks/bottles) and arrange prompt dental review.'],
+                referrals: [{ listId: 'allied-health-list', label: 'Dentist' }]
+            },
+            {
+                id: 'anemia',
+                isActive: () => getVisibleRadio('anemia-diet-radio') === 'inadequate' || getVisibleRadio('anemia-symptoms-radio') === 'yes',
+                planTexts: [
+                    "- Provide dietary guidance on iron-rich toddler foods and limiting cow's milk to <500 mL/day.",
+                    '- Review blood results and consider iron supplementation if iron deficiency is confirmed.'
+                ],
+                referrals: [
+                    { listId: 'investigations-list', label: 'FBE' },
+                    { listId: 'investigations-list', label: 'Ferritin' },
+                    { listId: 'investigations-list', label: 'Iron Studies' }
+                ]
+            },
+            {
+                id: 'skin',
+                isActive: () => isChk('skin-impetigo-checkbox') || isChk('skin-scabies-checkbox') || isChk('skin-fungal-checkbox'),
+                planTexts: ['- Provide skin hygiene advice and targeted topical/systemic treatment per local paediatric guidelines.'],
+                referrals: []
+            },
+            {
+                id: 'diet_concern',
+                isActive: () => getVisibleRadio('diet-type-radio') === 'concern',
+                planTexts: ['- Provide age-appropriate nutrition guidance and consider paediatric dietitian referral.'],
+                referrals: [{ listId: 'allied-health-list', label: 'Paediatric Dietitian' }]
+            },
+            {
+                id: 'activity_concern',
+                isActive: () => getVisibleRadio('physical-activity-radio') === 'inadequate',
+                planTexts: ['- Discuss Australian 24-Hour Movement Guidelines for 3-year-olds (≥180 min/day varied active play, ≤60 min/day sedentary screen time).'],
+                referrals: []
+            },
+            {
+                id: 'vision_abnormal',
+                isActive: () => getVisibleRadio('gross-vision-radio') === 'abnormal' || isVisualAcuityAbnormal(),
+                planTexts: ['- Reduced visual acuity or abnormal eye/vision assessment noted. Arrange formal paediatric optometry assessment.'],
+                referrals: [{ listId: 'allied-health-list', label: 'Optometrist' }]
+            },
+            {
+                id: 'trachoma',
+                isActive: () => getVisibleRadio('trachoma-concern-radio') === 'yes',
+                planTexts: ['- Arrange ophthalmology review and follow public health trachoma guidelines.'],
+                referrals: [{ listId: 'specialist-list', label: 'Ophthalmologist' }]
+            },
+            {
+                id: 'immunisation_catchup',
+                isActive: () => getVisibleRadio('immunisation-status-radio') === 'not-utd',
+                planTexts: ['- Review Australian Immunisation Register (AIR) and arrange catch-up immunisation schedule with parent/carer.'],
+                referrals: []
+            },
+            {
+                id: 'immunisation_recs',
+                isActive: () =>
+                    isChk('influenza-rec-checkbox') ||
+                    isChk('bexsero-rec-checkbox') ||
+                    isChk('pneumo-elig-checkbox') ||
+                    isChk('hepa-elig-checkbox'),
+                planTexts: ['- Arrange administration of recommended/eligible immunisations (verify AIR prior to vaccination).'],
+                referrals: []
+            },
+            {
+                id: 'education_concerns',
+                isActive: () => getVisibleRadio('education-progress-radio') === 'concerns',
+                planTexts: ['- With parent/carer consent, liaise with early childhood educator/kindergarten and consider speech pathology or paediatric developmental review if concerns persist.'],
+                referrals: []
+            },
+            {
+                id: 'developmental_concerns',
+                isActive: () => isChk('dev-concerns-checkbox'),
+                planTexts: ['- Complete formal early childhood developmental screening (e.g. Ages and Stages Questionnaire - ASQ-3 / PEDS) and coordinate early intervention or paediatrician review.'],
+                referrals: [
+                    { listId: 'specialist-list', label: 'Paediatrician' },
+                    { listId: 'allied-health-list', label: 'Child and Family Health Nurse' }
+                ]
+            },
+            {
+                id: 'who_growth_low',
+                isActive: () => Boolean(
+                    latestWhoSummary && (
+                        latestWhoSummary.height?.classification.flag === 'low' ||
+                        latestWhoSummary.weight?.classification.flag === 'low' ||
+                        latestWhoSummary.bmi?.classification.flag === 'low'
+                    )
+                ),
+                planTexts: ['- WHO growth parameter below 3rd centile: review longitudinal growth trajectory, nutritional intake, and arrange repeat anthropometry in 1–3 months.'],
+                referrals: [{ listId: 'allied-health-list', label: 'Paediatric Dietitian' }]
+            },
+            {
+                id: 'who_bmi_high',
+                isActive: () => Boolean(
+                    latestWhoSummary && (
+                        latestWhoSummary.bmi?.classification.flag === 'high' ||
+                        latestWhoSummary.bmi?.classification.flag === 'elevated'
+                    )
+                ),
+                planTexts: ['- WHO BMI-for-age at/above 85th centile: discuss family-centred healthy eating, active play routines, and review growth trajectory at follow-up.'],
+                referrals: []
+            }
+        ];
+
+        const RULE_MAP = new Map(CDS_RULES.map(r => [r.id, r]));
+
+        function syncCds(silentSyncOnly = false) {
+            const currentActive = new Set();
+            const activeReferrals = new Map();
+
+            CDS_RULES.forEach(rule => {
+                if (rule.isActive()) {
+                    currentActive.add(rule.id);
+                    rule.referrals.forEach(ref => {
+                        activeReferrals.set(`${ref.listId}::${ref.label.toLowerCase()}`, ref);
+                    });
+                }
+            });
+
+            if (silentSyncOnly) {
+                lastActiveCdsKeys = currentActive;
+                return;
+            }
+
+            // 1. State-transition diff for Plan Details (exits early if unchanged to preserve clinician whitespace)
+            const ta = $('plan-details');
+            if (ta) {
+                const removedLines = new Set();
+                lastActiveCdsKeys.forEach(id => {
+                    if (!currentActive.has(id)) {
+                        (RULE_MAP.get(id)?.planTexts || []).forEach(line => removedLines.add(line));
+                    }
+                });
+
+                const addedIds = [];
+                currentActive.forEach(id => {
+                    if (!lastActiveCdsKeys.has(id)) addedIds.push(id);
+                });
+
+                if (removedLines.size > 0 || addedIds.length > 0) {
+                    const lines = ta.value === '' ? [] : ta.value.split('\n');
+                    const kept = lines.filter(line => !removedLines.has(line.trim()));
+                    const existingSet = new Set(kept.map(l => l.trim()));
+
+                    addedIds.forEach(id => {
+                        (RULE_MAP.get(id)?.planTexts || []).forEach(line => {
+                            if (!existingSet.has(line)) {
+                                kept.push(line);
+                                existingSet.add(line);
+                            }
+                        });
+                    });
+
+                    while (kept.length && kept[0].trim() === '') kept.shift();
+                    while (kept.length && kept[kept.length - 1].trim() === '') kept.pop();
+                    ta.value = kept.join('\n');
+                }
+            }
+
+            // 2. Two-way sync for CDS-managed referrals & investigations (respecting clinician dismissals)
+            DYNAMIC_LIST_IDS.forEach(listId => {
+                const dismissed = dismissedAutoItems[listId];
+                if (!dismissed) return;
+                [...dismissed].forEach(normLabel => {
+                    if (!activeReferrals.has(`${listId}::${normLabel}`)) {
+                        dismissed.delete(normLabel);
+                    }
+                });
+            });
+
+            activeReferrals.forEach(({ listId, label }) => {
+                const normLabel = label.toLowerCase();
+                if (dismissedAutoItems[listId]?.has(normLabel)) return;
+
+                const list = $(listId);
+                if (!list) return;
+                const existing = [...list.querySelectorAll('input[type="checkbox"]')]
+                    .find(cb => cb.value.toLowerCase() === normLabel);
+                if (!existing) {
+                    addCheckboxItem(listId, label, true, { cdsManaged: true, dynamicAuto: true });
+                } else if (existing.dataset.manualOverride !== 'true') {
+                    existing.checked = true;
+                    existing.dataset.cdsManaged = 'true';
+                }
+            });
+
+            DYNAMIC_LIST_IDS.forEach(listId => {
+                const list = $(listId);
+                if (!list) return;
+                [...list.querySelectorAll('input[type="checkbox"]')].forEach(cb => {
+                    const key = `${listId}::${cb.value.toLowerCase()}`;
+                    if (cb.dataset.cdsManaged === 'true' && !activeReferrals.has(key)) {
+                        if (cb.dataset.manualOverride === 'true') return;
+                        const isStaticDefault = listId === 'investigations-list' && DEFAULT_STATIC_INVESTIGATIONS.has(cb.value.toLowerCase());
+                        if (cb.dataset.dynamicAuto === 'true' && !isStaticDefault) {
+                            cb.closest('.dyn-item-row')?.remove();
+                        } else {
+                            cb.checked = false;
+                            delete cb.dataset.cdsManaged;
+                        }
+                    }
+                });
+            });
+
+            lastActiveCdsKeys = currentActive;
+        }
+
+        /* =====================================================================
+           7. AGE, VALIDATED ANTHROPOMETRY, WHO CHARTS & CONDITIONAL UI
+           ===================================================================== */
+        function parseNumericInRange(id, min, max) {
+            const raw = ($(id)?.value ?? '').trim();
+            if (raw === '') return { empty: true, valid: true, value: null };
+            const num = parseFloat(raw);
+            if (Number.isNaN(num) || num < min || num > max) {
+                return { empty: false, valid: false, value: null };
+            }
+            return { empty: false, valid: true, value: num };
+        }
+
+        function formatAgeSummary(ageInfo) {
+            if (!ageInfo || ageInfo.years === undefined || ageInfo.years < 0) return 'N/A';
+            if (ageInfo.isValid) {
+                return `3 yrs, ${ageInfo.months} mos (${ageInfo.exactMonths.toFixed(1)} mo)`;
+            }
+            return `${ageInfo.years} yr ${ageInfo.months} mo`;
+        }
+
+        function calculateAgeInfo() {
+            const dob = $('patient-dob')?.value || '';
+            const assessDate = $('assessment-date')?.value || '';
+            const ageDisplay = $('patient-age-display');
+            const ageStatus = $('patient-age-status');
+            if (!ageDisplay || !ageStatus) return { isValid: false, exactMonths: null };
+
+            if (!dob) {
+                ageDisplay.textContent = 'Age will be calculated';
+                ageStatus.classList.add('hidden');
+                return { isValid: false, exactMonths: null };
+            }
+
+            if (!assessDate) {
+                ageDisplay.textContent = 'Enter assessment date';
+                ageStatus.textContent = 'Date required';
+                ageStatus.className = 'px-3 py-2 rounded-lg text-xs font-bold text-center whitespace-nowrap bg-amber-100 text-amber-800';
+                return { isValid: false, exactMonths: null };
+            }
+
+            const birthDate = GPCore.parseLocalIso(dob);
+            const refDate = GPCore.parseLocalIso(assessDate);
+            if (!birthDate || !refDate || birthDate > refDate) {
+                ageDisplay.textContent = 'Invalid DOB';
+                ageStatus.textContent = 'Check dates';
+                ageStatus.className = 'px-3 py-2 rounded-lg text-xs font-bold text-center whitespace-nowrap bg-red-100 text-red-700';
+                return { isValid: false, exactMonths: null };
+            }
+
+            let years = refDate.getFullYear() - birthDate.getFullYear();
+            let months = refDate.getMonth() - birthDate.getMonth();
+            if (refDate.getDate() < birthDate.getDate()) months--;
+            if (months < 0) { years--; months += 12; }
+            const totalMonths = years * 12 + months;
+
+            // Round day differences to eliminate DST hour-offset fractional drift
+            const lastMonthAnniv = GPCore.addMonthsSafe(birthDate, totalMonths);
+            const nextMonthAnniv = GPCore.addMonthsSafe(birthDate, totalMonths + 1);
+            const daySpan = Math.max(1, Math.round((nextMonthAnniv - lastMonthAnniv) / 86400000));
+            const extraDays = Math.max(0, Math.round((refDate - lastMonthAnniv) / 86400000));
+            const exactMonths = totalMonths + (extraDays / daySpan);
+
+            if (years !== 3) {
+                const info = { isValid: false, years, months, totalMonths, exactMonths };
+                ageDisplay.textContent = `Age: ${formatAgeSummary(info)}`;
+                ageStatus.textContent = 'Must be 36–47 mos';
+                ageStatus.className = 'px-3 py-2 rounded-lg text-xs font-bold text-center whitespace-nowrap bg-red-100 text-red-700';
+                return info;
+            }
+
+            const info = { isValid: true, years, months, totalMonths, exactMonths };
+            ageDisplay.textContent = `Age: ${formatAgeSummary(info)}`;
+            ageStatus.textContent = 'Eligible (36–47 mos)';
+            ageStatus.className = 'px-3 py-2 rounded-lg text-xs font-bold text-center whitespace-nowrap bg-emerald-100 text-emerald-800';
+            return info;
+        }
+
+        function getActiveWhoSexKey() {
+            const gender = $('patient-gender')?.value || '';
+            if (gender === 'Male') return 'boys';
+            if (gender === 'Female') return 'girls';
+            const refOverride = $('who-ref-sex')?.value || '';
+            return (refOverride === 'boys' || refOverride === 'girls') ? refOverride : null;
+        }
+
+        function calculateValidatedAnthropometry() {
+            const heightCheck = parseNumericInRange('height-cm', TOOL_CONFIG.minHeightCm, TOOL_CONFIG.maxHeightCm);
+            const weightCheck = parseNumericInRange('weight-kg', TOOL_CONFIG.minWeightKg, TOOL_CONFIG.maxWeightKg);
+            const hcCheck = parseNumericInRange('head-circumference', TOOL_CONFIG.minHeadCircCm, TOOL_CONFIG.maxHeadCircCm);
+
+            $('height-validation-hint')?.classList.toggle('hidden', heightCheck.empty || heightCheck.valid);
+            $('weight-validation-hint')?.classList.toggle('hidden', weightCheck.empty || weightCheck.valid);
+            $('hc-validation-hint')?.classList.toggle('hidden', hcCheck.empty || hcCheck.valid);
+
+            const bmiInput = $('bmi');
+            let bmi = NaN;
+            if (!heightCheck.empty && heightCheck.valid && !weightCheck.empty && weightCheck.valid) {
+                bmi = weightCheck.value / ((heightCheck.value / 100) ** 2);
+                if (bmiInput) bmiInput.value = bmi.toFixed(2);
+            } else if (bmiInput) {
+                bmiInput.value = '';
+            }
+
+            return {
+                height: (!heightCheck.empty && heightCheck.valid) ? heightCheck.value : null,
+                weight: (!weightCheck.empty && weightCheck.valid) ? weightCheck.value : null,
+                hc: (!hcCheck.empty && hcCheck.valid) ? hcCheck.value : null,
+                bmi: Number.isFinite(bmi) ? bmi : null
+            };
+        }
+
+        function updateWhoGrowthCharts(ageInfo, anthro) {
+            const statusBanner = $('who-status-banner');
+            const summaryGrid = $('who-summary-grid');
+            const chartsGrid = $('who-charts-grid');
+            if (!statusBanner || !summaryGrid || !chartsGrid) return;
+
+            const sexKey = getActiveWhoSexKey();
+            latestWhoSummary = null;
+
+            if (!ageInfo.isValid || !sexKey) {
+                summaryGrid.innerHTML = '';
+                chartsGrid.innerHTML = '';
+                const missing = [];
+                if (!ageInfo.isValid) missing.push('valid 3-year-old DOB (36–47 months) & assessment date');
+                if (!sexKey) missing.push('sex/WHO reference curve (Boys or Girls)');
+                statusBanner.className = 'text-xs text-gray-600 bg-white border border-gray-200 rounded-md p-3';
+                statusBanner.textContent = `Enter ${missing.join(' and ')} to automatically generate WHO 3-year-old growth centile charts.`;
+                return;
+            }
+
+            const tables = WHO_LMS[sexKey];
+            const exactMonths = ageInfo.exactMonths;
+
+            const computeMetric = (key, value, useTail) => {
+                if (value === null || !(value > 0)) return null;
+                const [L, M, S] = interpolateLMS(tables[key], exactMonths);
+                const z = calculateWhoZScore(value, L, M, S, useTail);
+                if (z === null || !Number.isFinite(z)) return null;
+                const pct = normalCDF(z) * 100;
+                return {
+                    value,
+                    z,
+                    pct,
+                    centileLabel: formatCentile(pct),
+                    zLabel: `Z = ${z >= 0 ? '+' : ''}${z.toFixed(2)}`,
+                    classification: classifyGrowth(key, pct)
+                };
+            };
+
+            const hRes = computeMetric('height', anthro.height, false);
+            const wRes = computeMetric('weight', anthro.weight, true);
+            const bRes = computeMetric('bmi', anthro.bmi, true);
+
+            latestWhoSummary = {
+                sexKey,
+                sexLabel: sexKey === 'boys' ? 'Boys' : 'Girls',
+                exactMonths,
+                height: hRes,
+                weight: wRes,
+                bmi: bRes
+            };
+
+            statusBanner.className = `text-xs rounded-md p-2.5 border ${sexKey === 'boys' ? 'bg-blue-50 text-blue-900 border-blue-200' : 'bg-pink-50 text-pink-900 border-pink-200'}`;
+            statusBanner.textContent = `WHO Child Growth Standards (${latestWhoSummary.sexLabel}) plotted at ${exactMonths.toFixed(1)} months. Curves show 3rd, 15th, 50th, 85th, and 97th centiles.`;
+
+            const buildCard = (title, unit, decimals, res) => {
+                if (!res) {
+                    return `
+                        <div class="p-3 rounded-lg border border-dashed border-gray-300 bg-white">
+                            <div class="text-xs font-semibold text-gray-500">${title}</div>
+                            <div class="text-xs text-gray-400 mt-1">Awaiting valid measurement</div>
+                        </div>`;
+                }
+                return `
+                    <div class="p-3 rounded-lg border bg-white shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-600">${title}</span>
+                            <span class="text-xs font-bold text-gray-900">${res.value.toFixed(decimals)} ${unit}</span>
+                        </div>
+                        <div class="text-lg font-bold text-indigo-700 mt-0.5">${res.centileLabel} centile <span class="text-xs font-medium text-gray-500">(${res.zLabel})</span></div>
+                        <div class="inline-block mt-1 px-2 py-0.5 text-[11px] font-medium rounded border ${res.classification.badgeClass}">${res.classification.label}</div>
+                    </div>`;
+            };
+
+            summaryGrid.innerHTML =
+                buildCard('Height-for-Age', 'cm', 1, hRes) +
+                buildCard('Weight-for-Age', 'kg', 1, wRes) +
+                buildCard('BMI-for-Age', 'kg/m²', 2, bRes);
+
+            chartsGrid.innerHTML =
+                buildWhoChartSvg({
+                    title: 'Height-for-Age', unit: 'cm', decimals: 1, sexKey, table: tables.height,
+                    yMin: 84, yMax: 114, yStep: 5,
+                    pointMonths: hRes ? exactMonths : null, pointValue: hRes ? hRes.value : null,
+                    centileText: hRes ? `${hRes.centileLabel} centile` : '', zText: hRes ? hRes.zLabel : ''
+                }) +
+                buildWhoChartSvg({
+                    title: 'Weight-for-Age', unit: 'kg', decimals: 1, sexKey, table: tables.weight,
+                    yMin: 10, yMax: 24, yStep: 2,
+                    pointMonths: wRes ? exactMonths : null, pointValue: wRes ? wRes.value : null,
+                    centileText: wRes ? `${wRes.centileLabel} centile` : '', zText: wRes ? wRes.zLabel : ''
+                }) +
+                buildWhoChartSvg({
+                    title: 'BMI-for-Age', unit: 'kg/m²', decimals: 2, sexKey, table: tables.bmi,
+                    yMin: 12, yMax: 21, yStep: 1,
+                    pointMonths: bRes ? exactMonths : null, pointValue: bRes ? bRes.value : null,
+                    centileText: bRes ? `${bRes.centileLabel} centile` : '', zText: bRes ? bRes.zLabel : ''
+                });
+        }
+
+        function syncAllToggles() {
+            const gender = $('patient-gender')?.value || '';
+            const needsRefOverride = gender === 'Non-binary / Other' || gender === 'Not stated';
+            $('who-ref-sex-container')?.classList.toggle('hidden', !needsRefOverride);
+
+            formContainer.querySelectorAll('[data-checkbox-toggle]').forEach(container => {
+                const cb = $(container.dataset.checkboxToggle);
+                if (cb) container.classList.toggle('hidden', !cb.checked);
+            });
+
+            formContainer.querySelectorAll('[data-radio-group]').forEach(container => {
+                const groupName = container.dataset.radioGroup;
+                const triggers = (container.dataset.triggerValues || '').split(',').filter(Boolean);
+                const selected = formContainer.querySelector(`input[name="${groupName}"]:checked`)?.value || '';
+                container.classList.toggle('hidden', !triggers.includes(selected));
+            });
+
+            const anyFeeding = Boolean(formContainer.querySelector('input[name="feeding-type"]:checked'));
+            $('feeding-details-container')?.classList.toggle('hidden', !anyFeeding);
+        }
+
+        // Keeps visible report preview and embedded WHO charts synced with any subsequent form edits
+        function refreshReportPreviewIfVisible() {
+            if (reportContainer.classList.contains('hidden')) return;
+            const report = buildStructuredReport();
+            reportOutput.textContent = report.text;
+            printReportView.innerHTML = report.printHtml;
+            if (report.chartsHtml.trim()) {
+                reportChartsGrid.innerHTML = report.chartsHtml;
+                reportChartsContainer.classList.remove('hidden');
+            } else {
+                reportChartsGrid.innerHTML = '';
+                reportChartsContainer.classList.add('hidden');
+            }
+        }
+
+        function runAllDerivedUpdates(silentCds = false) {
+            syncAllToggles();
+            const ageInfo = calculateAgeInfo();
+            const anthro = calculateValidatedAnthropometry();
+            updateWhoGrowthCharts(ageInfo, anthro);
+            syncCds(silentCds);
+            refreshReportPreviewIfVisible();
+        }
+
+        /* =====================================================================
+           8. ELIGIBILITY VALIDATION & UNIFIED REPORT BUILDER
+           ===================================================================== */
+        function showEligibilityError(message) {
+            eligibilityMessageContainer.innerHTML = '';
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'p-4 mb-5 text-sm text-red-800 rounded-lg bg-red-50 border border-red-300';
+            alertDiv.setAttribute('role', 'alert');
+            const strong = document.createElement('strong');
+            strong.textContent = 'Eligibility Error: ';
+            alertDiv.appendChild(strong);
+            alertDiv.appendChild(document.createTextNode(message));
+            eligibilityMessageContainer.appendChild(alertDiv);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateEligibilityForExport() {
+            const dob = $('patient-dob')?.value || '';
+            const assessDate = $('assessment-date')?.value || '';
+            const gender = $('patient-gender')?.value || '';
+            const ageInfo = calculateAgeInfo();
+
+            if (!dob || !assessDate || !gender) {
+                showEligibilityError('Please fill in all required fields (*) — Assessment Date, Date of Birth, and Sex / Gender — before generating a report.');
+                return false;
+            }
+            if (!ageInfo.isValid) {
+                showEligibilityError('Child must be 3 years old (36–47 completed months on the assessment date) for this Healthy Kids Check.');
+                return false;
+            }
+            eligibilityMessageContainer.innerHTML = '';
+            return true;
+        }
+
+        function buildStructuredReport() {
+            const sections = [];
+            const ageInfo = calculateAgeInfo();
+            const anthro = calculateValidatedAnthropometry();
+
+            const addDetailIfChecked = (prefix, description) => {
+                if (isChk(`${prefix}-checkbox`)) {
+                    const details = getVal(`${prefix}-details`);
+                    return `- ${description}${details ? `: ${details}` : ' — Assessed.'}`;
+                }
+                return null;
+            };
+
+            const addDetailFromRadio = (radioName, description) => {
+                const value = getVisibleRadio(radioName);
+                if (!value) return null;
+                const label = getVisibleRadioLabel(radioName) || value;
+                const detailsId = `${radioName.replace('-radio', '')}-details`;
+                const details = getVal(detailsId);
+                return `- ${description}: ${label}${details ? ` — Details: ${details}` : ''}`;
+            };
+
+            const getCheckedListValues = listId => {
+                const list = $(listId);
+                if (!list || !isFieldVisible(list)) return [];
+                return [...list.querySelectorAll('input[type="checkbox"]:checked')].map(cb => `- ${cb.value}`);
+            };
+
+            // 1. Patient & Carer Details (formatted directly from calculateAgeInfo, never scraped from DOM)
+            const patientLines = [
+                `- Child's Name: ${getVal('patient-name') || 'N/A'}`,
+                `- DOB: ${GPCore.formatAusDate($('patient-dob')?.value || '')}`,
+                `- Age: ${formatAgeSummary(ageInfo)}`,
+                `- Sex / Gender: ${getVal('patient-gender') || 'N/A'}`,
+                `- Medicare No: ${getVal('patient-medicare') || 'N/A'}`,
+                `- Assessment Date: ${GPCore.formatAusDate($('assessment-date')?.value || '')}`
+            ];
+            const carerName = getVal('carer-name');
+            const carerRel = getVal('carer-relationship');
+            if (carerName || carerRel) {
+                patientLines.push(`- Parent / Carer: ${[carerName, carerRel ? `(${carerRel})` : ''].filter(Boolean).join(' ')}`);
+            }
+            sections.push({ title: 'Patient & Carer Details', items: patientLines });
+
+            // 2. Introduction & Consent
+            const intro = [];
+            if (isChk('prev-assessment-available-checkbox')) {
+                intro.push(`- Previous child health record / MCH check available, dated: ${GPCore.formatAusDate($('prev-assessment-date')?.value || '')}`);
+            }
+            if (isChk('usual-gp-checkbox')) {
+                const gpNotes = getVal('usual-gp-details');
+                intro.push(`- Usual GP confirmed${gpNotes ? `: ${gpNotes}` : '.'}`);
+            }
+            if (isChk('consent-obtained-checkbox')) {
+                intro.push('- Parent/carer consent obtained to perform the Healthy Kids Check with input from practice nurses and clinical staff.');
+            }
+            if (intro.length) sections.push({ title: 'Introduction & Consent', items: intro });
+
+            // 3. History
+            const history = [];
+            const pushIf = val => { if (val) history.push(val); };
+
+            pushIf(addDetailIfChecked('in-utero', 'In-utero / Pregnancy History'));
+            pushIf(addDetailIfChecked('birth-history', 'Birth / Neonatal History'));
+
+            const feedingTypes = [...formContainer.querySelectorAll('input[name="feeding-type"]:checked')]
+                .filter(isFieldVisible)
+                .map(cb => cb.value)
+                .join(', ');
+            if (feedingTypes) {
+                const fd = getVal('feeding-details');
+                history.push(`- Early Feeding History: ${feedingTypes}${fd ? `. Details: ${fd}` : ''}`);
+            }
+
+            pushIf(addDetailFromRadio('diet-type-radio', 'Food Access & Diet'));
+
+            const anemiaParts = [
+                addDetailFromRadio('anemia-diet-radio', 'Dietary iron intake'),
+                addDetailFromRadio('anemia-symptoms-radio', 'Symptoms of anaemia')
+            ].filter(Boolean).map(s => s.slice(2));
+            if (anemiaParts.length) history.push(`- Anaemia & Iron Screening: ${anemiaParts.join('. ')}.`);
+
+            pushIf(addDetailFromRadio('physical-activity-radio', 'Physical Activity & Active Play'));
+
+            const dentalParts = [
+                addDetailFromRadio('dental-hygiene-practice-radio', 'Twice-daily fluoride brushing'),
+                addDetailFromRadio('dental-checkup-radio', 'Regular dental check-ups'),
+                addDetailFromRadio('dental-sugary-drinks-radio', 'Sugary drinks / night bottle'),
+                addDetailFromRadio('dental-decay-radio', 'Visible plaque/decay')
+            ].filter(Boolean).map(s => s.slice(2));
+            const dentalComments = getVal('dental-comments');
+            if (dentalParts.length || dentalComments) {
+                const combined = [];
+                if (dentalParts.length) combined.push(dentalParts.join('. '));
+                if (dentalComments) combined.push(`Comments: ${dentalComments}`);
+                history.push(`- Dental & Oral Health: ${combined.join('. ')}`);
+            }
+
+            if (getVal('past-medical-history')) history.push(`- Past Medical History: ${getVal('past-medical-history')}`);
+            pushIf(addDetailFromRadio('hospital-admission-radio', 'Hospital Admission History'));
+            if (getVal('regular-medications')) history.push(`- Regular Medications: ${getVal('regular-medications')}`);
+            if (getVal('allergies')) history.push(`- Allergies / Adverse Reactions: ${getVal('allergies')}`);
+            pushIf(addDetailFromRadio('family-history-radio', 'Significant Family Medical History'));
+
+            const immMap = { utd: 'Up to date with NIP schedule', 'not-utd': 'Not up to date / catch-up required' };
+            const immVal = getVisibleRadio('immunisation-status-radio');
+            const immRecs = [];
+            if (isChk('influenza-rec-checkbox')) immRecs.push('Annual Influenza recommended');
+            if (isChk('bexsero-rec-checkbox')) immRecs.push('Bexsero (MenB) discussed/recommended');
+            if (isChk('pneumo-elig-checkbox')) immRecs.push('Eligible for additional Pneumococcal');
+            if (isChk('hepa-elig-checkbox')) immRecs.push('Eligible for Hepatitis A');
+            if (immVal) {
+                const det = getVal('immunisation-status-details');
+                history.push(`- Immunisation Status: ${immMap[immVal] || immVal}${det ? ` (${det})` : ''}.`);
+            }
+
+            pushIf(addDetailIfChecked('family-relationships', 'Family Relationships & Supports'));
+            pushIf(addDetailIfChecked('living-conditions', 'Home Environment & Living Conditions'));
+            pushIf(addDetailFromRadio('env-factors-radio', 'Environmental Factor Exposure'));
+            pushIf(addDetailFromRadio('education-progress-radio', 'Early Learning / Kindergarten Progress'));
+
+            const sewbParts = [
+                addDetailFromRadio('sewb-community-radio', 'Connection to community/culture'),
+                addDetailFromRadio('sewb-identity-radio', 'Sense of belonging/emotional security'),
+                addDetailFromRadio('sewb-racism-radio', 'Experiences of discrimination/racism')
+            ].filter(Boolean).map(s => s.slice(2));
+            if (sewbParts.length) {
+                history.push(`- Social & Emotional Wellbeing:\n    ${sewbParts.join('\n    ')}`);
+            }
+
+            pushIf(addDetailFromRadio('stressful-events-radio', 'Stressful Life Events'));
+            pushIf(addDetailFromRadio('mental-health-history-radio', 'Early Childhood Mental Health & Behavioural Screening'));
+
+            if (history.length) sections.push({ title: 'History', items: history });
+
+            // 4. Physical Examination & Validated WHO Growth Centiles
+            const exam = [];
+            if (anthro.height !== null) {
+                const hWho = latestWhoSummary?.height
+                    ? ` (WHO ${latestWhoSummary.sexLabel}: ${latestWhoSummary.height.centileLabel} centile, ${latestWhoSummary.height.zLabel})`
+                    : '';
+                exam.push(`- Standing Height: ${getVal('height-cm')} cm${hWho}`);
+            }
+            if (anthro.weight !== null) {
+                const wWho = latestWhoSummary?.weight
+                    ? ` (WHO ${latestWhoSummary.sexLabel}: ${latestWhoSummary.weight.centileLabel} centile, ${latestWhoSummary.weight.zLabel})`
+                    : '';
+                exam.push(`- Weight: ${getVal('weight-kg')} kg${wWho}`);
+            }
+            if (anthro.bmi !== null) {
+                const bWho = latestWhoSummary?.bmi
+                    ? ` (WHO ${latestWhoSummary.sexLabel}: ${latestWhoSummary.bmi.centileLabel} centile, ${latestWhoSummary.bmi.zLabel} — ${latestWhoSummary.bmi.classification.label})`
+                    : '';
+                exam.push(`- BMI: ${anthro.bmi.toFixed(2)} kg/m²${bWho}`);
+            }
+            if (anthro.hc !== null) exam.push(`- Head Circumference: ${getVal('head-circumference')} cm`);
+
+            const visionBase = addDetailIfChecked('vision-exam', 'Eye / Vision Examination');
+            if (visionBase) {
+                let text = visionBase;
+                const gv = addDetailFromRadio('gross-vision-radio', 'Gross Vision / Alignment');
+                if (gv) text += `\n    ${gv.slice(2)}`;
+                const vaR = getVal('vision-va-r'), vaL = getVal('vision-va-l'), vaB = getVal('vision-va-b');
+                if (vaR || vaL || vaB) text += `\n    Visual Acuity (R: ${vaR || 'N/A'}, L: ${vaL || 'N/A'}, Both: ${vaB || 'N/A'})`;
+                const trach = addDetailFromRadio('trachoma-concern-radio', 'Trachoma Concern');
+                if (trach) text += `\n    ${trach.slice(2)}`;
+                exam.push(text);
+            }
+
+            const entBase = addDetailIfChecked('ent-exam', 'ENT & Hearing Examination');
+            if (entBase) {
+                let text = entBase;
+                const gh = addDetailFromRadio('gross-hearing-radio', 'Gross Hearing');
+                if (gh) text += `\n    ${gh.slice(2)}`;
+                if (isChk('ent-otitis-signs')) text += '\n    Visible signs of Acute Otitis Media / effusion on otoscopy.';
+                if (isChk('ent-discharge-history')) text += '\n    Current or recurrent ear discharge (perforation / suspected CSOM).';
+                exam.push(text);
+            }
+
+            const oral = addDetailIfChecked('oral-exam', 'Oral / Dental Examination');
+            if (oral) exam.push(oral);
+
+            const skinBase = addDetailIfChecked('skin-exam', 'Skin Examination');
+            if (skinBase) {
+                let text = skinBase;
+                if (isChk('skin-impetigo-checkbox')) text += '\n    Evidence of skin sores / impetigo.';
+                if (isChk('skin-scabies-checkbox')) text += '\n    Evidence of scabies.';
+                if (isChk('skin-fungal-checkbox')) text += '\n    Fungal infections present.';
+                exam.push(text);
+            }
+
+            const resp = addDetailIfChecked('resp-exam', 'Respiratory Examination');
+            if (resp) exam.push(resp);
+            const cardiac = addDetailIfChecked('cardiac-exam', 'Cardiovascular Examination');
+            if (cardiac) exam.push(cardiac);
+
+            const devChecked = isChk('dev-assessment-checkbox');
+            const devConcerns = isChk('dev-concerns-checkbox');
+            if (devChecked || devConcerns) {
+                let text = devChecked ? '- Developmental Assessment (3-Year-Old 4-Domain Review): Assessed.' : '- Developmental Assessment:';
+                if (getVal('dev-physical-details')) text += `\n    Physical (Gross & Fine Motor): ${getVal('dev-physical-details')}`;
+                if (getVal('dev-cognitive-details')) text += `\n    Cognitive & Play: ${getVal('dev-cognitive-details')}`;
+                if (getVal('dev-social-details')) text += `\n    Social-Emotional: ${getVal('dev-social-details')}`;
+                if (getVal('dev-language-details')) text += `\n    Language & Communication: ${getVal('dev-language-details')}`;
+                if (devConcerns) text += '\n    Developmental concerns noted.';
+                exam.push(text);
+            }
+
+            const interaction = addDetailIfChecked('parent-interaction', 'Child / Parent Interaction');
+            if (interaction) exam.push(interaction);
+
+            if (exam.length) sections.push({ title: 'Physical Examination & Growth', items: exam });
+
+            // 5. Recommended Immunisations, Investigations & Referrals
+            if (immRecs.length) {
+                sections.push({
+                    title: 'Recommended / Eligible Immunisations',
+                    items: immRecs.map(item => `- ${item}`)
+                });
+            }
+
+            const invItems = getCheckedListValues('investigations-list');
+            if (invItems.length) sections.push({ title: 'Investigations Ordered', items: invItems });
+
+            const ahItems = getCheckedListValues('allied-health-list');
+            if (ahItems.length) sections.push({ title: 'Allied Health Referrals', items: ahItems });
+
+            const specItems = getCheckedListValues('specialist-list');
+            if (specItems.length) sections.push({ title: 'Specialist Referrals', items: specItems });
+
+            // 6. Care Plan & Follow-Up
+            const plan = [];
+            if (isChk('plan-advice-provided')) plan.push('- Parent/carer provided with preventative health care advice and anticipatory guidance.');
+            if (isChk('plan-copy-offered')) plan.push('- Parent/carer offered a copy of the Healthy Kids Check summary.');
+            if (getVal('plan-details')) {
+                getVal('plan-details').split('\n').forEach(line => {
+                    const clean = line.trim().replace(/^[-•*]\s*/, '');
+                    if (clean) plan.push(`- ${clean}`);
+                });
+            }
+            if ($('reminder-date')?.value) {
+                plan.push(`- Follow-up / next review reminder set for: ${GPCore.formatAusDate($('reminder-date').value)}`);
+            }
+            if (plan.length) sections.push({ title: 'Care Plan & Follow-Up', items: plan });
+
+            const liveChartsHtml = $('who-charts-grid')?.innerHTML || '';
+            const headerTitle = `Assessment: ${TOOL_CONFIG.reportTitle}`;
+            return {
+                text: GPCore.buildPlainTextDocument(headerTitle, TOOL_CONFIG.reportSubtitle, sections),
+                rtf: GPCore.buildRtfDocument(headerTitle, TOOL_CONFIG.reportSubtitle, sections),
+                printHtml: GPCore.buildPrintHtml(headerTitle, TOOL_CONFIG.reportSubtitle, sections, liveChartsHtml),
+                chartsHtml: liveChartsHtml,
+                patientName: getVal('patient-name')
+            };
+        }
+
+        function renderReport(downloadFormat = null) {
+            if (!validateEligibilityForExport()) return;
+
+            const report = buildStructuredReport();
+            reportOutput.textContent = report.text;
+            printReportView.innerHTML = report.printHtml;
+
+            if (report.chartsHtml.trim()) {
+                reportChartsGrid.innerHTML = report.chartsHtml;
+                reportChartsContainer.classList.remove('hidden');
+            } else {
+                reportChartsGrid.innerHTML = '';
+                reportChartsContainer.classList.add('hidden');
+            }
+
+            reportContainer.classList.remove('hidden');
+
+            if (downloadFormat) {
+                const safeName = GPCore.sanitizeFilename(report.patientName);
+                const dateStamp = $('assessment-date')?.value || GPCore.getLocalIsoDate();
+                const baseName = `${TOOL_CONFIG.filePrefix}_${safeName || dateStamp}`;
+                if (downloadFormat === 'rtf') {
+                    GPCore.downloadFile(`${baseName}.rtf`, report.rtf, 'application/rtf');
+                    GPCore.showToast('RTF report downloaded (Arial 11pt)');
+                } else {
+                    GPCore.downloadFile(`${baseName}.txt`, report.text, 'text/plain;charset=utf-8');
+                    GPCore.showToast('Plain text (.txt) report downloaded');
+                }
+            } else {
+                reportContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        /* =====================================================================
+           9. PRIVACY-FIRST SESSION STORAGE (4 IDENTIFIERS EXCLUDED + 30m WIPE)
+           ===================================================================== */
+        function saveSessionState() {
+            const fields = {};
+            const radios = {};
+            const checkboxGroups = {};
+            const dynamicLists = {};
+            const dismissedSerialized = {};
+            const userModifiedIds = [];
+
+            formContainer.querySelectorAll('input, textarea, select').forEach(el => {
+                if (el.id && TOOL_CONFIG.excludedStorageIds.has(el.id)) return;
+                if (DYNAMIC_LIST_IDS.some(listId => el.closest(`#${listId}`))) return;
+                if (el.id && /^add-.*-input$/.test(el.id)) return;
+
+                if (el.type === 'radio') {
+                    if (el.name && el.checked) radios[el.name] = el.value;
+                } else if (el.type === 'checkbox') {
+                    if (el.name) {
+                        if (!checkboxGroups[el.name]) checkboxGroups[el.name] = [];
+                        if (el.checked) checkboxGroups[el.name].push(el.value);
+                    } else if (el.id) {
+                        fields[el.id] = el.checked;
+                    }
+                } else if (el.id) {
+                    fields[el.id] = el.value;
+                    if (el.dataset.userModified === 'true') userModifiedIds.push(el.id);
+                }
+            });
+
+            DYNAMIC_LIST_IDS.forEach(listId => {
+                const list = $(listId);
+                if (list) {
+                    dynamicLists[listId] = [...list.querySelectorAll('input[type="checkbox"]')].map(cb => ({
+                        value: cb.value,
+                        checked: cb.checked,
+                        cdsManaged: cb.dataset.cdsManaged === 'true',
+                        dynamicAuto: cb.dataset.dynamicAuto === 'true',
+                        manualOverride: cb.dataset.manualOverride === 'true'
+                    }));
+                }
+                dismissedSerialized[listId] = [...(dismissedAutoItems[listId] || [])];
+            });
+
+            GPCore.storageSet(TOOL_CONFIG.storageKey, JSON.stringify({
+                savedAt: Date.now(),
+                fields,
+                radios,
+                checkboxGroups,
+                dynamicLists,
+                dismissedAutoItems: dismissedSerialized,
+                userModifiedIds
+            }));
+        }
+
+        function restoreSessionState() {
+            const raw = GPCore.storageGet(TOOL_CONFIG.storageKey);
+            if (!raw) return;
+            try {
+                const payload = JSON.parse(raw);
+
+                if (payload.fields) {
+                    Object.entries(payload.fields).forEach(([id, val]) => {
+                        if (TOOL_CONFIG.excludedStorageIds.has(id)) return;
+                        const el = $(id);
+                        if (!el) return;
+                        if (el.type === 'checkbox') el.checked = Boolean(val);
+                        else el.value = val;
+                    });
+                }
+
+                if (payload.radios) {
+                    Object.entries(payload.radios).forEach(([name, val]) => {
+                        const r = formContainer.querySelector(`input[name="${CSS.escape(name)}"][value="${CSS.escape(val)}"]`);
+                        if (r) r.checked = true;
+                    });
+                }
+
+                if (payload.checkboxGroups) {
+                    Object.entries(payload.checkboxGroups).forEach(([name, values]) => {
+                        if (!Array.isArray(values)) return;
+                        formContainer.querySelectorAll(`input[type="checkbox"][name="${CSS.escape(name)}"]`).forEach(cb => {
+                            cb.checked = values.includes(cb.value);
+                        });
+                    });
+                }
+
+                if (payload.dynamicLists) {
+                    DYNAMIC_LIST_IDS.forEach(listId => {
+                        const list = $(listId);
+                        const savedItems = payload.dynamicLists[listId];
+                        if (!list || !Array.isArray(savedItems)) return;
+                        list.innerHTML = '';
+                        savedItems.forEach(item => addCheckboxItem(listId, item.value, Boolean(item.checked), {
+                            cdsManaged: Boolean(item.cdsManaged),
+                            dynamicAuto: Boolean(item.dynamicAuto),
+                            manualOverride: Boolean(item.manualOverride)
+                        }));
+                    });
+                }
+
+                if (payload.dismissedAutoItems) {
+                    DYNAMIC_LIST_IDS.forEach(listId => {
+                        const arr = payload.dismissedAutoItems[listId];
+                        dismissedAutoItems[listId] = new Set(Array.isArray(arr) ? arr : []);
+                    });
+                }
+
+                if (Array.isArray(payload.userModifiedIds)) {
+                    payload.userModifiedIds.forEach(id => {
+                        const el = $(id);
+                        if (el) el.dataset.userModified = 'true';
+                    });
+                }
+
+                runAllDerivedUpdates(true);
+                GPCore.showToast('Session restored. Please re-enter direct patient identifiers.');
+            } catch (err) {
+                console.warn('Could not restore session:', err);
+                GPCore.storageRemove(TOOL_CONFIG.storageKey);
+            }
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.classList.add('hidden');
+            });
+        }
+
+        function resetFormState(notifyMessage = null) {
+            formContainer.innerHTML = buildFormHtml();
+            eligibilityMessageContainer.innerHTML = '';
+            reportContainer.classList.add('hidden');
+            reportOutput.textContent = '';
+            reportChartsGrid.innerHTML = '';
+            reportChartsContainer.classList.add('hidden');
+            printReportView.innerHTML = '';
+            latestWhoSummary = null;
+            lastActiveCdsKeys = new Set();
+            dismissedAutoItems = {
+                'investigations-list': new Set(),
+                'allied-health-list': new Set(),
+                'specialist-list': new Set()
+            };
+            easterEggShownForValue = false;
+            runAllDerivedUpdates(true);
+            if (notifyMessage) GPCore.showToast(notifyMessage);
+        }
+
+        function checkAndResetInactivityTimer() {
+            const now = Date.now();
+            if (now - lastActivityAt >= TOOL_CONFIG.inactivityTimeoutMs) {
+                GPCore.storageRemove(TOOL_CONFIG.storageKey);
+                lastActivityAt = now;
+                closeAllModals();
+                resetFormState('Session cleared after 30 minutes of inactivity');
+            } else {
+                lastActivityAt = now;
+            }
+            if (inactivityTimer) clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                GPCore.storageRemove(TOOL_CONFIG.storageKey);
+                lastActivityAt = Date.now();
+                closeAllModals();
+                resetFormState('Session cleared after 30 minutes of inactivity');
+            }, TOOL_CONFIG.inactivityTimeoutMs);
+        }
+
+        /* =====================================================================
+           10. ACCORDIONS & ONE-TIME DELEGATED EVENT WIRING
+           ===================================================================== */
+        function setSectionExpanded(sectionEl, expanded) {
+            const btn = sectionEl?.querySelector('.section-header-btn');
+            if (!btn) return;
+            const body = $(btn.getAttribute('aria-controls'));
+            btn.setAttribute('aria-expanded', String(expanded));
+            body?.classList.toggle('collapsed', !expanded);
+        }
+
+        function setAllAccordions(expanded) {
+            formContainer.querySelectorAll('.section-card').forEach(sec => setSectionExpanded(sec, expanded));
+        }
+
+        function addFromDynamicInput(listId, inputId) {
+            const input = $(inputId);
+            const val = input?.value.trim();
+            if (!val) return;
+            addCheckboxItem(listId, val, true, { manualOverride: true });
+            input.value = '';
+            input.focus();
+            refreshReportPreviewIfVisible();
+            saveSessionState();
+        }
+
+        function bindStaticEvents() {
+            // Auto-expand collapsed sections when clicking top navigation pills
+            $('section-nav-links')?.addEventListener('click', e => {
+                const pill = e.target.closest('.nav-pill');
+                if (!pill) return;
+                const targetId = pill.getAttribute('href')?.slice(1);
+                const targetSec = targetId ? $(targetId) : null;
+                if (targetSec) setSectionExpanded(targetSec, true);
+            });
+
+            // Delegated form clicks (accordions, dynamic list add/remove)
+            formContainer.addEventListener('click', e => {
+                const headerBtn = e.target.closest('.section-header-btn');
+                if (headerBtn) {
+                    const expanded = headerBtn.getAttribute('aria-expanded') === 'true';
+                    const body = $(headerBtn.getAttribute('aria-controls'));
+                    headerBtn.setAttribute('aria-expanded', String(!expanded));
+                    body?.classList.toggle('collapsed', expanded);
+                    return;
+                }
+
+                if (e.target.id === 'add-investigation-btn') {
+                    addFromDynamicInput('investigations-list', 'add-investigation-input');
+                    return;
+                }
+                if (e.target.id === 'add-allied-health-btn') {
+                    addFromDynamicInput('allied-health-list', 'add-allied-health-input');
+                    return;
+                }
+                if (e.target.id === 'add-specialist-btn') {
+                    addFromDynamicInput('specialist-list', 'add-specialist-input');
+                    return;
+                }
+                if (e.target.closest('.remove-dyn-btn')) {
+                    const row = e.target.closest('.dyn-item-row');
+                    const list = row?.parentElement;
+                    const cb = row?.querySelector('input[type="checkbox"]');
+                    // Record dismissal so CDS does not resurrect deleted auto-suggested referrals
+                    if (cb && (cb.dataset.cdsManaged === 'true' || cb.dataset.dynamicAuto === 'true') && list?.id) {
+                        dismissedAutoItems[list.id]?.add(cb.value.trim().toLowerCase());
+                    }
+                    row?.remove();
+                    refreshReportPreviewIfVisible();
+                    saveSessionState();
+                }
+            });
+
+            // Enter key inside dynamic list add inputs
+            formContainer.addEventListener('keydown', e => {
+                if (e.key !== 'Enter') return;
+                if (e.target.id === 'add-investigation-input') {
+                    e.preventDefault();
+                    addFromDynamicInput('investigations-list', 'add-investigation-input');
+                } else if (e.target.id === 'add-allied-health-input') {
+                    e.preventDefault();
+                    addFromDynamicInput('allied-health-list', 'add-allied-health-input');
+                } else if (e.target.id === 'add-specialist-input') {
+                    e.preventDefault();
+                    addFromDynamicInput('specialist-list', 'add-specialist-input');
+                }
+            });
+
+            // Delegated form inputs & changes (strictly deduplicated per control type)
+            const handleFormMutation = e => {
+                const target = e.target;
+                const isDiscreteControl = target.tagName === 'SELECT' || target.type === 'checkbox' || target.type === 'radio' || target.type === 'date';
+
+                if (isDiscreteControl && e.type === 'input') return;
+                if (!isDiscreteControl && e.type === 'change') return;
+
+                checkAndResetInactivityTimer();
+
+                // Preserved Easter Egg check
+                if (target.id === 'patient-name') {
+                    const match = target.value.trim().toLowerCase() === atob('YmlnIGJyb3RoZXIh');
+                    if (match && !easterEggShownForValue) {
+                        easterEggShownForValue = true;
+                        $('easter-egg-modal').classList.remove('hidden');
+                    } else if (!match) {
+                        easterEggShownForValue = false;
+                    }
+                    refreshReportPreviewIfVisible();
+                    return;
+                }
+
+                if (target.id === 'patient-medicare' || target.id === 'carer-name') {
+                    refreshReportPreviewIfVisible();
+                    return;
+                }
+
+                if (target.id && /^add-.*-input$/.test(target.id)) {
+                    return;
+                }
+
+                // Clear eligibility banner whenever user updates DOB, assessment date, sex, or WHO curve
+                if (target.id === 'patient-dob' || target.id === 'assessment-date' || target.id === 'patient-gender' || target.id === 'who-ref-sex') {
+                    eligibilityMessageContainer.innerHTML = '';
+                }
+
+                // Track manual override on dynamic list checkboxes
+                if (target.type === 'checkbox' && DYNAMIC_LIST_IDS.some(id => target.closest(`#${id}`))) {
+                    target.dataset.manualOverride = 'true';
+                    refreshReportPreviewIfVisible();
+                    saveSessionState();
+                    return;
+                }
+
+                // Track manual override on reminder date; auto-update or clear on assessment date change
+                if (target.id === 'reminder-date') {
+                    target.dataset.userModified = 'true';
+                } else if (target.id === 'assessment-date') {
+                    const remEl = $('reminder-date');
+                    if (remEl && remEl.dataset.userModified !== 'true') {
+                        remEl.value = GPCore.calculateAnnualBusinessDate(target.value);
+                    }
+                }
+
+                const isPlanTyping = target.id === 'plan-details';
+                runAllDerivedUpdates(isPlanTyping);
+                saveSessionState();
+            };
+
+            formContainer.addEventListener('input', handleFormMutation);
+            formContainer.addEventListener('change', handleFormMutation);
+
+            // Utility Bar Expand / Collapse All
+            $('expand-all-btn')?.addEventListener('click', () => setAllAccordions(true));
+            $('collapse-all-btn')?.addEventListener('click', () => setAllAccordions(false));
+
+            // Action Toolbar
+            $('preview-report-btn')?.addEventListener('click', () => renderReport(null));
+            $('save-txt-btn')?.addEventListener('click', () => renderReport('txt'));
+            $('save-rtf-btn')?.addEventListener('click', () => renderReport('rtf'));
+            $('print-report-btn')?.addEventListener('click', () => {
+                if (!validateEligibilityForExport()) return;
+                const report = buildStructuredReport();
+                printReportView.innerHTML = report.printHtml;
+                window.print();
+            });
+
+            // Ensure Ctrl+P / Cmd+P populates clean print view when eligible
+            window.addEventListener('beforeprint', () => {
+                const dob = $('patient-dob')?.value || '';
+                const assessDate = $('assessment-date')?.value || '';
+                const gender = $('patient-gender')?.value || '';
+                const ageInfo = calculateAgeInfo();
+                if (dob && assessDate && gender && ageInfo.isValid) {
+                    printReportView.innerHTML = buildStructuredReport().printHtml;
+                } else {
+                    printReportView.innerHTML = `<div class="print-header"><h1>${GPCore.escapeHtml(TOOL_CONFIG.reportTitle)}</h1><p>Eligibility incomplete: Assessment Date, valid 3-year-old DOB (36–47 months), and Sex / Gender are required.</p></div>`;
+                }
+            });
+
+            // Copy Report (re-validates and rebuilds fresh text before copying)
+            $('copy-report-btn').addEventListener('click', async () => {
+                if (!validateEligibilityForExport()) return;
+                try {
+                    const report = buildStructuredReport();
+                    reportOutput.textContent = report.text;
+                    printReportView.innerHTML = report.printHtml;
+                    await GPCore.copyText(report.text);
+                    const btn = $('copy-report-btn');
+                    btn.textContent = 'Copied!';
+                    GPCore.showToast('Report copied to clipboard');
+                    setTimeout(() => { btn.textContent = 'Copy to Clipboard'; }, 2000);
+                } catch {
+                    GPCore.showToast('Unable to copy automatically — please select text manually');
+                }
+            });
+
+            // Clear Form Modal
+            $('clear-form-btn').addEventListener('click', () => $('clear-confirm-modal').classList.remove('hidden'));
+            $('cancel-clear-btn').addEventListener('click', () => $('clear-confirm-modal').classList.add('hidden'));
+            $('confirm-clear-btn').addEventListener('click', () => {
+                $('clear-confirm-modal').classList.add('hidden');
+                GPCore.storageRemove(TOOL_CONFIG.storageKey);
+                resetFormState('Form cleared');
+            });
+
+            // Easter Egg Modal
+            $('close-easter-egg').addEventListener('click', () => $('easter-egg-modal').classList.add('hidden'));
+
+            // Backdrop & Escape Key Dismissal
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', e => {
+                    if (e.target !== overlay) return;
+                    if (overlay.id !== 'restore-confirm-modal') overlay.classList.add('hidden');
+                });
+            });
+
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+                $('clear-confirm-modal').classList.add('hidden');
+                $('easter-egg-modal').classList.add('hidden');
+            });
+
+            // Global activity & PC sleep/wake inactivity checks
+            ['pointerdown', 'keydown'].forEach(evt => {
+                document.addEventListener(evt, checkAndResetInactivityTimer, { passive: true });
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) checkAndResetInactivityTimer();
+            });
+        }
+
+        /* --- Boot Sequence --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            bindStaticEvents();
+            resetFormState();
+            lastActivityAt = Date.now();
+            checkAndResetInactivityTimer();
+
+            const savedRaw = GPCore.storageGet(TOOL_CONFIG.storageKey);
+            if (savedRaw) {
+                try {
+                    const parsed = JSON.parse(savedRaw);
+                    if (parsed?.savedAt && (Date.now() - parsed.savedAt) < TOOL_CONFIG.inactivityTimeoutMs) {
+                        const restoreModal = $('restore-confirm-modal');
+                        restoreModal.classList.remove('hidden');
+
+                        $('confirm-restore-btn').addEventListener('click', () => {
+                            restoreModal.classList.add('hidden');
+                            restoreSessionState();
+                        }, { once: true });
+
+                        $('start-fresh-btn').addEventListener('click', () => {
+                            restoreModal.classList.add('hidden');
+                            GPCore.storageRemove(TOOL_CONFIG.storageKey);
+                        }, { once: true });
+                    } else {
+                        GPCore.storageRemove(TOOL_CONFIG.storageKey);
+                    }
+                } catch {
+                    GPCore.storageRemove(TOOL_CONFIG.storageKey);
+                }
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

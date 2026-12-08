@@ -50,6 +50,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/gpccmp',                destination: '/api/tools?tool=gpccmp',                permanent: false },
+      { source: '/gpccmp-review',         destination: '/api/tools?tool=gpccmp-review',         permanent: false },
+      { source: '/healthy-kids-check',    destination: '/api/tools?tool=healthy-kids',           permanent: false },
       { source: '/type-2-diabetes',        destination: '/api/tools?tool=diabetes-risk',          permanent: false },
       { source: '/45-49-health',           destination: '/api/tools?tool=health-check-45',        permanent: false },
       { source: '/75-plus',               destination: '/api/tools?tool=health-assessment-75',    permanent: false },

@@ -36,8 +36,8 @@ const plans = [
 ]
 
 const features = [
-  "GPCCMP Tool — GP Chronic Care Management Plans",
-  "Health Assessments — all 12+ templates included",
+  "GPCCMP Tools — new GP Chronic Care Management Plans and reviews",
+  "Health Assessments — all 13+ templates included, incl. Healthy Kids Check",
   "All patient data stays in your browser — never uploaded",
   "Unlimited plan generations",
   "New templates added at no extra cost",

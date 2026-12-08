@@ -11,6 +11,26 @@ export default function HomePage() {
       <Navbar />
 
       <main className="flex-1">
+        {/* Notification banners */}
+        <div className="bg-amber-50 border-b border-amber-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-amber-900">
+            <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-white px-2 py-0.5 rounded-full">New</span>
+            <span className="font-medium">Healthy Kids Check added</span>
+            <Link href="/healthy-kids-check" className="font-semibold text-amber-800 underline underline-offset-2 hover:text-amber-950">
+              Open tool →
+            </Link>
+          </div>
+        </div>
+        <div className="bg-teal-50 border-b border-teal-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-teal-900">
+            <span className="text-[10px] font-bold uppercase tracking-wider bg-teal-600 text-white px-2 py-0.5 rounded-full">Upgraded</span>
+            <span className="font-medium">All health assessments / GPCCMP tools upgraded</span>
+            <Link href="/HealthAssessments" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-900">
+              View tools →
+            </Link>
+          </div>
+        </div>
+
         {/* Hero Section */}
         <section className="relative bg-gradient-to-br from-teal-950 via-teal-800 to-teal-600 py-28 overflow-hidden">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -121,13 +141,18 @@ export default function HomePage() {
                   </div>
                   <CardTitle className="text-2xl text-slate-900 mb-2">GPCCMP Tool</CardTitle>
                   <CardDescription className="text-slate-500 text-base leading-relaxed">
-                    Create comprehensive GP Chronic Care Management Plans with our streamlined, time-saving workflow
+                    Create new GP Chronic Care Management Plans and review existing plans with our streamlined, time-saving workflow
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="text-center pb-8">
-                  <Button className="bg-teal-600 hover:bg-teal-700 text-white px-8 shadow-sm rounded-lg" asChild>
-                    <a href="/gpccmp">Start GPCCMP →</a>
-                  </Button>
+                  <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                    <Button className="bg-teal-600 hover:bg-teal-700 text-white px-8 shadow-sm rounded-lg" asChild>
+                      <a href="/gpccmp">New GPCCMP →</a>
+                    </Button>
+                    <Button variant="outline" className="border-teal-600 text-teal-700 hover:bg-teal-50 px-8 shadow-sm rounded-lg" asChild>
+                      <a href="/gpccmp-review">GPCCMP Review →</a>
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -141,7 +166,7 @@ export default function HomePage() {
                   </div>
                   <CardTitle className="text-2xl text-slate-900 mb-2">Health Assessments</CardTitle>
                   <CardDescription className="text-slate-500 text-base leading-relaxed">
-                    Access 12+ comprehensive health assessment tools for various patient populations and demographics
+                    Access 13+ comprehensive health assessment tools, including the new Healthy Kids Check, for various patient populations and demographics
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="text-center pb-8">
