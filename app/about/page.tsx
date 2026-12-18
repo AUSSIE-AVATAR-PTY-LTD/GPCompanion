@@ -38,7 +38,7 @@ export default function AboutPage() {
                   Our website offers a suite of practical and user-friendly tools designed to streamline the creation of
                   essential clinical documents for healthcare professionals. Clinicians can effortlessly generate a wide
                   range of health assessments and comprehensive GP Management Plans (GPCCMPs) for chronic disease
-                  management, all completely free of charge. This resource is built with the busy practitioner in mind,
+                  management. This resource is built with the busy practitioner in mind,
                   providing intuitive templates and workflows that save valuable time and reduce administrative burden,
                   ultimately allowing for a greater focus on direct patient care.
                 </p>
@@ -47,7 +47,7 @@ export default function AboutPage() {
                   that absolutely no patient information is ever uploaded or stored on our servers. All data you enter,
                   from patient details to clinical notes, is saved directly and securely within your local web browser.
                   This ensures that you maintain complete control over sensitive information, guaranteeing total
-                  confidentiality and peace of mind. It's a truly secure, practical, and free solution for modern clinical
+                  confidentiality and peace of mind. It's a truly secure and practical solution for modern clinical
                   practice.
                 </p>
               </CardContent>
